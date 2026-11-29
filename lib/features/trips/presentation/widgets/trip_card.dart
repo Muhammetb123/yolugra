@@ -60,46 +60,8 @@ class TripCard extends StatelessWidget {
               const SizedBox(height: 12),
               const Divider(),
               const SizedBox(height: 12),
-              Row(
-                children: [
-                  UserAvatar(name: trip.driver.fullName, photoUrl: trip.driver.photoUrl, radius: 20),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(l.userName(trip.driver), style: theme.textTheme.titleSmall, overflow: TextOverflow.ellipsis),
-                        if (!trip.driver.deleted) RatingBadge(average: trip.driver.ratingAvg, count: trip.driver.ratingCount, compact: true),
-                      ],
-                    ),
-                  ),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Text(l.seatsLeft(free),
-                          style: theme.textTheme.labelLarge?.copyWith(color: free > 0 ? theme.colorScheme.primary : theme.colorScheme.error)),
-                      if (trip.vehicle != null)
-                        Text('${trip.vehicle!.title} · ${trip.vehicle!.color}',
-                            style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-                    ],
-                  ),
-                ],
-              ),
-              if (amenities.isNotEmpty) ...[
-                const SizedBox(height: 10),
-                Wrap(
-                  spacing: 12,
-                  runSpacing: 4,
-                  children: [
-                    for (final (icon, text) in amenities)
-                      Row(mainAxisSize: MainAxisSize.min, children: [
-                        Icon(icon, size: 16, color: theme.colorScheme.onSurfaceVariant),
-                        const SizedBox(width: 4),
-                        Text(text, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-                      ]),
-                  ],
-                ),
-              ],
+              _DriverRow(trip: trip, free: free),
+              if (amenities.isNotEmpty) ...[const SizedBox(height: 10), _AmenityLine(items: amenities.toList())],
               if (footer != null) ...[const SizedBox(height: 12), footer!],
             ],
           ),
@@ -127,6 +89,73 @@ class _Leg extends StatelessWidget {
               style: strong ? theme.textTheme.titleMedium : theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
               overflow: TextOverflow.ellipsis),
         ),
+      ],
+    );
+  }
+}
+
+/// The driver with rating, and the free seats with the car.
+class _DriverRow extends StatelessWidget {
+  const _DriverRow({required this.trip, required this.free});
+
+  final Trip trip;
+  final int free;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final l = context.l10n;
+    final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
+    return Row(
+      children: [
+        UserAvatar(name: trip.driver.fullName, photoUrl: trip.driver.photoUrl, radius: 20),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l.userName(trip.driver), style: theme.textTheme.titleSmall, overflow: TextOverflow.ellipsis),
+              if (!trip.driver.deleted)
+                RatingBadge(average: trip.driver.ratingAvg, count: trip.driver.ratingCount, compact: true),
+            ],
+          ),
+        ),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Text(
+              l.seatsLeft(free),
+              style: theme.textTheme.labelLarge
+                  ?.copyWith(color: free > 0 ? theme.colorScheme.primary : theme.colorScheme.error),
+            ),
+            if (trip.vehicle != null) Text('${trip.vehicle!.title} · ${trip.vehicle!.color}', style: muted),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// Up to three amenities with their icons.
+class _AmenityLine extends StatelessWidget {
+  const _AmenityLine({required this.items});
+
+  final List<(IconData, String)> items;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final color = theme.colorScheme.onSurfaceVariant;
+    return Wrap(
+      spacing: 12,
+      runSpacing: 4,
+      children: [
+        for (final (icon, text) in items)
+          Row(mainAxisSize: MainAxisSize.min, children: [
+            Icon(icon, size: 16, color: color),
+            const SizedBox(width: 4),
+            Text(text, style: theme.textTheme.bodySmall?.copyWith(color: color)),
+          ]),
       ],
     );
   }
