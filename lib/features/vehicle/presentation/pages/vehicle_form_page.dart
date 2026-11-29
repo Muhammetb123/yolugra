@@ -27,6 +27,14 @@ class VehicleFormPage extends StatelessWidget {
   Widget build(BuildContext context) => BlocProvider(create: (_) => VehicleFormCubit(sl()), child: _Form(vehicle: vehicle));
 }
 
+// Limits the backend enforces for a vehicle.
+const _nameMax = 40;
+const _colorMax = 30;
+const _plateMax = 20;
+const _yearMin = 1950;
+const _yearMax = 2100;
+const _seatsMax = 8;
+
 class _Form extends StatefulWidget {
   const _Form({this.vehicle});
   final Vehicle? vehicle;
@@ -98,38 +106,23 @@ class _FormState extends State<_Form> {
           child: ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              GestureDetector(
-                onTap: () async {
-                  final path = await pickPhoto(context);
-                  if (path != null) setState(() => _photo = path);
-                },
-                child: Container(
-                  height: 160,
-                  clipBehavior: Clip.antiAlias,
-                  decoration: BoxDecoration(color: Theme.of(context).colorScheme.primaryContainer, borderRadius: BorderRadius.circular(16)),
-                  child: _photo != null
-                      ? Image.file(File(_photo!), fit: BoxFit.cover)
-                      : existingPhoto != null
-                          ? Image.network(AppConfig.mediaUrl(existingPhoto), fit: BoxFit.cover)
-                          : Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                              const Icon(Icons.add_a_photo_outlined, size: 36),
-                              const SizedBox(height: 8),
-                              Text('${l.vehiclePhoto} (${l.commonOptional.toLowerCase()})'),
-                            ]),
-                ),
+              _PhotoPicker(
+                path: _photo,
+                existingUrl: existingPhoto,
+                onPicked: (path) => setState(() => _photo = path),
               ),
               const SizedBox(height: 16),
               TextFormField(controller: _brand, textCapitalization: TextCapitalization.words,
-                  decoration: InputDecoration(labelText: l.vehicleBrand, hintText: l.vehicleBrandHint), validator: (v) => required(v, 40)),
+                  decoration: InputDecoration(labelText: l.vehicleBrand, hintText: l.vehicleBrandHint), validator: (v) => required(v, _nameMax)),
               const SizedBox(height: 12),
               TextFormField(controller: _model, textCapitalization: TextCapitalization.words,
-                  decoration: InputDecoration(labelText: l.vehicleModel, hintText: l.vehicleModelHint), validator: (v) => required(v, 40)),
+                  decoration: InputDecoration(labelText: l.vehicleModel, hintText: l.vehicleModelHint), validator: (v) => required(v, _nameMax)),
               const SizedBox(height: 12),
               TextFormField(controller: _color, textCapitalization: TextCapitalization.sentences,
-                  decoration: InputDecoration(labelText: l.vehicleColor), validator: (v) => required(v, 30)),
+                  decoration: InputDecoration(labelText: l.vehicleColor), validator: (v) => required(v, _colorMax)),
               const SizedBox(height: 12),
               TextFormField(controller: _plate, textCapitalization: TextCapitalization.characters,
-                  decoration: InputDecoration(labelText: l.vehiclePlate, helperText: l.vehiclePlateNote, helperMaxLines: 2), validator: (v) => required(v, 20)),
+                  decoration: InputDecoration(labelText: l.vehiclePlate, helperText: l.vehiclePlateNote, helperMaxLines: 2), validator: (v) => required(v, _plateMax)),
               const SizedBox(height: 12),
               TextFormField(
                 controller: _year,
@@ -139,7 +132,7 @@ class _FormState extends State<_Form> {
                 validator: (v) {
                   if (v == null || v.isEmpty) return null;
                   final y = int.tryParse(v);
-                  return y == null || y < 1950 || y > 2100 ? l.validationYear : null;
+                  return y == null || y < _yearMin || y > _yearMax ? l.validationYear : null;
                 },
               ),
               const SizedBox(height: 12),
@@ -153,13 +146,51 @@ class _FormState extends State<_Form> {
                 onChanged: (v) => setState(() => _type = v),
               ),
               const SizedBox(height: 16),
-              CounterField(label: l.vehicleSeats, value: _seats, min: 1, max: 8, onChanged: (v) => setState(() => _seats = v)),
+              CounterField(label: l.vehicleSeats, value: _seats, min: 1, max: _seatsMax, onChanged: (v) => setState(() => _seats = v)),
               Text(l.publishSeatsHint, style: Theme.of(context).textTheme.bodySmall),
               const SizedBox(height: 24),
               PrimaryButton(label: l.commonSave, loading: s.status == LoadStatus.loading, onPressed: _save),
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// The car photo: the one just picked, the stored one, or an invitation to add one.
+class _PhotoPicker extends StatelessWidget {
+  const _PhotoPicker({required this.path, required this.existingUrl, required this.onPicked});
+
+  final String? path;
+  final String? existingUrl;
+  final ValueChanged<String> onPicked;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final picked = path, existing = existingUrl;
+    return GestureDetector(
+      onTap: () async {
+        final p = await pickPhoto(context);
+        if (p != null) onPicked(p);
+      },
+      child: Container(
+        height: 160,
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.primaryContainer,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: picked != null
+            ? Image.file(File(picked), fit: BoxFit.cover)
+            : existing != null
+                ? Image.network(AppConfig.mediaUrl(existing), fit: BoxFit.cover)
+                : Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                    const Icon(Icons.add_a_photo_outlined, size: 36),
+                    const SizedBox(height: 8),
+                    Text('${l.vehiclePhoto} (${l.commonOptional.toLowerCase()})'),
+                  ]),
       ),
     );
   }
