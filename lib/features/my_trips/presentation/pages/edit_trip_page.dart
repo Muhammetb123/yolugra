@@ -27,6 +27,15 @@ class EditTripPage extends StatelessWidget {
   Widget build(BuildContext context) => BlocProvider(create: (_) => EditTripCubit(sl(), tripId), child: _EditView(trip: trip));
 }
 
+// Limits the backend enforces for a trip.
+const _seatsMax = 8;
+const _descriptionMax = 1000;
+const _conditionsMax = 500;
+const _meetingPointMax = 200;
+
+/// How far ahead a trip may depart, in days after today.
+const _bookingWindowDays = 89;
+
 class _EditView extends StatefulWidget {
   const _EditView({required this.trip});
   final Trip trip;
@@ -79,12 +88,25 @@ class _EditViewState extends State<_EditView> {
         ));
   }
 
+  Future<void> _pickDeparture() async {
+    final now = DateTime.now();
+    final d = await showDatePicker(
+      context: context,
+      firstDate: DateUtils.dateOnly(now),
+      lastDate: now.add(const Duration(days: _bookingWindowDays)),
+      initialDate: _departs,
+    );
+    if (d == null || !mounted) return;
+    final tm = await showTimePicker(context: context, initialTime: TimeOfDay.fromDateTime(_departs));
+    if (tm == null) return;
+    setState(() => _departs = DateTime(d.year, d.month, d.day, tm.hour, tm.minute));
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final lang = context.languageCode;
     final fmt = Formatters.of(context);
-    final maxSeats = t.vehicle?.passengerSeats ?? 8;
+    final maxSeats = t.vehicle?.passengerSeats ?? _seatsMax;
     return BlocConsumer<EditTripCubit, EditTripState>(
       listener: (context, s) {
         if (s.status == LoadStatus.success && s.trip != null) {
@@ -108,14 +130,7 @@ class _EditViewState extends State<_EditView> {
                   leading: const Icon(Icons.event_rounded),
                   title: Text('${fmt.fullDate(_departs)}, ${fmt.time(_departs)}'),
                   trailing: const Icon(Icons.edit_calendar_rounded),
-                  onTap: () async {
-                    final now = DateTime.now();
-                    final d = await showDatePicker(context: context, firstDate: DateUtils.dateOnly(now), lastDate: now.add(const Duration(days: 89)), initialDate: _departs);
-                    if (d == null || !context.mounted) return;
-                    final tm = await showTimePicker(context: context, initialTime: TimeOfDay.fromDateTime(_departs));
-                    if (tm == null) return;
-                    setState(() => _departs = DateTime(d.year, d.month, d.day, tm.hour, tm.minute));
-                  },
+                  onTap: _pickDeparture,
                 ),
                 if (_scheduleLocked) InfoRow(icon: Icons.lock_outline_rounded, text: l.editTripScheduleLocked, muted: true),
               ]),
@@ -123,17 +138,7 @@ class _EditViewState extends State<_EditView> {
             const SizedBox(height: 12),
             SectionCard(
               title: l.tripMeetingPoint,
-              child: Column(children: [
-                for (final st in t.stops)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 10),
-                    child: TextField(
-                      controller: _meeting[st.order],
-                      maxLength: 200,
-                      decoration: InputDecoration(labelText: st.location.name(lang), hintText: l.publishMeetingPointHint, counterText: ''),
-                    ),
-                  ),
-              ]),
+              child: _MeetingPoints(stops: t.stops, controllers: _meeting),
             ),
             const SizedBox(height: 12),
             SectionCard(
@@ -151,8 +156,8 @@ class _EditViewState extends State<_EditView> {
                   decoration: InputDecoration(labelText: l.publishPrice, helperText: l.publishPriceHint, suffixText: 'TMT'),
                 ),
                 SwitchListTile(contentPadding: EdgeInsets.zero, title: Text(l.publishNegotiable), value: _negotiable, onChanged: (v) => setState(() => _negotiable = v)),
-                TextField(controller: _description, maxLength: 1000, maxLines: 4, minLines: 2, decoration: InputDecoration(labelText: l.publishDescription)),
-                TextField(controller: _conditions, maxLength: 500, maxLines: 3, minLines: 1, decoration: InputDecoration(labelText: l.publishConditions)),
+                TextField(controller: _description, maxLength: _descriptionMax, maxLines: 4, minLines: 2, decoration: InputDecoration(labelText: l.publishDescription)),
+                TextField(controller: _conditions, maxLength: _conditionsMax, maxLines: 3, minLines: 1, decoration: InputDecoration(labelText: l.publishConditions)),
               ]),
             ),
             const SizedBox(height: 12),
@@ -164,5 +169,34 @@ class _EditViewState extends State<_EditView> {
         ),
       ),
     );
+  }
+}
+
+/// A meeting point field per stop.
+class _MeetingPoints extends StatelessWidget {
+  const _MeetingPoints({required this.stops, required this.controllers});
+
+  final List<TripStop> stops;
+  final Map<int, TextEditingController> controllers;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final lang = context.languageCode;
+    return Column(children: [
+      for (final st in stops)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: TextField(
+            controller: controllers[st.order],
+            maxLength: _meetingPointMax,
+            decoration: InputDecoration(
+              labelText: st.location.name(lang),
+              hintText: l.publishMeetingPointHint,
+              counterText: '',
+            ),
+          ),
+        ),
+    ]);
   }
 }

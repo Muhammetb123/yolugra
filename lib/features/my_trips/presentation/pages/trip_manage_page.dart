@@ -15,7 +15,7 @@ import '../../../trips/domain/trip.dart';
 import '../../../trips/presentation/widgets/route_timeline.dart';
 import '../../../trips/presentation/widgets/trip_labels.dart';
 import '../bloc/trip_manage_cubit.dart';
-import '../widgets/booking_request_tile.dart';
+import '../widgets/manage_booking_tile.dart';
 
 /// The driver's dashboard for one trip.
 @RoutePage()
@@ -114,34 +114,13 @@ class _Body extends StatelessWidget {
     final upcoming = trip.status.bookable && trip.departsAt.isAfter(DateTime.now());
     final canComplete = trip.status.upcoming && !trip.departsAt.isAfter(DateTime.now());
 
-    Widget tile(Booking b, {bool decide = false, bool cancel = false, bool rate = false}) => Padding(
-          padding: const EdgeInsets.only(bottom: 10),
-          child: BookingRequestTile(
-            booking: b,
-            trip: trip,
-            busy: state.busyId == b.id,
-            // A deleted account has no profile page.
-            onOpenPassenger: b.passenger.deleted ? null : () => context.router.push(PublicProfileRoute(userId: b.passenger.id, tripId: trip.id)),
-            onAccept: decide ? () => cubit.approve(b.id) : null,
-            onReject: decide
-                ? () async {
-                    if (await confirm(context, l.manageRejectConfirm, confirmLabel: l.manageReject, danger: true)) await cubit.reject(b.id);
-                  }
-                : null,
-            onCancel: cancel
-                ? () async {
-                    if (await confirm(context, l.manageCancelBookingConfirm, confirmLabel: l.manageCancelBooking, danger: true)) {
-                      await cubit.cancelBooking(b.id);
-                    }
-                  }
-                : null,
-            onRate: rate
-                ? () async {
-                    await context.router.push(LeaveReviewRoute(bookingId: b.id, name: b.passenger.fullName, aboutDriver: false));
-                    await cubit.load();
-                  }
-                : null,
-          ),
+    Widget tile(Booking b, {bool decide = false, bool cancel = false, bool rate = false}) => ManageBookingTile(
+          booking: b,
+          trip: trip,
+          busy: state.busyId == b.id,
+          decide: decide,
+          cancel: cancel,
+          rate: rate,
         );
 
     return ListView(
@@ -152,16 +131,7 @@ class _Body extends StatelessWidget {
           TripStatusChip(trip.status),
         ]),
         const SizedBox(height: 12),
-        SectionCard(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            RouteTimeline(stops: trip.stops),
-            const Divider(),
-            const SizedBox(height: 8),
-            Text(l.myTripsSeatsBooked(trip.approvedSeats ?? 0, trip.seatsTotal), style: theme.textTheme.titleSmall),
-            const SizedBox(height: 4),
-            Text('${fmt.price(trip.price)} · ${l.tripPerSeat}', style: theme.textTheme.bodyMedium),
-          ]),
-        ),
+        _Summary(trip: trip),
         if (state.pending.isNotEmpty) ...[
           _Heading(l.managePending),
           for (final b in state.pending) tile(b, decide: upcoming),
@@ -204,4 +174,28 @@ class _Heading extends StatelessWidget {
         padding: const EdgeInsets.only(top: 20, bottom: 10),
         child: Text(text, style: Theme.of(context).textTheme.titleMedium),
       );
+}
+
+/// The route, booked seats and price of the trip.
+class _Summary extends StatelessWidget {
+  const _Summary({required this.trip});
+
+  final Trip trip;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final fmt = Formatters.of(context);
+    return SectionCard(
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        RouteTimeline(stops: trip.stops),
+        const Divider(),
+        const SizedBox(height: 8),
+        Text(l.myTripsSeatsBooked(trip.approvedSeats ?? 0, trip.seatsTotal), style: theme.textTheme.titleSmall),
+        const SizedBox(height: 4),
+        Text('${fmt.price(trip.price)} · ${l.tripPerSeat}', style: theme.textTheme.bodyMedium),
+      ]),
+    );
+  }
 }
