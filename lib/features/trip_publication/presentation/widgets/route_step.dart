@@ -149,7 +149,8 @@ class _StopTime extends StatelessWidget {
           style: TextButton.styleFrom(alignment: Alignment.centerLeft, padding: EdgeInsets.zero),
           onPressed: () async {
             final s = cubit.state;
-            final initial = value != null ? TimeOfDay.fromDateTime(value!) : s.time;
+            final initial =
+                value != null ? TimeOfDay.fromDateTime(value!) : TimeOfDay(hour: s.time.hour, minute: s.time.minute);
             final t = await showTimePicker(context: context, initialTime: initial);
             if (t == null) return;
             var at = DateTime(s.date.year, s.date.month, s.date.day, t.hour, t.minute);

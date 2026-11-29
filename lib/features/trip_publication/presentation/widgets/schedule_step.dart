@@ -48,8 +48,9 @@ class ScheduleStep extends StatelessWidget {
               subtitle: Text(fmt.time(s.departsAt), style: theme.textTheme.titleMedium),
               trailing: const Icon(Icons.edit_rounded),
               onTap: () async {
-                final t = await showTimePicker(context: context, initialTime: s.time);
-                if (t != null) cubit.setTime(t);
+                final t = await showTimePicker(
+                    context: context, initialTime: TimeOfDay(hour: s.time.hour, minute: s.time.minute));
+                if (t != null) cubit.setTime(t.hour, t.minute);
               },
             ),
           ]),

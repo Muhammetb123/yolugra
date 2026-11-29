@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:yolugra/core/bloc/paged_cubit.dart';
@@ -269,7 +268,7 @@ void main() {
           c
             ..setStopLocation(0, ashgabat)
             ..setStopLocation(1, mary)
-            ..setTime(const TimeOfDay(hour: 23, minute: 59));
+            ..setTime(23, 59);
           await c.submit();
         },
         verify: (c) {

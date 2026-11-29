@@ -1,5 +1,4 @@
 import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/bloc/paged_cubit.dart';
@@ -38,7 +37,8 @@ class PublishTripState extends Equatable {
   final PublishStep step;
   final List<StopDraft> stops;
   final DateTime date;
-  final TimeOfDay time;
+  /// Departure time of day, local.
+  final ({int hour, int minute}) time;
   final Duration duration;
   final List<Vehicle> vehicles;
   final LoadStatus vehiclesStatus;
@@ -63,7 +63,7 @@ class PublishTripState extends Equatable {
     PublishStep? step,
     List<StopDraft>? stops,
     DateTime? date,
-    TimeOfDay? time,
+    ({int hour, int minute})? time,
     Duration? duration,
     List<Vehicle>? vehicles,
     LoadStatus? vehiclesStatus,
@@ -113,8 +113,8 @@ class PublishTripCubit extends Cubit<PublishTripState> {
   final VehicleRepository _vehicles;
 
   static PublishTripState _initial(DateTime now) {
-    final tomorrow = DateUtils.dateOnly(now).add(const Duration(days: 1));
-    return PublishTripState(date: tomorrow, time: const TimeOfDay(hour: 8, minute: 0));
+    final tomorrow = DateTime(now.year, now.month, now.day + 1);
+    return PublishTripState(date: tomorrow, time: (hour: 8, minute: 0));
   }
 
   Future<void> loadVehicles({String? select}) async {
@@ -169,7 +169,7 @@ class PublishTripCubit extends Cubit<PublishTripState> {
 
   // Schedule.
   void setDate(DateTime d) => emit(state.copyWith(date: d));
-  void setTime(TimeOfDay t) => emit(state.copyWith(time: t));
+  void setTime(int hour, int minute) => emit(state.copyWith(time: (hour: hour, minute: minute)));
   void setDuration(Duration d) => emit(state.copyWith(duration: d));
 
   // Vehicle and seats.
