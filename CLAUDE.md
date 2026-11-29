@@ -152,16 +152,9 @@ find lib -name '*.dart' ! -name '*.g.dart' ! -name '*.gr.dart' ! -path '*/genera
 
 ### Known violations (updated 2026-11-30)
 
-Fix as separate tasks; do not copy these patterns. Fixed so far: no repository calls from pages or
-widgets, `sl` only in `create:` and in the show functions of dialogs and sheets, no Flutter in
-cubits, `trips/domain/trip.dart` split. The layer imports are clean.
+The layer, `sl`, size and function-length checks above pass, with one exception:
 
-- **`build` over 80 lines:** `trip_manage_page.dart` (86), `edit_trip_page.dart` (84),
-  `vehicle_form_page.dart` (90), `trips/presentation/widgets/trip_card.dart` (88),
-  `booking_sheet.dart` (81), `filters_sheet.dart` (85).
-- **Functions over 40 lines:** `app/theme/app_theme.dart` `_build` (74), `push_service.dart` `enable` (44),
-  `trips_repository_impl.dart` `tripFromJson` (44).
-- **Over 300 lines:** `app/localization/tk_localizations.dart` (341): Turkmen date and Material
-  strings, data rather than logic; split per delegate when touched.
+- **Over 300 lines:** `app/localization/tk_localizations.dart` (341): Turkmen date and Material strings,
+  data rather than logic; split per delegate when touched.
 - **Presentation-only features** `home`, `my_trips`, `trip_details`, `trip_publication`, `trip_search` use the
   `trips` and `bookings` domains; that is allowed by the rules above.

@@ -87,14 +87,7 @@ abstract final class AppTheme {
     final text = _text(base.textTheme.apply(bodyColor: scheme.onSurface, displayColor: scheme.onSurface));
     return base.copyWith(
       textTheme: text,
-      appBarTheme: AppBarTheme(
-        backgroundColor: scaffold,
-        foregroundColor: scheme.onSurface,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        centerTitle: false,
-        titleTextStyle: text.titleLarge?.copyWith(fontWeight: FontWeight.w800),
-      ),
+      appBarTheme: _appBar(scheme, text, scaffold),
       cardTheme: CardThemeData(
         color: scheme.surface,
         elevation: 0,
@@ -118,11 +111,7 @@ abstract final class AppTheme {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         side: BorderSide(color: scheme.outlineVariant),
       ),
-      navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: scheme.surface,
-        indicatorColor: scheme.primaryContainer,
-        labelTextStyle: WidgetStatePropertyAll(text.labelSmall?.copyWith(fontWeight: FontWeight.w600)),
-      ),
+      navigationBarTheme: _navigationBar(scheme, text),
       bottomSheetTheme: const BottomSheetThemeData(
         showDragHandle: true,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
@@ -132,6 +121,21 @@ abstract final class AppTheme {
       extensions: [_statusColors(scheme)],
     );
   }
+
+  static AppBarTheme _appBar(ColorScheme scheme, TextTheme text, Color background) => AppBarTheme(
+        backgroundColor: background,
+        foregroundColor: scheme.onSurface,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        centerTitle: false,
+        titleTextStyle: text.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+      );
+
+  static NavigationBarThemeData _navigationBar(ColorScheme scheme, TextTheme text) => NavigationBarThemeData(
+        backgroundColor: scheme.surface,
+        indicatorColor: scheme.primaryContainer,
+        labelTextStyle: WidgetStatePropertyAll(text.labelSmall?.copyWith(fontWeight: FontWeight.w600)),
+      );
 
   static TextTheme _text(TextTheme t) => t.copyWith(
         headlineMedium: t.headlineMedium?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.5),
