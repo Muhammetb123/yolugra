@@ -33,11 +33,6 @@ class _FiltersSheetState extends State<_FiltersSheet> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final theme = Theme.of(context);
-    Widget heading(String t) => Padding(
-      padding: const EdgeInsets.only(top: 20, bottom: 8),
-      child: Text(t, style: theme.textTheme.titleMedium),
-    );
     return DraggableScrollableSheet(
       expand: false,
       initialChildSize: 0.85,
@@ -49,19 +44,13 @@ class _FiltersSheetState extends State<_FiltersSheet> {
               controller: scroll,
               padding: const EdgeInsets.symmetric(horizontal: 20),
               children: [
-                Row(
-                  children: [
-                    Expanded(child: Text(l.searchFilters, style: theme.textTheme.titleLarge)),
-                    TextButton(
-                      onPressed: () => setState(() {
-                        _q = _q.withoutFilters();
-                        _price.clear();
-                      }),
-                      child: Text(l.filterReset),
-                    ),
-                  ],
+                _SheetHeader(
+                  onReset: () => setState(() {
+                    _q = _q.withoutFilters();
+                    _price.clear();
+                  }),
                 ),
-                heading(l.searchSort),
+                _Heading(l.searchSort),
                 _Choices<SearchSort>(
                   options: [
                     (SearchSort.departure, l.sortDeparture),
@@ -72,7 +61,7 @@ class _FiltersSheetState extends State<_FiltersSheet> {
                   selected: _q.sort,
                   onSelected: (s) => setState(() => _q = _q.copyWith(sort: s)),
                 ),
-                heading(l.filterDepartureTime),
+                _Heading(l.filterDepartureTime),
                 _Choices<TimeWindow>(
                   options: [
                     (TimeWindow.any, l.filterTimeAny),
@@ -83,16 +72,16 @@ class _FiltersSheetState extends State<_FiltersSheet> {
                   selected: _q.timeWindow,
                   onSelected: (w) => setState(() => _q = _q.copyWith(timeWindow: w)),
                 ),
-                heading(l.filterPriceMax),
+                _Heading(l.filterPriceMax),
                 TextField(
                   controller: _price,
                   keyboardType: TextInputType.number,
                   decoration: InputDecoration(suffixText: 'TMT', hintText: l.commonOptional),
                   onChanged: (v) => _q = _q.copyWith(priceMax: () => double.tryParse(v)),
                 ),
-                heading(l.filterComfort),
+                _Heading(l.filterComfort),
                 _ComfortSwitches(query: _q, onChanged: (q) => setState(() => _q = q)),
-                heading(l.filterLuggage),
+                _Heading(l.filterLuggage),
                 _Choices<LuggageSize?>(
                   options: [
                     (null, l.filterAny),
@@ -116,6 +105,34 @@ class _FiltersSheetState extends State<_FiltersSheet> {
       ),
     );
   }
+}
+
+/// The sheet's title with the reset button.
+class _SheetHeader extends StatelessWidget {
+  const _SheetHeader({required this.onReset});
+
+  final VoidCallback onReset;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      Expanded(child: Text(context.l10n.searchFilters, style: Theme.of(context).textTheme.titleLarge)),
+      TextButton(onPressed: onReset, child: Text(context.l10n.filterReset)),
+    ],
+  );
+}
+
+/// The title of one group of filters.
+class _Heading extends StatelessWidget {
+  const _Heading(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: 20, bottom: 8),
+    child: Text(text, style: Theme.of(context).textTheme.titleMedium),
+  );
 }
 
 /// One choice among labelled options, as chips.

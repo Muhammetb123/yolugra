@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -7,14 +5,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../app/localization/l10n.dart';
 import '../../../../core/bloc/paged_cubit.dart';
-import '../../../../core/config/app_config.dart';
 import '../../../../core/widgets/app_buttons.dart';
 import '../../../../core/widgets/feedback.dart';
-import '../../../../core/widgets/photo_source.dart';
 import '../../../../init/dependency_injection.dart';
 import '../../domain/vehicle.dart';
 import '../bloc/vehicle_cubits.dart';
 import '../widgets/vehicle_labels.dart';
+import '../widgets/vehicle_photo_picker.dart';
 
 /// Adds or edits a car. Pops with the saved vehicle.
 @RoutePage()
@@ -82,26 +79,22 @@ class _FormState extends State<_Form> {
     );
   }
 
+  /// Pops with the saved vehicle, or shows why saving failed.
+  void _onState(BuildContext context, VehicleFormState s) {
+    if (s.status == LoadStatus.success && s.saved != null) {
+      showMessage(context, context.l10n.vehicleSaved);
+      context.router.maybePop(s.saved);
+    } else if (s.status == LoadStatus.failure) {
+      showError(context, s.error!);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    String? required(String? v, int max) {
-      final t = v?.trim() ?? '';
-      if (t.isEmpty) return l.validationRequired;
-      if (t.length > max) return l.validationTooLong(max);
-      return null;
-    }
-
     final existingPhoto = widget.vehicle?.photoUrl;
     return BlocConsumer<VehicleFormCubit, VehicleFormState>(
-      listener: (context, s) {
-        if (s.status == LoadStatus.success && s.saved != null) {
-          showMessage(context, l.vehicleSaved);
-          context.router.maybePop(s.saved);
-        } else if (s.status == LoadStatus.failure) {
-          showError(context, s.error!);
-        }
-      },
+      listener: _onState,
       builder: (context, s) => Scaffold(
         appBar: AppBar(title: Text(widget.vehicle == null ? l.vehicleAdd : l.vehicleEdit)),
         body: Form(
@@ -109,61 +102,46 @@ class _FormState extends State<_Form> {
           child: ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              _PhotoPicker(path: _photo, existingUrl: existingPhoto, onPicked: (path) => setState(() => _photo = path)),
+              VehiclePhotoPicker(
+                path: _photo,
+                existingUrl: existingPhoto,
+                onPicked: (path) => setState(() => _photo = path),
+              ),
               const SizedBox(height: 16),
-              TextFormField(
+              _RequiredField(
                 controller: _brand,
-                textCapitalization: TextCapitalization.words,
-                decoration: InputDecoration(labelText: l.vehicleBrand, hintText: l.vehicleBrandHint),
-                validator: (v) => required(v, _nameMax),
+                label: l.vehicleBrand,
+                hint: l.vehicleBrandHint,
+                max: _nameMax,
+                capitalization: TextCapitalization.words,
               ),
               const SizedBox(height: 12),
-              TextFormField(
+              _RequiredField(
                 controller: _model,
-                textCapitalization: TextCapitalization.words,
-                decoration: InputDecoration(labelText: l.vehicleModel, hintText: l.vehicleModelHint),
-                validator: (v) => required(v, _nameMax),
+                label: l.vehicleModel,
+                hint: l.vehicleModelHint,
+                max: _nameMax,
+                capitalization: TextCapitalization.words,
               ),
               const SizedBox(height: 12),
-              TextFormField(
+              _RequiredField(
                 controller: _color,
-                textCapitalization: TextCapitalization.sentences,
-                decoration: InputDecoration(labelText: l.vehicleColor),
-                validator: (v) => required(v, _colorMax),
+                label: l.vehicleColor,
+                max: _colorMax,
+                capitalization: TextCapitalization.sentences,
               ),
               const SizedBox(height: 12),
-              TextFormField(
+              _RequiredField(
                 controller: _plate,
-                textCapitalization: TextCapitalization.characters,
-                decoration: InputDecoration(
-                  labelText: l.vehiclePlate,
-                  helperText: l.vehiclePlateNote,
-                  helperMaxLines: 2,
-                ),
-                validator: (v) => required(v, _plateMax),
+                label: l.vehiclePlate,
+                helper: l.vehiclePlateNote,
+                max: _plateMax,
+                capitalization: TextCapitalization.characters,
               ),
               const SizedBox(height: 12),
-              TextFormField(
-                controller: _year,
-                keyboardType: TextInputType.number,
-                inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(4)],
-                decoration: InputDecoration(labelText: '${l.vehicleYear} (${l.commonOptional.toLowerCase()})'),
-                validator: (v) {
-                  if (v == null || v.isEmpty) return null;
-                  final y = int.tryParse(v);
-                  return y == null || y < _yearMin || y > _yearMax ? l.validationYear : null;
-                },
-              ),
+              _YearField(controller: _year),
               const SizedBox(height: 12),
-              DropdownButtonFormField<VehicleType?>(
-                initialValue: _type,
-                decoration: InputDecoration(labelText: '${l.vehicleType} (${l.commonOptional.toLowerCase()})'),
-                items: [
-                  DropdownMenuItem(value: null, child: Text(l.commonNotSpecified)),
-                  for (final t in VehicleType.values) DropdownMenuItem(value: t, child: Text(l.vehicleTypeLabel(t))),
-                ],
-                onChanged: (v) => setState(() => _type = v),
-              ),
+              _TypeField(value: _type, onChanged: (v) => setState(() => _type = v)),
               const SizedBox(height: 16),
               CounterField(
                 label: l.vehicleSeats,
@@ -183,43 +161,81 @@ class _FormState extends State<_Form> {
   }
 }
 
-/// The car photo: the one just picked, the stored one, or an invitation to add one.
-class _PhotoPicker extends StatelessWidget {
-  const _PhotoPicker({required this.path, required this.existingUrl, required this.onPicked});
+/// The optional body type.
+class _TypeField extends StatelessWidget {
+  const _TypeField({required this.value, required this.onChanged});
 
-  final String? path;
-  final String? existingUrl;
-  final ValueChanged<String> onPicked;
+  final VehicleType? value;
+  final ValueChanged<VehicleType?> onChanged;
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final picked = path, existing = existingUrl;
-    return GestureDetector(
-      onTap: () async {
-        final p = await pickPhoto(context);
-        if (p != null) onPicked(p);
+    return DropdownButtonFormField<VehicleType?>(
+      initialValue: value,
+      decoration: InputDecoration(labelText: '${l.vehicleType} (${l.commonOptional.toLowerCase()})'),
+      items: [
+        DropdownMenuItem(value: null, child: Text(l.commonNotSpecified)),
+        for (final t in VehicleType.values) DropdownMenuItem(value: t, child: Text(l.vehicleTypeLabel(t))),
+      ],
+      onChanged: onChanged,
+    );
+  }
+}
+
+/// A required text field of at most [max] characters.
+class _RequiredField extends StatelessWidget {
+  const _RequiredField({
+    required this.controller,
+    required this.label,
+    required this.max,
+    required this.capitalization,
+    this.hint,
+    this.helper,
+  });
+
+  final TextEditingController controller;
+  final String label;
+  final int max;
+  final TextCapitalization capitalization;
+  final String? hint;
+  final String? helper;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return TextFormField(
+      controller: controller,
+      textCapitalization: capitalization,
+      decoration: InputDecoration(labelText: label, hintText: hint, helperText: helper, helperMaxLines: 2),
+      validator: (v) {
+        final t = v?.trim() ?? '';
+        if (t.isEmpty) return l.validationRequired;
+        return t.length > max ? l.validationTooLong(max) : null;
       },
-      child: Container(
-        height: 160,
-        clipBehavior: Clip.antiAlias,
-        decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.primaryContainer,
-          borderRadius: BorderRadius.circular(16),
-        ),
-        child: picked != null
-            ? Image.file(File(picked), fit: BoxFit.cover)
-            : existing != null
-            ? Image.network(AppConfig.mediaUrl(existing), fit: BoxFit.cover)
-            : Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Icon(Icons.add_a_photo_outlined, size: 36),
-                  const SizedBox(height: 8),
-                  Text('${l.vehiclePhoto} (${l.commonOptional.toLowerCase()})'),
-                ],
-              ),
-      ),
+    );
+  }
+}
+
+/// The optional model year, four digits within the backend's range.
+class _YearField extends StatelessWidget {
+  const _YearField({required this.controller});
+
+  final TextEditingController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return TextFormField(
+      controller: controller,
+      keyboardType: TextInputType.number,
+      inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(4)],
+      decoration: InputDecoration(labelText: '${l.vehicleYear} (${l.commonOptional.toLowerCase()})'),
+      validator: (v) {
+        if (v == null || v.isEmpty) return null;
+        final y = int.tryParse(v);
+        return y == null || y < _yearMin || y > _yearMax ? l.validationYear : null;
+      },
     );
   }
 }

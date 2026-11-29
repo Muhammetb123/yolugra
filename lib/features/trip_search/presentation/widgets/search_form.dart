@@ -7,6 +7,12 @@ import '../../../locations/domain/location.dart';
 import '../../../locations/presentation/widgets/location_picker.dart';
 import '../../../trips/domain/trip.dart';
 
+/// How many days ahead a search may look; trips are published at most 90 days ahead.
+const _searchAheadDays = 90;
+
+/// The most seats one search asks for.
+const _seatsMax = 8;
+
 /// From, to, date and passengers. Calls [onSearch] with the query.
 class SearchForm extends StatefulWidget {
   const SearchForm({super.key, this.initial = const SearchQuery(), required this.onSearch});
@@ -32,7 +38,7 @@ class _SearchFormState extends State<SearchForm> {
     final d = await showDatePicker(
       context: context,
       firstDate: DateUtils.dateOnly(now),
-      lastDate: now.add(const Duration(days: 90)),
+      lastDate: now.add(const Duration(days: _searchAheadDays)),
       initialDate: _q.date ?? now,
     );
     if (d != null) setState(() => _q = _q.copyWith(date: () => d));
@@ -42,46 +48,20 @@ class _SearchFormState extends State<SearchForm> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final lang = context.languageCode;
-    final theme = Theme.of(context);
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(8),
         child: Column(
           children: [
-            Stack(
-              alignment: Alignment.centerRight,
-              children: [
-                Column(
-                  children: [
-                    _Field(
-                      icon: Icons.trip_origin_rounded,
-                      label: l.homeFrom,
-                      value: _q.from?.name(lang),
-                      placeholder: l.searchAnywhere,
-                      onTap: () => _pick(true),
-                    ),
-                    const Divider(indent: 48),
-                    _Field(
-                      icon: Icons.place_rounded,
-                      label: l.homeTo,
-                      value: _q.to?.name(lang),
-                      placeholder: l.searchAnywhere,
-                      onTap: () => _pick(false),
-                    ),
-                  ],
-                ),
-                Padding(
-                  padding: const EdgeInsets.only(right: 8),
-                  child: IconButton.filledTonal(
-                    tooltip: l.homeSwap,
-                    onPressed: () => setState(() {
-                      final from = _q.from;
-                      _q = _q.copyWith(from: () => _q.to, to: () => from);
-                    }),
-                    icon: const Icon(Icons.swap_vert_rounded),
-                  ),
-                ),
-              ],
+            _RouteFields(
+              from: _q.from?.name(lang),
+              to: _q.to?.name(lang),
+              onPickFrom: () => _pick(true),
+              onPickTo: () => _pick(false),
+              onSwap: () => setState(() {
+                final from = _q.from;
+                _q = _q.copyWith(from: () => _q.to, to: () => from);
+              }),
             ),
             const Divider(indent: 48),
             Row(
@@ -104,23 +84,9 @@ class _SearchFormState extends State<SearchForm> {
               ],
             ),
             const Divider(indent: 48),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 4, 4, 4),
-              child: Row(
-                children: [
-                  Icon(Icons.person_rounded, color: theme.colorScheme.primary),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: CounterField(
-                      label: l.passengersCount(_q.seats),
-                      value: _q.seats,
-                      min: 1,
-                      max: 8,
-                      onChanged: (v) => setState(() => _q = _q.copyWith(seats: v)),
-                    ),
-                  ),
-                ],
-              ),
+            _SeatsRow(
+              seats: _q.seats,
+              onChanged: (v) => setState(() => _q = _q.copyWith(seats: v)),
             ),
             const SizedBox(height: 8),
             Padding(
@@ -136,6 +102,88 @@ class _SearchFormState extends State<SearchForm> {
       ),
     );
   }
+}
+
+/// The from and to fields with a button that swaps them.
+class _RouteFields extends StatelessWidget {
+  const _RouteFields({
+    required this.from,
+    required this.to,
+    required this.onPickFrom,
+    required this.onPickTo,
+    required this.onSwap,
+  });
+
+  final String? from;
+  final String? to;
+  final VoidCallback onPickFrom;
+  final VoidCallback onPickTo;
+  final VoidCallback onSwap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return Stack(
+      alignment: Alignment.centerRight,
+      children: [
+        Column(
+          children: [
+            _Field(
+              icon: Icons.trip_origin_rounded,
+              label: l.homeFrom,
+              value: from,
+              placeholder: l.searchAnywhere,
+              onTap: onPickFrom,
+            ),
+            const Divider(indent: 48),
+            _Field(
+              icon: Icons.place_rounded,
+              label: l.homeTo,
+              value: to,
+              placeholder: l.searchAnywhere,
+              onTap: onPickTo,
+            ),
+          ],
+        ),
+        Padding(
+          padding: const EdgeInsets.only(right: 8),
+          child: IconButton.filledTonal(
+            tooltip: l.homeSwap,
+            onPressed: onSwap,
+            icon: const Icon(Icons.swap_vert_rounded),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// How many passengers the search is for.
+class _SeatsRow extends StatelessWidget {
+  const _SeatsRow({required this.seats, required this.onChanged});
+
+  final int seats;
+  final ValueChanged<int> onChanged;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(12, 4, 4, 4),
+    child: Row(
+      children: [
+        Icon(Icons.person_rounded, color: Theme.of(context).colorScheme.primary),
+        const SizedBox(width: 12),
+        Expanded(
+          child: CounterField(
+            label: context.l10n.passengersCount(seats),
+            value: seats,
+            min: 1,
+            max: _seatsMax,
+            onChanged: onChanged,
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 class _Field extends StatelessWidget {

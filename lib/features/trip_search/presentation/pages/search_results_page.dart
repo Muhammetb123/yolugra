@@ -84,38 +84,54 @@ class _ResultsView extends StatelessWidget {
                   ),
                 ],
               ),
-              LoadStatus.success => NotificationListener<ScrollNotification>(
-                onNotification: (n) {
-                  if (n.metrics.pixels > n.metrics.maxScrollExtent - 300) bloc.add(const TripSearchNextPage());
-                  return false;
-                },
-                child: ListView.separated(
-                  padding: const EdgeInsets.all(16),
-                  itemCount: state.trips.length + (state.hasMore ? 1 : 0),
-                  separatorBuilder: (_, _) => const SizedBox(height: 12),
-                  itemBuilder: (context, i) {
-                    if (i == state.trips.length) {
-                      return const Padding(padding: EdgeInsets.all(16), child: LoadingView());
-                    }
-                    final t = state.trips[i];
-                    return TripCard(
-                      trip: t,
-                      onTap: () => context.router.push(
-                        TripDetailsRoute(
-                          tripId: t.id,
-                          seats: q.seats,
-                          pickup: t.match?.pickupOrder,
-                          dropoff: t.match?.dropoffOrder,
-                        ),
-                      ),
-                    );
-                  },
-                ),
-              ),
+              LoadStatus.success => _ResultsList(state: state),
             },
           ),
         );
       },
+    );
+  }
+}
+
+/// How close to the end of the list the next page starts loading, in pixels.
+const _loadMoreExtent = 300.0;
+
+/// The found trips, loading the next page near the end.
+class _ResultsList extends StatelessWidget {
+  const _ResultsList({required this.state});
+
+  final TripSearchState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final bloc = context.read<TripSearchBloc>();
+    return NotificationListener<ScrollNotification>(
+      onNotification: (n) {
+        if (n.metrics.pixels > n.metrics.maxScrollExtent - _loadMoreExtent) bloc.add(const TripSearchNextPage());
+        return false;
+      },
+      child: ListView.separated(
+        padding: const EdgeInsets.all(16),
+        itemCount: state.trips.length + (state.hasMore ? 1 : 0),
+        separatorBuilder: (_, _) => const SizedBox(height: 12),
+        itemBuilder: (context, i) {
+          if (i == state.trips.length) {
+            return const Padding(padding: EdgeInsets.all(16), child: LoadingView());
+          }
+          final t = state.trips[i];
+          return TripCard(
+            trip: t,
+            onTap: () => context.router.push(
+              TripDetailsRoute(
+                tripId: t.id,
+                seats: state.query.seats,
+                pickup: t.match?.pickupOrder,
+                dropoff: t.match?.dropoffOrder,
+              ),
+            ),
+          );
+        },
+      ),
     );
   }
 }

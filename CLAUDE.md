@@ -145,7 +145,7 @@ grep -rnE "^import '.*/(data|presentation)/" lib/features/*/domain
 grep -rnE "^import 'package:(flutter|dio|get_it|shared_preferences)" lib/features/*/domain
 grep -rnE "^import '.*/data/" lib/features/*/presentation
 grep -rnE "fromJson|toJson" lib/features/*/domain
-grep -rnE "sl<|sl\(\)" lib/features/*/presentation/widgets
+grep -rnE "sl<|sl\(\)" lib/features/*/presentation/widgets | grep -vE "(builder|create): \(_\) =>"  # a show function builds its route
 grep -rnE "^import 'package:flutter/(material|widgets)\.dart'" lib/features/*/presentation/bloc
 find lib -name '*.dart' ! -name '*.g.dart' ! -name '*.gr.dart' ! -path '*/generated/*' | xargs wc -l | awk '$1>300 && $2!="total"'
 ```
