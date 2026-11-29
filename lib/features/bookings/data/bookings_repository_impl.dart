@@ -6,21 +6,21 @@ import '../../trips/domain/trip.dart';
 import '../domain/booking.dart';
 
 Booking bookingFromJson(Map<String, dynamic> j) => Booking(
-      id: j['id'] as String,
-      tripId: j['trip_id'] as String,
-      status: fromWire(BookingStatus.values, j['status'], BookingStatus.pending),
-      seats: j['seats'] as int,
-      pickupOrder: j['pickup_order'] as int,
-      dropoffOrder: j['dropoff_order'] as int,
-      luggage: fromWire(LuggageSize.values, j['luggage'], LuggageSize.unspecified),
-      message: j['message'] as String?,
-      createdAt: DateTime.parse(j['created_at'] as String),
-      decidedAt: parseTime(j['decided_at']),
-      passenger: userSummaryFromJson(j['passenger'] as Map<String, dynamic>),
-      trip: j['trip'] == null ? null : tripFromJson(j['trip'] as Map<String, dynamic>),
-      contactPhone: j['contact_phone'] as String?,
-      reviewed: j['reviewed'] as bool? ?? false,
-    );
+  id: j['id'] as String,
+  tripId: j['trip_id'] as String,
+  status: fromWire(BookingStatus.values, j['status'], BookingStatus.pending),
+  seats: j['seats'] as int,
+  pickupOrder: j['pickup_order'] as int,
+  dropoffOrder: j['dropoff_order'] as int,
+  luggage: fromWire(LuggageSize.values, j['luggage'], LuggageSize.unspecified),
+  message: j['message'] as String?,
+  createdAt: DateTime.parse(j['created_at'] as String),
+  decidedAt: parseTime(j['decided_at']),
+  passenger: userSummaryFromJson(j['passenger'] as Map<String, dynamic>),
+  trip: j['trip'] == null ? null : tripFromJson(j['trip'] as Map<String, dynamic>),
+  contactPhone: j['contact_phone'] as String?,
+  reviewed: j['reviewed'] as bool? ?? false,
+);
 
 class BookingsRepositoryImpl implements BookingsRepository {
   BookingsRepositoryImpl(this._api);
@@ -31,13 +31,18 @@ class BookingsRepositoryImpl implements BookingsRepository {
       (res['items'] as List).cast<Map<String, dynamic>>().map(bookingFromJson).toList();
 
   @override
-  Future<Booking> request(BookingRequest r) async => bookingFromJson(await _api.post('/v1/trips/${r.tripId}/bookings', body: {
+  Future<Booking> request(BookingRequest r) async => bookingFromJson(
+    await _api.post(
+      '/v1/trips/${r.tripId}/bookings',
+      body: {
         'pickup_order': r.pickupOrder,
         'dropoff_order': r.dropoffOrder,
         'seats': r.seats,
         'luggage': wire(r.luggage),
         'message': r.message,
-      }));
+      },
+    ),
+  );
 
   @override
   Future<Booking> booking(String id) async => bookingFromJson(await _api.get('/v1/bookings/$id'));

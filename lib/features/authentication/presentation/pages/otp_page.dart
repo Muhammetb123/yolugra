@@ -24,8 +24,10 @@ class OtpPage extends StatelessWidget {
   final String? devCode;
 
   @override
-  Widget build(BuildContext context) =>
-      BlocProvider(create: (_) => OtpCubit(sl(), phone, devCode: devCode), child: _OtpView(phone: phone));
+  Widget build(BuildContext context) => BlocProvider(
+    create: (_) => OtpCubit(sl(), phone, devCode: devCode),
+    child: _OtpView(phone: phone),
+  );
 }
 
 class _OtpView extends StatefulWidget {
@@ -67,12 +69,16 @@ class _OtpViewState extends State<_OtpView> {
               children: [
                 Text(l.authCodeTitle, style: theme.textTheme.headlineMedium),
                 const SizedBox(height: 12),
-                Text(l.authCodeSentTo(Formatters.phone(widget.phone)),
-                    style: theme.textTheme.bodyLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+                Text(
+                  l.authCodeSentTo(Formatters.phone(widget.phone)),
+                  style: theme.textTheme.bodyLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                ),
                 const SizedBox(height: 32),
                 CodeField(
                   controller: _code,
-                  errorText: state.status == LoadStatus.failure && state.error != null ? errorText(l, state.error!) : null,
+                  errorText: state.status == LoadStatus.failure && state.error != null
+                      ? errorText(l, state.error!)
+                      : null,
                   onCompleted: cubit.verify,
                 ),
                 if (kDebugMode && state.devCode != null) ...[
@@ -88,10 +94,15 @@ class _OtpViewState extends State<_OtpView> {
                 const SizedBox(height: 12),
                 Center(
                   child: state.resendIn > 0
-                      ? Text(l.authResendIn(state.resendIn), style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant))
+                      ? Text(
+                          l.authResendIn(state.resendIn),
+                          style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                        )
                       : TextButton(onPressed: state.resending ? null : cubit.resend, child: Text(l.authResend)),
                 ),
-                Center(child: TextButton(onPressed: () => context.router.maybePop(), child: Text(l.authChangeNumber))),
+                Center(
+                  child: TextButton(onPressed: () => context.router.maybePop(), child: Text(l.authChangeNumber)),
+                ),
               ],
             ),
           );

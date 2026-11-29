@@ -54,7 +54,10 @@ class _LocationSheetState extends State<_LocationSheet> {
             child: BlocBuilder<LocationsCubit, LocationsState>(
               builder: (context, state) {
                 if (state.status == LoadStatus.failure && state.all.isEmpty) {
-                  return ErrorView(error: state.error!, onRetry: () => context.read<LocationsCubit>().load(refresh: true));
+                  return ErrorView(
+                    error: state.error!,
+                    onRetry: () => context.read<LocationsCubit>().load(refresh: true),
+                  );
                 }
                 if (state.all.isEmpty) return const LoadingView();
                 final tiles = _tiles(state, lang, l);
@@ -71,13 +74,15 @@ class _LocationSheetState extends State<_LocationSheet> {
   List<Widget> _tiles(LocationsState s, String lang, AppLocalizations l) {
     final theme = Theme.of(context);
     Widget tile(Location loc, {String? subtitle, bool indent = false}) => ListTile(
-          contentPadding: EdgeInsets.only(left: indent ? 16 : 0),
-          leading: Icon(loc.type == LocationType.welayat ? Icons.map_outlined : Icons.location_city_rounded,
-              color: theme.colorScheme.primary),
-          title: Text(loc.name(lang)),
-          subtitle: subtitle == null ? null : Text(subtitle),
-          onTap: () => Navigator.pop(context, loc),
-        );
+      contentPadding: EdgeInsets.only(left: indent ? 16 : 0),
+      leading: Icon(
+        loc.type == LocationType.welayat ? Icons.map_outlined : Icons.location_city_rounded,
+        color: theme.colorScheme.primary,
+      ),
+      title: Text(loc.name(lang)),
+      subtitle: subtitle == null ? null : Text(subtitle),
+      onTap: () => Navigator.pop(context, loc),
+    );
 
     final out = <Widget>[];
     for (final city in s.topLevelCities.where((c) => c.matches(_query))) {
@@ -87,11 +92,15 @@ class _LocationSheetState extends State<_LocationSheet> {
       final children = s.childrenOf(w.id).where((c) => c.matches(_query) || w.matches(_query)).toList();
       final showWelayat = widget.allowWelayat && w.matches(_query);
       if (children.isEmpty && !showWelayat) continue;
-      out.add(Padding(
-        padding: const EdgeInsets.only(top: 16, bottom: 4),
-        child: Text('${w.name(lang)} · ${l.locationTypeWelayat}',
-            style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-      ));
+      out.add(
+        Padding(
+          padding: const EdgeInsets.only(top: 16, bottom: 4),
+          child: Text(
+            '${w.name(lang)} · ${l.locationTypeWelayat}',
+            style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+          ),
+        ),
+      );
       if (widget.allowWelayat) out.add(tile(w, subtitle: l.locationWholeWelayat, indent: true));
       for (final c in children) {
         out.add(tile(c, indent: true));

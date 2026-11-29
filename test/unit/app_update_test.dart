@@ -49,7 +49,12 @@ void main() {
       AppUpdateCubit(repo, updater, prefs, refused: refused, now: () => now);
 
   test('reads the backend answer', () {
-    final i = updateInfoFromJson(const {'update': 'required', 'latest_build': 3, 'store_url': 'https://x', 'message': ' '});
+    final i = updateInfoFromJson(const {
+      'update': 'required',
+      'latest_build': 3,
+      'store_url': 'https://x',
+      'message': ' ',
+    });
     expect([i.kind, i.latestBuild, i.storeUrl, i.message], [UpdateKind.required, 3, 'https://x', null]);
     expect(updateInfoFromJson(const {'update': 'something'}).kind, UpdateKind.none);
     expect(const AppBuild(platform: 'android', build: 2).headers, {'X-App-Platform': 'android', 'X-App-Build': '2'});

@@ -15,15 +15,17 @@ class ReviewsRepositoryImpl implements ReviewsRepository {
   @override
   Future<PageResult<Review>> forUser(String userId, {int page = 1}) async {
     final res = await _api.get('/v1/users/$userId/reviews', query: {'page': page});
-    final items = (res['items'] as List).cast<Map<String, dynamic>>().map((j) => Review(
-          id: j['id'] as String,
-          bookingId: j['booking_id'] as String,
-          author: userSummaryFromJson(j['author'] as Map<String, dynamic>),
-          authorRole: fromWire(ReviewerRole.values, j['author_role'], ReviewerRole.passenger),
-          rating: j['rating'] as int,
-          comment: j['comment'] as String?,
-          createdAt: DateTime.parse(j['created_at'] as String),
-        ));
+    final items = (res['items'] as List).cast<Map<String, dynamic>>().map(
+      (j) => Review(
+        id: j['id'] as String,
+        bookingId: j['booking_id'] as String,
+        author: userSummaryFromJson(j['author'] as Map<String, dynamic>),
+        authorRole: fromWire(ReviewerRole.values, j['author_role'], ReviewerRole.passenger),
+        rating: j['rating'] as int,
+        comment: j['comment'] as String?,
+        createdAt: DateTime.parse(j['created_at'] as String),
+      ),
+    );
     return PageResult(items.toList(), res['has_more'] as bool? ?? false);
   }
 }

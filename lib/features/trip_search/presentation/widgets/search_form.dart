@@ -51,11 +51,25 @@ class _SearchFormState extends State<SearchForm> {
             Stack(
               alignment: Alignment.centerRight,
               children: [
-                Column(children: [
-                  _Field(icon: Icons.trip_origin_rounded, label: l.homeFrom, value: _q.from?.name(lang), placeholder: l.searchAnywhere, onTap: () => _pick(true)),
-                  const Divider(indent: 48),
-                  _Field(icon: Icons.place_rounded, label: l.homeTo, value: _q.to?.name(lang), placeholder: l.searchAnywhere, onTap: () => _pick(false)),
-                ]),
+                Column(
+                  children: [
+                    _Field(
+                      icon: Icons.trip_origin_rounded,
+                      label: l.homeFrom,
+                      value: _q.from?.name(lang),
+                      placeholder: l.searchAnywhere,
+                      onTap: () => _pick(true),
+                    ),
+                    const Divider(indent: 48),
+                    _Field(
+                      icon: Icons.place_rounded,
+                      label: l.homeTo,
+                      value: _q.to?.name(lang),
+                      placeholder: l.searchAnywhere,
+                      onTap: () => _pick(false),
+                    ),
+                  ],
+                ),
                 Padding(
                   padding: const EdgeInsets.only(right: 8),
                   child: IconButton.filledTonal(
@@ -81,7 +95,10 @@ class _SearchFormState extends State<SearchForm> {
                     onTap: _pickDate,
                     trailing: _q.date == null
                         ? null
-                        : IconButton(icon: const Icon(Icons.close_rounded), onPressed: () => setState(() => _q = _q.copyWith(date: () => null))),
+                        : IconButton(
+                            icon: const Icon(Icons.close_rounded),
+                            onPressed: () => setState(() => _q = _q.copyWith(date: () => null)),
+                          ),
                   ),
                 ),
               ],
@@ -122,7 +139,14 @@ class _SearchFormState extends State<SearchForm> {
 }
 
 class _Field extends StatelessWidget {
-  const _Field({required this.icon, required this.label, required this.value, required this.placeholder, required this.onTap, this.trailing});
+  const _Field({
+    required this.icon,
+    required this.label,
+    required this.value,
+    required this.placeholder,
+    required this.onTap,
+    this.trailing,
+  });
 
   final IconData icon;
   final String label;
@@ -148,9 +172,13 @@ class _Field extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(label, style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-                  Text(value ?? placeholder,
-                      style: theme.textTheme.titleMedium?.copyWith(color: value == null ? theme.colorScheme.onSurfaceVariant : null),
-                      overflow: TextOverflow.ellipsis),
+                  Text(
+                    value ?? placeholder,
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      color: value == null ? theme.colorScheme.onSurfaceVariant : null,
+                    ),
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ],
               ),
             ),

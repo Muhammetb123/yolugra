@@ -13,7 +13,8 @@ class StopDraft extends Equatable {
   final DateTime? plannedAt;
   final StopType type;
 
-  StopDraft copyWith({Location? location, String? meetingPoint, DateTime? Function()? plannedAt, StopType? type}) => StopDraft(
+  StopDraft copyWith({Location? location, String? meetingPoint, DateTime? Function()? plannedAt, StopType? type}) =>
+      StopDraft(
         location: location ?? this.location,
         meetingPoint: meetingPoint ?? this.meetingPoint,
         plannedAt: plannedAt != null ? plannedAt() : this.plannedAt,
@@ -53,7 +54,18 @@ class TripDraft extends Equatable {
   DateTime get arrivesAt => departsAt.add(duration);
 
   @override
-  List<Object?> get props => [stops, departsAt, duration, vehicleId, seats, price, priceNegotiable, description, conditions, amenities];
+  List<Object?> get props => [
+    stops,
+    departsAt,
+    duration,
+    vehicleId,
+    seats,
+    price,
+    priceNegotiable,
+    description,
+    conditions,
+    amenities,
+  ];
 }
 
 /// A driver's edit of a published trip. Null fields stay unchanged.

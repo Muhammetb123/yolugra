@@ -22,38 +22,42 @@ class ScheduleStep extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       children: [
         SectionCard(
-          child: Column(children: [
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.event_rounded),
-              title: Text(l.publishDate),
-              subtitle: Text(fmt.fullDate(s.date), style: theme.textTheme.titleMedium),
-              trailing: const Icon(Icons.edit_calendar_rounded),
-              onTap: () async {
-                final now = DateTime.now();
-                final d = await showDatePicker(
-                  context: context,
-                  firstDate: DateUtils.dateOnly(now),
-                  lastDate: now.add(const Duration(days: 89)),
-                  initialDate: s.date.isBefore(now) ? now : s.date,
-                );
-                if (d != null) cubit.setDate(d);
-              },
-            ),
-            const Divider(),
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.schedule_rounded),
-              title: Text(l.publishTime),
-              subtitle: Text(fmt.time(s.departsAt), style: theme.textTheme.titleMedium),
-              trailing: const Icon(Icons.edit_rounded),
-              onTap: () async {
-                final t = await showTimePicker(
-                    context: context, initialTime: TimeOfDay(hour: s.time.hour, minute: s.time.minute));
-                if (t != null) cubit.setTime(t.hour, t.minute);
-              },
-            ),
-          ]),
+          child: Column(
+            children: [
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.event_rounded),
+                title: Text(l.publishDate),
+                subtitle: Text(fmt.fullDate(s.date), style: theme.textTheme.titleMedium),
+                trailing: const Icon(Icons.edit_calendar_rounded),
+                onTap: () async {
+                  final now = DateTime.now();
+                  final d = await showDatePicker(
+                    context: context,
+                    firstDate: DateUtils.dateOnly(now),
+                    lastDate: now.add(const Duration(days: 89)),
+                    initialDate: s.date.isBefore(now) ? now : s.date,
+                  );
+                  if (d != null) cubit.setDate(d);
+                },
+              ),
+              const Divider(),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.schedule_rounded),
+                title: Text(l.publishTime),
+                subtitle: Text(fmt.time(s.departsAt), style: theme.textTheme.titleMedium),
+                trailing: const Icon(Icons.edit_rounded),
+                onTap: () async {
+                  final t = await showTimePicker(
+                    context: context,
+                    initialTime: TimeOfDay(hour: s.time.hour, minute: s.time.minute),
+                  );
+                  if (t != null) cubit.setTime(t.hour, t.minute);
+                },
+              ),
+            ],
+          ),
         ),
         const SizedBox(height: 12),
         SectionCard(

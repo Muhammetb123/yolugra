@@ -63,7 +63,14 @@ class ProfileFormCubit extends Cubit<ProfileFormState> {
 }
 
 class ChangePhoneState extends Equatable {
-  const ChangePhoneState({this.status = LoadStatus.initial, this.phone, this.codeSent = false, this.devCode, this.profile, this.error});
+  const ChangePhoneState({
+    this.status = LoadStatus.initial,
+    this.phone,
+    this.codeSent = false,
+    this.devCode,
+    this.profile,
+    this.error,
+  });
 
   final LoadStatus status;
   final String? phone;
@@ -105,7 +112,9 @@ class ChangePhoneCubit extends Cubit<ChangePhoneState> {
       final p = await _repo.confirmPhoneChange(phone, code.trim());
       emit(ChangePhoneState(status: LoadStatus.success, phone: phone, codeSent: true, profile: p));
     } catch (e) {
-      emit(ChangePhoneState(status: LoadStatus.failure, phone: phone, codeSent: true, devCode: state.devCode, error: e));
+      emit(
+        ChangePhoneState(status: LoadStatus.failure, phone: phone, codeSent: true, devCode: state.devCode, error: e),
+      );
     }
   }
 
@@ -169,4 +178,5 @@ class DeleteAccountCubit extends Cubit<DeleteAccountState> {
   }
 }
 
-PagedCubit<Review> reviewsCubit(ReviewsRepository repo, String userId) => PagedCubit((page) => repo.forUser(userId, page: page));
+PagedCubit<Review> reviewsCubit(ReviewsRepository repo, String userId) =>
+    PagedCubit((page) => repo.forUser(userId, page: page));

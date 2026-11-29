@@ -68,7 +68,10 @@ class _ViewState extends State<_View> {
                 maxLength: 500,
                 maxLines: 4,
                 minLines: 2,
-                decoration: InputDecoration(labelText: '${l.bioLabel} (${l.commonOptional.toLowerCase()})', hintText: l.bioHint),
+                decoration: InputDecoration(
+                  labelText: '${l.bioLabel} (${l.commonOptional.toLowerCase()})',
+                  hintText: l.bioHint,
+                ),
               ),
               const SizedBox(height: 16),
               PrimaryButton(

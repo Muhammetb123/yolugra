@@ -66,14 +66,23 @@ class _ViewState extends State<_View> {
               if (!s.codeSent) ...[
                 PhoneField(controller: _phone, label: l.changePhoneNew, errorText: error),
                 const SizedBox(height: 20),
-                PrimaryButton(label: l.authSendCode, loading: s.status == LoadStatus.loading, onPressed: () => cubit.request(_phone.text)),
+                PrimaryButton(
+                  label: l.authSendCode,
+                  loading: s.status == LoadStatus.loading,
+                  onPressed: () => cubit.request(_phone.text),
+                ),
               ] else ...[
                 Text(l.authCodeSentTo(Formatters.phone(s.phone!)), style: theme.textTheme.bodyMedium),
                 const SizedBox(height: 16),
                 CodeField(controller: _code, errorText: error, onCompleted: cubit.confirm),
-                if (kDebugMode && s.devCode != null) Text('DEV: ${s.devCode}', textAlign: TextAlign.center, style: theme.textTheme.labelSmall),
+                if (kDebugMode && s.devCode != null)
+                  Text('DEV: ${s.devCode}', textAlign: TextAlign.center, style: theme.textTheme.labelSmall),
                 const SizedBox(height: 20),
-                PrimaryButton(label: l.authVerify, loading: s.status == LoadStatus.loading, onPressed: () => cubit.confirm(_code.text)),
+                PrimaryButton(
+                  label: l.authVerify,
+                  loading: s.status == LoadStatus.loading,
+                  onPressed: () => cubit.confirm(_code.text),
+                ),
                 TextButton(onPressed: cubit.changeNumber, child: Text(l.authChangeNumber)),
               ],
             ],

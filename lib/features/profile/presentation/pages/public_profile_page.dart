@@ -34,11 +34,13 @@ class PublicProfilePage extends StatelessWidget {
       providers: [
         BlocProvider(create: (_) => PublicProfileCubit(sl(), userId)..load()),
         BlocProvider<PagedCubit<Review>>(create: (_) => reviewsCubit(sl(), userId)..refresh()),
-        BlocProvider(create: (_) {
-          final block = UserBlockCubit(sl(), userId);
-          if (!own) block.load();
-          return block;
-        }),
+        BlocProvider(
+          create: (_) {
+            final block = UserBlockCubit(sl(), userId);
+            if (!own) block.load();
+            return block;
+          },
+        ),
       ],
       child: _View(own: own, tripId: tripId),
     );
@@ -49,7 +51,8 @@ class PublicProfilePage extends StatelessWidget {
 Future<void> _setBlocked(BuildContext context, Profile profile, bool blocked) async {
   final l = context.l10n;
   final cubit = context.read<UserBlockCubit>();
-  if (blocked && !await confirm(context, l.blockConfirm(profile.fullName), confirmLabel: l.blockUser, danger: true)) return;
+  if (blocked && !await confirm(context, l.blockConfirm(profile.fullName), confirmLabel: l.blockUser, danger: true))
+    return;
   final err = await cubit.setBlocked(blocked);
   if (!context.mounted) return;
   if (err == null) {
@@ -79,8 +82,8 @@ class _View extends StatelessWidget {
       ),
       body: p == null
           ? (profileState.status == LoadStatus.failure
-              ? ErrorView(error: profileState.error!, onRetry: context.read<PublicProfileCubit>().load)
-              : const LoadingView())
+                ? ErrorView(error: profileState.error!, onRetry: context.read<PublicProfileCubit>().load)
+                : const LoadingView())
           : NotificationListener<ScrollNotification>(
               onNotification: (n) {
                 if (n.metrics.pixels > n.metrics.maxScrollExtent - 300) context.read<PagedCubit<Review>>().loadMore();
@@ -102,7 +105,11 @@ class _View extends StatelessWidget {
                   else if (reviews.items.isEmpty)
                     EmptyState(icon: Icons.reviews_outlined, title: l.reviewsEmpty)
                   else
-                    for (final r in reviews.items) Padding(padding: const EdgeInsets.only(bottom: 10), child: ReviewTile(review: r)),
+                    for (final r in reviews.items)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 10),
+                        child: ReviewTile(review: r),
+                      ),
                 ],
               ),
             ),
@@ -142,7 +149,10 @@ class _UserMenu extends StatelessWidget {
           value: _UserAction.block,
           child: block.blocked
               ? ListTile(leading: const Icon(Icons.lock_open_rounded), title: Text(l.unblockUser))
-              : ListTile(leading: Icon(Icons.block_rounded, color: error), title: Text(l.blockUser, style: TextStyle(color: error))),
+              : ListTile(
+                  leading: Icon(Icons.block_rounded, color: error),
+                  title: Text(l.blockUser, style: TextStyle(color: error)),
+                ),
         ),
       ],
     );
@@ -163,12 +173,14 @@ class _BlockedBanner extends StatelessWidget {
       color: theme.colorScheme.surfaceContainerHighest,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
-        child: Row(children: [
-          Icon(Icons.block_rounded, color: theme.colorScheme.onSurfaceVariant),
-          const SizedBox(width: 12),
-          Expanded(child: Text(l.blockedBanner, style: theme.textTheme.bodyMedium)),
-          TextButton(onPressed: busy ? null : onUnblock, child: Text(l.unblockUser)),
-        ]),
+        child: Row(
+          children: [
+            Icon(Icons.block_rounded, color: theme.colorScheme.onSurfaceVariant),
+            const SizedBox(width: 12),
+            Expanded(child: Text(l.blockedBanner, style: theme.textTheme.bodyMedium)),
+            TextButton(onPressed: busy ? null : onUnblock, child: Text(l.unblockUser)),
+          ],
+        ),
       ),
     );
   }

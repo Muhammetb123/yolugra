@@ -5,20 +5,20 @@ import '../../profile/data/profile_repository_impl.dart';
 import '../domain/app_notification.dart';
 
 AppNotification notificationFromJson(Map<String, dynamic> j) => AppNotification(
-      id: j['id'] as String,
-      type: fromWire(NotificationType.values, j['type'], NotificationType.unknown),
-      read: j['read'] as bool? ?? false,
-      createdAt: DateTime.parse(j['created_at'] as String),
-      tripId: j['trip_id'] as String?,
-      bookingId: j['booking_id'] as String?,
-      actor: j['actor'] == null ? null : userSummaryFromJson(j['actor'] as Map<String, dynamic>),
-      from: j['from'] == null ? null : locationFromJson(j['from'] as Map<String, dynamic>),
-      to: j['to'] == null ? null : locationFromJson(j['to'] as Map<String, dynamic>),
-      departsAt: parseTime(j['departs_at']),
-      title: j['title'] as String?,
-      body: j['body'] as String?,
-      target: fromWire(NewsTarget.values, j['target'], NewsTarget.inbox),
-    );
+  id: j['id'] as String,
+  type: fromWire(NotificationType.values, j['type'], NotificationType.unknown),
+  read: j['read'] as bool? ?? false,
+  createdAt: DateTime.parse(j['created_at'] as String),
+  tripId: j['trip_id'] as String?,
+  bookingId: j['booking_id'] as String?,
+  actor: j['actor'] == null ? null : userSummaryFromJson(j['actor'] as Map<String, dynamic>),
+  from: j['from'] == null ? null : locationFromJson(j['from'] as Map<String, dynamic>),
+  to: j['to'] == null ? null : locationFromJson(j['to'] as Map<String, dynamic>),
+  departsAt: parseTime(j['departs_at']),
+  title: j['title'] as String?,
+  body: j['body'] as String?,
+  target: fromWire(NewsTarget.values, j['target'], NewsTarget.inbox),
+);
 
 class NotificationsRepositoryImpl implements NotificationsRepository {
   NotificationsRepositoryImpl(this._api);

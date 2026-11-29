@@ -24,15 +24,21 @@ class PagedState<T> extends Equatable {
 
   bool get isEmpty => status == LoadStatus.success && items.isEmpty;
 
-  PagedState<T> copyWith({LoadStatus? status, List<T>? items, bool? hasMore, int? page, bool? loadingMore, Object? error}) =>
-      PagedState(
-        status: status ?? this.status,
-        items: items ?? this.items,
-        hasMore: hasMore ?? this.hasMore,
-        page: page ?? this.page,
-        loadingMore: loadingMore ?? this.loadingMore,
-        error: error,
-      );
+  PagedState<T> copyWith({
+    LoadStatus? status,
+    List<T>? items,
+    bool? hasMore,
+    int? page,
+    bool? loadingMore,
+    Object? error,
+  }) => PagedState(
+    status: status ?? this.status,
+    items: items ?? this.items,
+    hasMore: hasMore ?? this.hasMore,
+    page: page ?? this.page,
+    loadingMore: loadingMore ?? this.loadingMore,
+    error: error,
+  );
 
   @override
   List<Object?> get props => [status, items, hasMore, page, loadingMore, error];
@@ -59,7 +65,14 @@ class PagedCubit<T> extends Cubit<PagedState<T>> {
     emit(state.copyWith(loadingMore: true));
     try {
       final next = await _load(state.page + 1);
-      emit(state.copyWith(items: [...state.items, ...next.items], hasMore: next.hasMore, page: state.page + 1, loadingMore: false));
+      emit(
+        state.copyWith(
+          items: [...state.items, ...next.items],
+          hasMore: next.hasMore,
+          page: state.page + 1,
+          loadingMore: false,
+        ),
+      );
     } catch (e) {
       emit(state.copyWith(loadingMore: false, error: e));
     }

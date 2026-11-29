@@ -8,11 +8,13 @@ import '../domain/app_notification.dart';
 /// Where a news notification leads: trip search (straight to results when the news
 /// names a route), the publication form, or the notification list.
 PageRouteInfo newsRoute(NewsTarget target, {Location? from, Location? to}) => switch (target) {
-      NewsTarget.search when from != null || to != null => SearchResultsRoute(query: SearchQuery(from: from, to: to)),
-      NewsTarget.search => const SearchRoute(),
-      NewsTarget.publish => const PublishTripRoute(),
-      NewsTarget.inbox => const NotificationsRoute(),
-    };
+  NewsTarget.search when from != null || to != null => SearchResultsRoute(
+    query: SearchQuery(from: from, to: to),
+  ),
+  NewsTarget.search => const SearchRoute(),
+  NewsTarget.publish => const PublishTripRoute(),
+  NewsTarget.inbox => const NotificationsRoute(),
+};
 
 /// Opens the screen a notification is about. The inbox and tapped pushes share it.
 /// [newsTarget], [from] and [to] are used for news only.

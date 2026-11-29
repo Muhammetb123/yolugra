@@ -48,8 +48,10 @@ class StarRatingInput extends StatelessWidget {
           IconButton(
             iconSize: 44,
             onPressed: () => onChanged(i),
-            icon: Icon(i <= value ? Icons.star_rounded : Icons.star_outline_rounded,
-                color: i <= value ? AppColors.saffron : Theme.of(context).colorScheme.outline),
+            icon: Icon(
+              i <= value ? Icons.star_rounded : Icons.star_outline_rounded,
+              color: i <= value ? AppColors.saffron : Theme.of(context).colorScheme.outline,
+            ),
           ),
       ],
     );

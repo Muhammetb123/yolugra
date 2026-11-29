@@ -19,7 +19,14 @@ class AppLogo extends StatelessWidget {
 
 /// Eight national digits after a fixed +993 prefix.
 class PhoneField extends StatelessWidget {
-  const PhoneField({super.key, required this.controller, this.errorText, this.onSubmitted, this.autofocus = true, this.label});
+  const PhoneField({
+    super.key,
+    required this.controller,
+    this.errorText,
+    this.onSubmitted,
+    this.autofocus = true,
+    this.label,
+  });
 
   final TextEditingController controller;
   final String? errorText;

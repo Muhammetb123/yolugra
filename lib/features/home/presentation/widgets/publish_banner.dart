@@ -26,10 +26,17 @@ class PublishBanner extends StatelessWidget {
               children: [
                 Text(l.homePublishTitle, style: theme.textTheme.titleLarge?.copyWith(color: scheme.onPrimary)),
                 const SizedBox(height: 6),
-                Text(l.homePublishSubtitle, style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onPrimary.withValues(alpha: 0.85))),
+                Text(
+                  l.homePublishSubtitle,
+                  style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onPrimary.withValues(alpha: 0.85)),
+                ),
                 const SizedBox(height: 14),
                 FilledButton.icon(
-                  style: FilledButton.styleFrom(backgroundColor: scheme.secondary, foregroundColor: scheme.onSecondary, minimumSize: const Size(0, 44)),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: scheme.secondary,
+                    foregroundColor: scheme.onSecondary,
+                    minimumSize: const Size(0, 44),
+                  ),
                   onPressed: onPressed,
                   icon: const Icon(Icons.add_rounded),
                   label: Text(l.homePublishButton),

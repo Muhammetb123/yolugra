@@ -57,10 +57,12 @@ Future<void> configureDependencies({bool pushAvailable = false}) async {
     ..registerSingleton<SessionStorage>(SessionStorage(const FlutterSecureStorage()))
     ..registerSingleton<AppBuild>(build)
     ..registerSingleton<ApiClient>(
-        ApiClient(session: sl(), language: () => sl<SettingsCubit>().state.languageCode, build: build))
+      ApiClient(session: sl(), language: () => sl<SettingsCubit>().state.languageCode, build: build),
+    )
     ..registerLazySingleton<AppUpdateRepository>(() => AppUpdateRepositoryImpl(sl(), sl()))
     ..registerSingleton<AppUpdateCubit>(
-        AppUpdateCubit(sl(), PlayStoreUpdater(), prefs, refused: sl<ApiClient>().updateRequired))
+      AppUpdateCubit(sl(), PlayStoreUpdater(), prefs, refused: sl<ApiClient>().updateRequired),
+    )
     ..registerLazySingleton<ProfileRepository>(() => ProfileRepositoryImpl(sl(), sl()))
     ..registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(sl(), sl(), sl()))
     ..registerLazySingleton<LocationsRepository>(() => LocationsRepositoryImpl(sl()))

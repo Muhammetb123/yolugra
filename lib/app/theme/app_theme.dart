@@ -30,11 +30,11 @@ class StatusColors extends ThemeExtension<StatusColors> {
 
   @override
   StatusColors copyWith({Color? pending, Color? positive, Color? negative, Color? neutral}) => StatusColors(
-        pending: pending ?? this.pending,
-        positive: positive ?? this.positive,
-        negative: negative ?? this.negative,
-        neutral: neutral ?? this.neutral,
-      );
+    pending: pending ?? this.pending,
+    positive: positive ?? this.positive,
+    negative: negative ?? this.negative,
+    neutral: neutral ?? this.neutral,
+  );
 
   @override
   StatusColors lerp(StatusColors? other, double t) => other == null
@@ -52,34 +52,34 @@ abstract final class AppTheme {
   static const gap = 16.0;
 
   static ThemeData light() => _build(
-        ColorScheme.fromSeed(
-          seedColor: AppColors.teal,
-          primary: AppColors.teal,
-          onPrimary: Colors.white,
-          primaryContainer: AppColors.tealSoft,
-          onPrimaryContainer: AppColors.tealDark,
-          secondary: AppColors.saffron,
-          onSecondary: AppColors.ink,
-          secondaryContainer: AppColors.saffronSoft,
-          surface: Colors.white,
-          onSurface: AppColors.ink,
-          onSurfaceVariant: AppColors.inkMuted,
-          outlineVariant: AppColors.line,
-          error: AppColors.danger,
-        ),
-        scaffold: AppColors.sand,
-      );
+    ColorScheme.fromSeed(
+      seedColor: AppColors.teal,
+      primary: AppColors.teal,
+      onPrimary: Colors.white,
+      primaryContainer: AppColors.tealSoft,
+      onPrimaryContainer: AppColors.tealDark,
+      secondary: AppColors.saffron,
+      onSecondary: AppColors.ink,
+      secondaryContainer: AppColors.saffronSoft,
+      surface: Colors.white,
+      onSurface: AppColors.ink,
+      onSurfaceVariant: AppColors.inkMuted,
+      outlineVariant: AppColors.line,
+      error: AppColors.danger,
+    ),
+    scaffold: AppColors.sand,
+  );
 
   static ThemeData dark() => _build(
-        ColorScheme.fromSeed(
-          seedColor: AppColors.teal,
-          brightness: Brightness.dark,
-          primary: const Color(0xFF5CC8B4),
-          secondary: AppColors.saffron,
-          surface: AppColors.nightCard,
-        ),
-        scaffold: AppColors.night,
-      );
+    ColorScheme.fromSeed(
+      seedColor: AppColors.teal,
+      brightness: Brightness.dark,
+      primary: const Color(0xFF5CC8B4),
+      secondary: AppColors.saffron,
+      surface: AppColors.nightCard,
+    ),
+    scaffold: AppColors.night,
+  );
 
   static ThemeData _build(ColorScheme scheme, {required Color scaffold}) {
     final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(radius));
@@ -95,7 +95,11 @@ abstract final class AppTheme {
         shape: shape.copyWith(side: BorderSide(color: scheme.outlineVariant)),
       ),
       filledButtonTheme: FilledButtonThemeData(
-        style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(54), shape: shape, textStyle: text.titleMedium),
+        style: FilledButton.styleFrom(
+          minimumSize: const Size.fromHeight(54),
+          shape: shape,
+          textStyle: text.titleMedium,
+        ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
@@ -123,33 +127,33 @@ abstract final class AppTheme {
   }
 
   static AppBarTheme _appBar(ColorScheme scheme, TextTheme text, Color background) => AppBarTheme(
-        backgroundColor: background,
-        foregroundColor: scheme.onSurface,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        centerTitle: false,
-        titleTextStyle: text.titleLarge?.copyWith(fontWeight: FontWeight.w800),
-      );
+    backgroundColor: background,
+    foregroundColor: scheme.onSurface,
+    elevation: 0,
+    scrolledUnderElevation: 0,
+    centerTitle: false,
+    titleTextStyle: text.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+  );
 
   static NavigationBarThemeData _navigationBar(ColorScheme scheme, TextTheme text) => NavigationBarThemeData(
-        backgroundColor: scheme.surface,
-        indicatorColor: scheme.primaryContainer,
-        labelTextStyle: WidgetStatePropertyAll(text.labelSmall?.copyWith(fontWeight: FontWeight.w600)),
-      );
+    backgroundColor: scheme.surface,
+    indicatorColor: scheme.primaryContainer,
+    labelTextStyle: WidgetStatePropertyAll(text.labelSmall?.copyWith(fontWeight: FontWeight.w600)),
+  );
 
   static TextTheme _text(TextTheme t) => t.copyWith(
-        headlineMedium: t.headlineMedium?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.5),
-        headlineSmall: t.headlineSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.3),
-        titleLarge: t.titleLarge?.copyWith(fontWeight: FontWeight.w700),
-        titleMedium: t.titleMedium?.copyWith(fontWeight: FontWeight.w700),
-        labelLarge: t.labelLarge?.copyWith(fontWeight: FontWeight.w700),
-      );
+    headlineMedium: t.headlineMedium?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.5),
+    headlineSmall: t.headlineSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.3),
+    titleLarge: t.titleLarge?.copyWith(fontWeight: FontWeight.w700),
+    titleMedium: t.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+    labelLarge: t.labelLarge?.copyWith(fontWeight: FontWeight.w700),
+  );
 
   static InputDecorationTheme _inputs(ColorScheme scheme) {
     OutlineInputBorder border(Color color, [double width = 1]) => OutlineInputBorder(
-          borderRadius: BorderRadius.circular(radius),
-          borderSide: BorderSide(color: color, width: width),
-        );
+      borderRadius: BorderRadius.circular(radius),
+      borderSide: BorderSide(color: color, width: width),
+    );
     return InputDecorationTheme(
       filled: true,
       fillColor: scheme.surface,
@@ -161,9 +165,9 @@ abstract final class AppTheme {
   }
 
   static StatusColors _statusColors(ColorScheme scheme) => StatusColors(
-        pending: AppColors.saffron,
-        positive: AppColors.success,
-        negative: AppColors.danger,
-        neutral: scheme.onSurfaceVariant,
-      );
+    pending: AppColors.saffron,
+    positive: AppColors.success,
+    negative: AppColors.danger,
+    neutral: scheme.onSurfaceVariant,
+  );
 }

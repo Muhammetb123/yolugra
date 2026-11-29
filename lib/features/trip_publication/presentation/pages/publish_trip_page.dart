@@ -27,14 +27,14 @@ class PublishTripPage extends StatelessWidget {
 }
 
 String issueText(AppLocalizations l, PublishIssue issue, {int? seats}) => switch (issue) {
-      PublishIssue.routeIncomplete => l.validationRouteIncomplete,
-      PublishIssue.duplicateStop => l.validationSameStops,
-      PublishIssue.departurePast => l.validationDepartureFuture,
-      PublishIssue.durationRange => l.validationDuration,
-      PublishIssue.noVehicle => l.validationVehicle,
-      PublishIssue.seatsOverVehicle => l.validationSeatsVehicle(seats ?? 0),
-      PublishIssue.priceRange => l.validationPrice,
-    };
+  PublishIssue.routeIncomplete => l.validationRouteIncomplete,
+  PublishIssue.duplicateStop => l.validationSameStops,
+  PublishIssue.departurePast => l.validationDepartureFuture,
+  PublishIssue.durationRange => l.validationDuration,
+  PublishIssue.noVehicle => l.validationVehicle,
+  PublishIssue.seatsOverVehicle => l.validationSeatsVehicle(seats ?? 0),
+  PublishIssue.priceRange => l.validationPrice,
+};
 
 class _PublishView extends StatelessWidget {
   const _PublishView();
@@ -80,10 +80,16 @@ class _PublishView extends StatelessWidget {
           child: Scaffold(
             appBar: AppBar(
               leading: index > 0 ? IconButton(icon: const Icon(Icons.arrow_back_rounded), onPressed: cubit.back) : null,
-              title: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(titles[s.step]!),
-                Text(l.publishStepOf(index + 1, PublishStep.values.length), style: Theme.of(context).textTheme.bodySmall),
-              ]),
+              title: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(titles[s.step]!),
+                  Text(
+                    l.publishStepOf(index + 1, PublishStep.values.length),
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ],
+              ),
               bottom: PreferredSize(
                 preferredSize: const Size.fromHeight(4),
                 child: LinearProgressIndicator(value: (index + 1) / PublishStep.values.length),

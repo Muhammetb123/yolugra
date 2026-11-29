@@ -27,7 +27,8 @@ class DeleteAccountView extends StatelessWidget {
   Future<void> _delete(BuildContext context) async {
     final l = context.l10n;
     final cubit = context.read<DeleteAccountCubit>();
-    if (await confirm(context, l.deleteAccountConfirm, confirmLabel: l.commonDelete, danger: true)) await cubit.submit();
+    if (await confirm(context, l.deleteAccountConfirm, confirmLabel: l.commonDelete, danger: true))
+      await cubit.submit();
   }
 
   @override
@@ -56,24 +57,28 @@ class DeleteAccountView extends StatelessWidget {
               const SizedBox(height: 16),
               SectionCard(
                 title: l.deleteAccountRemovedTitle,
-                child: Column(children: [
-                  InfoRow(icon: Icons.person_outline_rounded, text: l.deleteAccountRemovedProfile),
-                  InfoRow(icon: Icons.directions_car_outlined, text: l.deleteAccountRemovedVehicles),
-                  InfoRow(icon: Icons.star_outline_rounded, text: l.deleteAccountRemovedReviews),
-                  InfoRow(icon: Icons.notes_rounded, text: l.deleteAccountRemovedTexts),
-                  InfoRow(icon: Icons.notifications_none_rounded, text: l.deleteAccountRemovedInbox),
-                ]),
+                child: Column(
+                  children: [
+                    InfoRow(icon: Icons.person_outline_rounded, text: l.deleteAccountRemovedProfile),
+                    InfoRow(icon: Icons.directions_car_outlined, text: l.deleteAccountRemovedVehicles),
+                    InfoRow(icon: Icons.star_outline_rounded, text: l.deleteAccountRemovedReviews),
+                    InfoRow(icon: Icons.notes_rounded, text: l.deleteAccountRemovedTexts),
+                    InfoRow(icon: Icons.notifications_none_rounded, text: l.deleteAccountRemovedInbox),
+                  ],
+                ),
               ),
               const SizedBox(height: 12),
               InfoRow(icon: Icons.event_busy_rounded, text: l.deleteAccountCancelled),
               const SizedBox(height: 12),
               SectionCard(
                 title: l.deleteAccountKeptTitle,
-                child: Column(children: [
-                  InfoRow(icon: Icons.history_rounded, text: l.deleteAccountKeptHistory, muted: true),
-                  InfoRow(icon: Icons.star_half_rounded, text: l.deleteAccountKeptRatings, muted: true),
-                  InfoRow(icon: Icons.flag_outlined, text: l.deleteAccountKeptReports, muted: true),
-                ]),
+                child: Column(
+                  children: [
+                    InfoRow(icon: Icons.history_rounded, text: l.deleteAccountKeptHistory, muted: true),
+                    InfoRow(icon: Icons.star_half_rounded, text: l.deleteAccountKeptRatings, muted: true),
+                    InfoRow(icon: Icons.flag_outlined, text: l.deleteAccountKeptReports, muted: true),
+                  ],
+                ),
               ),
               const SizedBox(height: 16),
               Text(l.deleteAccountAfter, style: muted),
@@ -84,7 +89,10 @@ class DeleteAccountView extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
               child: FilledButton(
-                style: FilledButton.styleFrom(backgroundColor: theme.colorScheme.error, foregroundColor: theme.colorScheme.onError),
+                style: FilledButton.styleFrom(
+                  backgroundColor: theme.colorScheme.error,
+                  foregroundColor: theme.colorScheme.onError,
+                ),
                 onPressed: busy ? null : () => _delete(context),
                 child: busy
                     ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5))

@@ -47,8 +47,22 @@ class Booking extends Equatable {
   TripStop? get dropoff => trip?.stops.elementAtOrNull(dropoffOrder);
 
   @override
-  List<Object?> get props => [id, tripId, status, seats, pickupOrder, dropoffOrder, luggage, message, createdAt,
-        decidedAt, passenger, trip, contactPhone, reviewed];
+  List<Object?> get props => [
+    id,
+    tripId,
+    status,
+    seats,
+    pickupOrder,
+    dropoffOrder,
+    luggage,
+    message,
+    createdAt,
+    decidedAt,
+    passenger,
+    trip,
+    contactPhone,
+    reviewed,
+  ];
 }
 
 class BookingRequest {

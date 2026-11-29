@@ -22,29 +22,41 @@ class ProfileHeader extends StatelessWidget {
       children: [
         GestureDetector(
           onTap: onPhotoTap,
-          child: Stack(alignment: Alignment.bottomRight, children: [
-            UserAvatar(name: profile.fullName, photoUrl: profile.photoUrl, radius: 48),
-            if (photoBusy) const Positioned.fill(child: CircularProgressIndicator()),
-            if (onPhotoTap != null)
-              CircleAvatar(radius: 16, backgroundColor: theme.colorScheme.primary, child: Icon(Icons.camera_alt_rounded, size: 16, color: theme.colorScheme.onPrimary)),
-          ]),
+          child: Stack(
+            alignment: Alignment.bottomRight,
+            children: [
+              UserAvatar(name: profile.fullName, photoUrl: profile.photoUrl, radius: 48),
+              if (photoBusy) const Positioned.fill(child: CircularProgressIndicator()),
+              if (onPhotoTap != null)
+                CircleAvatar(
+                  radius: 16,
+                  backgroundColor: theme.colorScheme.primary,
+                  child: Icon(Icons.camera_alt_rounded, size: 16, color: theme.colorScheme.onPrimary),
+                ),
+            ],
+          ),
         ),
         const SizedBox(height: 12),
         Text(profile.fullName, style: theme.textTheme.headlineSmall, textAlign: TextAlign.center),
         const SizedBox(height: 4),
         RatingBadge(average: profile.ratingAvg, count: profile.ratingCount),
         const SizedBox(height: 4),
-        Text(l.profileMemberSince(Formatters.of(context).monthYear(profile.memberSince)), style: theme.textTheme.bodySmall),
+        Text(
+          l.profileMemberSince(Formatters.of(context).monthYear(profile.memberSince)),
+          style: theme.textTheme.bodySmall,
+        ),
         if (profile.bio?.isNotEmpty ?? false) ...[
           const SizedBox(height: 12),
           Text(profile.bio!, textAlign: TextAlign.center),
         ],
         const SizedBox(height: 16),
-        Row(children: [
-          _Stat(value: '${profile.tripsAsDriver}', label: l.profileTripsAsDriver),
-          _Stat(value: '${profile.tripsAsPassenger}', label: l.profileTripsAsPassenger),
-          _Stat(value: profile.ratingCount == 0 ? '—' : Formatters.rating(profile.ratingAvg), label: l.profileRating),
-        ]),
+        Row(
+          children: [
+            _Stat(value: '${profile.tripsAsDriver}', label: l.profileTripsAsDriver),
+            _Stat(value: '${profile.tripsAsPassenger}', label: l.profileTripsAsPassenger),
+            _Stat(value: profile.ratingCount == 0 ? '—' : Formatters.rating(profile.ratingAvg), label: l.profileRating),
+          ],
+        ),
       ],
     );
   }
@@ -59,10 +71,12 @@ class _Stat extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Expanded(
-      child: Column(children: [
-        Text(value, style: theme.textTheme.titleLarge),
-        Text(label, style: theme.textTheme.bodySmall, textAlign: TextAlign.center),
-      ]),
+      child: Column(
+        children: [
+          Text(value, style: theme.textTheme.titleLarge),
+          Text(label, style: theme.textTheme.bodySmall, textAlign: TextAlign.center),
+        ],
+      ),
     );
   }
 }

@@ -83,9 +83,9 @@ class _SessionNavigatorState extends State<_SessionNavigator> with WidgetsBindin
   }
 
   bool get _inApp => switch (context.read<AuthBloc>().state) {
-        AuthAuthenticated(needsProfile: false) => true,
-        _ => false,
-      };
+    AuthAuthenticated(needsProfile: false) => true,
+    _ => false,
+  };
 
   /// PushService already showed the system banner; only the badge needs updating.
   void _onPushReceived(PushPayload p) {
@@ -131,7 +131,9 @@ class _SessionNavigatorState extends State<_SessionNavigator> with WidgetsBindin
   @override
   Widget build(BuildContext context) {
     return BlocListener<AuthBloc, AuthState>(
-      listenWhen: (a, b) => a.runtimeType != b.runtimeType || (a is AuthAuthenticated && b is AuthAuthenticated && a.needsProfile != b.needsProfile),
+      listenWhen: (a, b) =>
+          a.runtimeType != b.runtimeType ||
+          (a is AuthAuthenticated && b is AuthAuthenticated && a.needsProfile != b.needsProfile),
       listener: (context, state) {
         final router = sl<AppRouter>();
         final unread = context.read<UnreadCubit>();

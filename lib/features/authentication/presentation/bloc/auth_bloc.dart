@@ -83,8 +83,8 @@ final class AuthRestoreFailed extends AuthState {
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   /// [beforeLogout] runs while the session is still valid, for clean-up calls that need it.
   AuthBloc(this._repo, {Future<void> Function()? beforeLogout})
-      : _beforeLogout = beforeLogout,
-        super(const AuthUnknown()) {
+    : _beforeLogout = beforeLogout,
+      super(const AuthUnknown()) {
     on<AuthStarted>(_onStarted);
     on<AuthSignedIn>((e, emit) => emit(AuthAuthenticated(e.profile)));
     on<AuthProfileChanged>((e, emit) {
@@ -104,9 +104,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   late final StreamSubscription<void> _expired;
 
   Profile? get profile => switch (state) {
-        AuthAuthenticated(:final profile) => profile,
-        _ => null,
-      };
+    AuthAuthenticated(:final profile) => profile,
+    _ => null,
+  };
 
   Future<void> _onStarted(AuthStarted e, Emitter<AuthState> emit) async {
     emit(const AuthUnknown());

@@ -35,9 +35,19 @@ class VehicleTile extends StatelessWidget {
         leading: ClipRRect(
           borderRadius: BorderRadius.circular(10),
           child: vehicle.photoUrl == null
-              ? Container(width: 52, height: 52, color: scheme.primaryContainer, child: Icon(Icons.directions_car_rounded, color: scheme.primary))
-              : Image.network(AppConfig.mediaUrl(vehicle.photoUrl!), width: 52, height: 52, fit: BoxFit.cover,
-                  errorBuilder: (_, _, _) => Container(width: 52, height: 52, color: scheme.primaryContainer)),
+              ? Container(
+                  width: 52,
+                  height: 52,
+                  color: scheme.primaryContainer,
+                  child: Icon(Icons.directions_car_rounded, color: scheme.primary),
+                )
+              : Image.network(
+                  AppConfig.mediaUrl(vehicle.photoUrl!),
+                  width: 52,
+                  height: 52,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, _, _) => Container(width: 52, height: 52, color: scheme.primaryContainer),
+                ),
         ),
         title: Text(vehicle.title, style: theme.textTheme.titleMedium),
         subtitle: Text(subtitle),

@@ -48,16 +48,18 @@ class _PhoneViewState extends State<_PhoneView> {
     final l = context.l10n;
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(actions: [
-        if (ServerAddress.editable)
-          IconButton(
-            tooltip: l.serverTitle,
-            onPressed: () => showServerAddressDialog(context),
-            icon: const Icon(Icons.dns_outlined),
-          ),
-        const LanguageSwitcher(),
-        const SizedBox(width: 8),
-      ]),
+      appBar: AppBar(
+        actions: [
+          if (ServerAddress.editable)
+            IconButton(
+              tooltip: l.serverTitle,
+              onPressed: () => showServerAddressDialog(context),
+              icon: const Icon(Icons.dns_outlined),
+            ),
+          const LanguageSwitcher(),
+          const SizedBox(width: 8),
+        ],
+      ),
       body: BlocConsumer<PhoneCubit, PhoneState>(
         listener: (context, state) {
           if (state.status == LoadStatus.success && state.phone != null) {
@@ -76,7 +78,10 @@ class _PhoneViewState extends State<_PhoneView> {
                 const SizedBox(height: 28),
                 Text(l.authWelcomeTitle, style: theme.textTheme.headlineMedium),
                 const SizedBox(height: 12),
-                Text(l.authWelcomeSubtitle, style: theme.textTheme.bodyLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+                Text(
+                  l.authWelcomeSubtitle,
+                  style: theme.textTheme.bodyLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                ),
                 const SizedBox(height: 32),
                 PhoneField(controller: _phone, errorText: fieldError, onSubmitted: (_) => _submit()),
                 if (error != null && fieldError == null) ...[
@@ -91,12 +96,20 @@ class _PhoneViewState extends State<_PhoneView> {
                   children: [
                     Icon(Icons.lock_outline_rounded, size: 18, color: theme.colorScheme.onSurfaceVariant),
                     const SizedBox(width: 8),
-                    Expanded(child: Text(l.authSmsNote, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant))),
+                    Expanded(
+                      child: Text(
+                        l.authSmsNote,
+                        style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                      ),
+                    ),
                   ],
                 ),
                 if (AppConfig.websiteUrl.isNotEmpty) ...[
                   const SizedBox(height: 20),
-                  Text(l.authLegalNote, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+                  Text(
+                    l.authLegalNote,
+                    style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                  ),
                   const LegalLinks(compact: true),
                 ],
               ],

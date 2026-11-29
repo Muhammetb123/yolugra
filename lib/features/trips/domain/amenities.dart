@@ -1,6 +1,5 @@
 import 'package:equatable/equatable.dart';
 
-
 enum YesNo { yes, no, unspecified }
 
 enum MusicPolicy { allowed, none, driverDecides, unspecified }
@@ -43,17 +42,16 @@ class Amenities extends Equatable {
     LuggageSize? luggage,
     YesNo? childSeat,
     Conversation? conversation,
-  }) =>
-      Amenities(
-        airConditioning: airConditioning ?? this.airConditioning,
-        audioSystem: audioSystem ?? this.audioSystem,
-        music: music ?? this.music,
-        smoking: smoking ?? this.smoking,
-        pets: pets ?? this.pets,
-        luggage: luggage ?? this.luggage,
-        childSeat: childSeat ?? this.childSeat,
-        conversation: conversation ?? this.conversation,
-      );
+  }) => Amenities(
+    airConditioning: airConditioning ?? this.airConditioning,
+    audioSystem: audioSystem ?? this.audioSystem,
+    music: music ?? this.music,
+    smoking: smoking ?? this.smoking,
+    pets: pets ?? this.pets,
+    luggage: luggage ?? this.luggage,
+    childSeat: childSeat ?? this.childSeat,
+    conversation: conversation ?? this.conversation,
+  );
 
   @override
   List<Object?> get props => [airConditioning, audioSystem, music, smoking, pets, luggage, childSeat, conversation];

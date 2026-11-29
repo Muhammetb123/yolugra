@@ -62,12 +62,37 @@ class AppNotification extends Equatable {
   final NewsTarget target;
 
   AppNotification markRead() => AppNotification(
-      id: id, type: type, read: true, createdAt: createdAt, tripId: tripId, bookingId: bookingId,
-      actor: actor, from: from, to: to, departsAt: departsAt, title: title, body: body, target: target);
+    id: id,
+    type: type,
+    read: true,
+    createdAt: createdAt,
+    tripId: tripId,
+    bookingId: bookingId,
+    actor: actor,
+    from: from,
+    to: to,
+    departsAt: departsAt,
+    title: title,
+    body: body,
+    target: target,
+  );
 
   @override
-  List<Object?> get props =>
-      [id, type, read, createdAt, tripId, bookingId, actor, from, to, departsAt, title, body, target];
+  List<Object?> get props => [
+    id,
+    type,
+    read,
+    createdAt,
+    tripId,
+    bookingId,
+    actor,
+    from,
+    to,
+    departsAt,
+    title,
+    body,
+    target,
+  ];
 }
 
 abstract interface class NotificationsRepository {

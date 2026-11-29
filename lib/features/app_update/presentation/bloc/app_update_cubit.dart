@@ -37,8 +37,8 @@ class AppUpdateCubit extends Cubit<AppUpdateState> {
     this.interval = const Duration(hours: 6),
     this.postponeFor = const Duration(days: 3),
     DateTime Function()? now,
-  })  : _now = now ?? DateTime.now,
-        super(const AppUpdateState()) {
+  }) : _now = now ?? DateTime.now,
+       super(const AppUpdateState()) {
     _refused = refused?.listen((_) => _onRefused());
   }
 

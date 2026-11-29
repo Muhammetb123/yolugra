@@ -27,7 +27,8 @@ class AppUpdateRepositoryImpl implements AppUpdateRepository {
   Future<UpdateInfo> check() async {
     if (!_build.known) return UpdateInfo.none;
     return updateInfoFromJson(
-        await _api.get('/v1/app/version', query: {'platform': _build.platform, 'build': '${_build.build}'}));
+      await _api.get('/v1/app/version', query: {'platform': _build.platform, 'build': '${_build.build}'}),
+    );
   }
 }
 

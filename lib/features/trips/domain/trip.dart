@@ -37,7 +37,13 @@ enum StopType {
 }
 
 class TripStop extends Equatable {
-  const TripStop({required this.order, required this.location, this.meetingPoint, this.plannedAt, this.type = StopType.both});
+  const TripStop({
+    required this.order,
+    required this.location,
+    this.meetingPoint,
+    this.plannedAt,
+    this.type = StopType.both,
+  });
 
   final int order;
   final Location location;
@@ -132,8 +138,26 @@ class Trip extends Equatable {
   (int, int) get defaultSegment => match != null ? (match!.pickupOrder, match!.dropoffOrder) : (0, stops.length - 1);
 
   @override
-  List<Object?> get props => [id, status, driver, vehicle, stops, departsAt, arrivesAt, seatsTotal, freeBySegment,
-        price, priceNegotiable, description, conditions, amenities, match, viewer, pendingRequests, approvedSeats];
+  List<Object?> get props => [
+    id,
+    status,
+    driver,
+    vehicle,
+    stops,
+    departsAt,
+    arrivesAt,
+    seatsTotal,
+    freeBySegment,
+    price,
+    priceNegotiable,
+    description,
+    conditions,
+    amenities,
+    match,
+    viewer,
+    pendingRequests,
+    approvedSeats,
+  ];
 }
 
 enum TripScope { upcoming, history }

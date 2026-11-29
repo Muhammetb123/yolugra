@@ -10,7 +10,15 @@ enum PublishStep { route, schedule, vehicle, comfort, price, review }
 
 /// Problems the form can show before anything is sent. The backend enforces the same
 /// rules (and the driver schedule rule) on its own.
-enum PublishIssue { routeIncomplete, duplicateStop, departurePast, durationRange, noVehicle, seatsOverVehicle, priceRange }
+enum PublishIssue {
+  routeIncomplete,
+  duplicateStop,
+  departurePast,
+  durationRange,
+  noVehicle,
+  seatsOverVehicle,
+  priceRange,
+}
 
 class PublishTripState extends Equatable {
   const PublishTripState({
@@ -37,6 +45,7 @@ class PublishTripState extends Equatable {
   final PublishStep step;
   final List<StopDraft> stops;
   final DateTime date;
+
   /// Departure time of day, local.
   final ({int hour, int minute}) time;
   final Duration duration;
@@ -78,36 +87,52 @@ class PublishTripState extends Equatable {
     Trip? published,
     Object? error,
     PublishIssue? issue,
-  }) =>
-      PublishTripState(
-        step: step ?? this.step,
-        stops: stops ?? this.stops,
-        date: date ?? this.date,
-        time: time ?? this.time,
-        duration: duration ?? this.duration,
-        vehicles: vehicles ?? this.vehicles,
-        vehiclesStatus: vehiclesStatus ?? this.vehiclesStatus,
-        vehicleId: vehicleId != null ? vehicleId() : this.vehicleId,
-        seats: seats ?? this.seats,
-        amenities: amenities ?? this.amenities,
-        price: price != null ? price() : this.price,
-        priceNegotiable: priceNegotiable ?? this.priceNegotiable,
-        description: description ?? this.description,
-        conditions: conditions ?? this.conditions,
-        submitStatus: submitStatus ?? this.submitStatus,
-        published: published ?? this.published,
-        error: error,
-        issue: issue,
-      );
+  }) => PublishTripState(
+    step: step ?? this.step,
+    stops: stops ?? this.stops,
+    date: date ?? this.date,
+    time: time ?? this.time,
+    duration: duration ?? this.duration,
+    vehicles: vehicles ?? this.vehicles,
+    vehiclesStatus: vehiclesStatus ?? this.vehiclesStatus,
+    vehicleId: vehicleId != null ? vehicleId() : this.vehicleId,
+    seats: seats ?? this.seats,
+    amenities: amenities ?? this.amenities,
+    price: price != null ? price() : this.price,
+    priceNegotiable: priceNegotiable ?? this.priceNegotiable,
+    description: description ?? this.description,
+    conditions: conditions ?? this.conditions,
+    submitStatus: submitStatus ?? this.submitStatus,
+    published: published ?? this.published,
+    error: error,
+    issue: issue,
+  );
 
   @override
-  List<Object?> get props => [step, stops, date, time, duration, vehicles, vehiclesStatus, vehicleId, seats, amenities,
-        price, priceNegotiable, description, conditions, submitStatus, published, error, issue];
+  List<Object?> get props => [
+    step,
+    stops,
+    date,
+    time,
+    duration,
+    vehicles,
+    vehiclesStatus,
+    vehicleId,
+    seats,
+    amenities,
+    price,
+    priceNegotiable,
+    description,
+    conditions,
+    submitStatus,
+    published,
+    error,
+    issue,
+  ];
 }
 
 class PublishTripCubit extends Cubit<PublishTripState> {
-  PublishTripCubit(this._trips, this._vehicles, {DateTime? now})
-      : super(_initial(now ?? DateTime.now()));
+  PublishTripCubit(this._trips, this._vehicles, {DateTime? now}) : super(_initial(now ?? DateTime.now()));
 
   final TripsRepository _trips;
   final VehicleRepository _vehicles;
@@ -124,12 +149,14 @@ class PublishTripCubit extends Cubit<PublishTripState> {
       final chosen = select ?? state.vehicleId ?? list.firstOrNull?.id;
       final vehicle = list.where((v) => v.id == chosen).firstOrNull;
       final maxSeats = vehicle?.passengerSeats ?? 8;
-      emit(state.copyWith(
-        vehicles: list,
-        vehiclesStatus: LoadStatus.success,
-        vehicleId: () => vehicle?.id,
-        seats: state.seats > maxSeats ? maxSeats : state.seats,
-      ));
+      emit(
+        state.copyWith(
+          vehicles: list,
+          vehiclesStatus: LoadStatus.success,
+          vehicleId: () => vehicle?.id,
+          seats: state.seats > maxSeats ? maxSeats : state.seats,
+        ),
+      );
     } catch (e) {
       emit(state.copyWith(vehiclesStatus: LoadStatus.failure, error: e));
     }
@@ -197,7 +224,8 @@ class PublishTripCubit extends Cubit<PublishTripState> {
         if (ids.length != s.stops.length) return PublishIssue.duplicateStop;
       case PublishStep.schedule:
         if (!s.departsAt.isAfter(now ?? DateTime.now())) return PublishIssue.departurePast;
-        if (s.duration < const Duration(minutes: 15) || s.duration > const Duration(hours: 48)) return PublishIssue.durationRange;
+        if (s.duration < const Duration(minutes: 15) || s.duration > const Duration(hours: 48))
+          return PublishIssue.durationRange;
       case PublishStep.vehicle:
         if (s.vehicle == null) return PublishIssue.noVehicle;
         if (s.seats > s.maxSeats) return PublishIssue.seatsOverVehicle;
@@ -238,18 +266,20 @@ class PublishTripCubit extends Cubit<PublishTripState> {
     }
     emit(state.copyWith(submitStatus: LoadStatus.loading));
     try {
-      final trip = await _trips.publish(TripDraft(
-        stops: state.stops,
-        departsAt: state.departsAt,
-        duration: state.duration,
-        vehicleId: state.vehicleId!,
-        seats: state.seats,
-        price: state.price,
-        priceNegotiable: state.priceNegotiable,
-        description: state.description.trim(),
-        conditions: state.conditions.trim(),
-        amenities: state.amenities,
-      ));
+      final trip = await _trips.publish(
+        TripDraft(
+          stops: state.stops,
+          departsAt: state.departsAt,
+          duration: state.duration,
+          vehicleId: state.vehicleId!,
+          seats: state.seats,
+          price: state.price,
+          priceNegotiable: state.priceNegotiable,
+          description: state.description.trim(),
+          conditions: state.conditions.trim(),
+          amenities: state.amenities,
+        ),
+      );
       emit(state.copyWith(submitStatus: LoadStatus.success, published: trip));
     } catch (e) {
       emit(state.copyWith(submitStatus: LoadStatus.failure, error: e));
@@ -257,5 +287,9 @@ class PublishTripCubit extends Cubit<PublishTripState> {
   }
 
   /// Starts a fresh form after a successful publication.
-  void reset() => emit(_initial(DateTime.now()).copyWith(vehicles: state.vehicles, vehiclesStatus: state.vehiclesStatus, vehicleId: () => state.vehicleId));
+  void reset() => emit(
+    _initial(
+      DateTime.now(),
+    ).copyWith(vehicles: state.vehicles, vehiclesStatus: state.vehiclesStatus, vehicleId: () => state.vehicleId),
+  );
 }

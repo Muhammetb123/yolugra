@@ -18,15 +18,15 @@ class NotificationsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-        create: (_) => NotificationsCubit(sl())..refresh(),
-        // The list widget reads the same cubit through its PagedCubit type.
-        child: Builder(
-          builder: (context) => BlocProvider<PagedCubit<AppNotification>>.value(
-            value: context.read<NotificationsCubit>(),
-            child: const _View(),
-          ),
-        ),
-      );
+    create: (_) => NotificationsCubit(sl())..refresh(),
+    // The list widget reads the same cubit through its PagedCubit type.
+    child: Builder(
+      builder: (context) => BlocProvider<PagedCubit<AppNotification>>.value(
+        value: context.read<NotificationsCubit>(),
+        child: const _View(),
+      ),
+    ),
+  );
 }
 
 class _View extends StatelessWidget {

@@ -6,11 +6,11 @@ import '../../../trips/presentation/widgets/trip_labels.dart';
 
 /// Filters and sorting for search results. Resolves to the new query, or null.
 Future<SearchQuery?> showFiltersSheet(BuildContext context, SearchQuery query) => showModalBottomSheet<SearchQuery>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (_) => _FiltersSheet(query),
-    );
+  context: context,
+  isScrollControlled: true,
+  useSafeArea: true,
+  builder: (_) => _FiltersSheet(query),
+);
 
 class _FiltersSheet extends StatefulWidget {
   const _FiltersSheet(this.initial);
@@ -35,9 +35,9 @@ class _FiltersSheetState extends State<_FiltersSheet> {
     final l = context.l10n;
     final theme = Theme.of(context);
     Widget heading(String t) => Padding(
-          padding: const EdgeInsets.only(top: 20, bottom: 8),
-          child: Text(t, style: theme.textTheme.titleMedium),
-        );
+      padding: const EdgeInsets.only(top: 20, bottom: 8),
+      child: Text(t, style: theme.textTheme.titleMedium),
+    );
     return DraggableScrollableSheet(
       expand: false,
       initialChildSize: 0.85,
@@ -49,13 +49,18 @@ class _FiltersSheetState extends State<_FiltersSheet> {
               controller: scroll,
               padding: const EdgeInsets.symmetric(horizontal: 20),
               children: [
-                Row(children: [
-                  Expanded(child: Text(l.searchFilters, style: theme.textTheme.titleLarge)),
-                  TextButton(onPressed: () => setState(() {
-                    _q = _q.withoutFilters();
-                    _price.clear();
-                  }), child: Text(l.filterReset)),
-                ]),
+                Row(
+                  children: [
+                    Expanded(child: Text(l.searchFilters, style: theme.textTheme.titleLarge)),
+                    TextButton(
+                      onPressed: () => setState(() {
+                        _q = _q.withoutFilters();
+                        _price.clear();
+                      }),
+                      child: Text(l.filterReset),
+                    ),
+                  ],
+                ),
                 heading(l.searchSort),
                 _Choices<SearchSort>(
                   options: [
@@ -122,10 +127,14 @@ class _Choices<T> extends StatelessWidget {
   final ValueChanged<T> onSelected;
 
   @override
-  Widget build(BuildContext context) => Wrap(spacing: 8, runSpacing: 8, children: [
-        for (final (value, label) in options)
-          ChoiceChip(label: Text(label), selected: selected == value, onSelected: (_) => onSelected(value)),
-      ]);
+  Widget build(BuildContext context) => Wrap(
+    spacing: 8,
+    runSpacing: 8,
+    children: [
+      for (final (value, label) in options)
+        ChoiceChip(label: Text(label), selected: selected == value, onSelected: (_) => onSelected(value)),
+    ],
+  );
 }
 
 /// The comfort filters, each a switch.
@@ -146,14 +155,16 @@ class _ComfortSwitches extends StatelessWidget {
       (l.childSeatYes, q.childSeat, (v) => q.copyWith(childSeat: v)),
       (l.filterMinRating, q.topRated, (v) => q.copyWith(topRated: v)),
     ];
-    return Column(children: [
-      for (final (title, value, apply) in switches)
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          title: Text(title),
-          value: value,
-          onChanged: (v) => onChanged(apply(v)),
-        ),
-    ]);
+    return Column(
+      children: [
+        for (final (title, value, apply) in switches)
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(title),
+            value: value,
+            onChanged: (v) => onChanged(apply(v)),
+          ),
+      ],
+    );
   }
 }

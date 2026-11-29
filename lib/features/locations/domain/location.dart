@@ -21,10 +21,10 @@ class Location extends Equatable {
   final String nameEn;
 
   String name(String lang) => switch (lang) {
-        'ru' => nameRu,
-        'en' => nameEn,
-        _ => nameTk,
-      };
+    'ru' => nameRu,
+    'en' => nameEn,
+    _ => nameTk,
+  };
 
   /// True when [query] matches the name in any language, so a Russian speaker typing
   /// "Мары" and an English speaker typing "Mary" find the same place.

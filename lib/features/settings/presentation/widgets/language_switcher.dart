@@ -5,10 +5,10 @@ import '../../../../app/localization/l10n.dart';
 import '../bloc/settings_cubit.dart';
 
 String languageName(AppLocalizations l, String code) => switch (code) {
-      'ru' => l.languageRu,
-      'en' => l.languageEn,
-      _ => l.languageTk,
-    };
+  'ru' => l.languageRu,
+  'en' => l.languageEn,
+  _ => l.languageTk,
+};
 
 /// A compact language menu for screens without the settings page (sign-in).
 class LanguageSwitcher extends StatelessWidget {
@@ -24,7 +24,10 @@ class LanguageSwitcher extends StatelessWidget {
       itemBuilder: (_) => [
         for (final loc in supportedLocales) PopupMenuItem(value: loc, child: Text(languageName(l, loc.languageCode))),
       ],
-      child: Chip(avatar: const Icon(Icons.translate_rounded, size: 18), label: Text(languageName(l, current.languageCode))),
+      child: Chip(
+        avatar: const Icon(Icons.translate_rounded, size: 18),
+        label: Text(languageName(l, current.languageCode)),
+      ),
     );
   }
 }

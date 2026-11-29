@@ -28,19 +28,33 @@ class MockBookings extends Mock implements BookingsRepository {}
 
 class MockVehicles extends Mock implements VehicleRepository {}
 
-final profile = Profile(id: 'u-1', firstName: 'Aýna', lastName: 'Orazowa', memberSince: DateTime(2026), profileComplete: true);
+final profile = Profile(
+  id: 'u-1',
+  firstName: 'Aýna',
+  lastName: 'Orazowa',
+  memberSince: DateTime(2026),
+  profileComplete: true,
+);
 final incomplete = Profile(id: 'u-2', firstName: '', lastName: '', memberSince: DateTime(2026));
 
 Booking booking(String id, BookingStatus status, {int seats = 1}) => Booking(
-      id: id, tripId: 't-1', status: status, seats: seats, pickupOrder: 0, dropoffOrder: 2, createdAt: DateTime(2026),
-      passenger: const UserSummary(id: 'u-p', firstName: 'P', lastName: 'Q'),
-    );
+  id: id,
+  tripId: 't-1',
+  status: status,
+  seats: seats,
+  pickupOrder: 0,
+  dropoffOrder: 2,
+  createdAt: DateTime(2026),
+  passenger: const UserSummary(id: 'u-p', firstName: 'P', lastName: 'Q'),
+);
 
 void main() {
   setUpAll(() {
     registerFallbackValue(const SearchQuery());
     registerFallbackValue(const BookingRequest(tripId: '', pickupOrder: 0, dropoffOrder: 1, seats: 1));
-    registerFallbackValue(TripDraft(stops: const [], departsAt: DateTime(2026), duration: Duration.zero, vehicleId: '', seats: 1));
+    registerFallbackValue(
+      TripDraft(stops: const [], departsAt: DateTime(2026), duration: Duration.zero, vehicleId: '', seats: 1),
+    );
   });
 
   group('AuthBloc', () {
@@ -53,35 +67,43 @@ void main() {
     });
     tearDown(() => expired.close());
 
-    blocTest<AuthBloc, AuthState>('restores a stored session',
-        build: () {
-          when(() => repo.restore()).thenAnswer((_) async => profile);
-          return AuthBloc(repo);
-        },
-        act: (b) => b.add(const AuthStarted()),
-        expect: () => [const AuthUnknown(), AuthAuthenticated(profile)]);
+    blocTest<AuthBloc, AuthState>(
+      'restores a stored session',
+      build: () {
+        when(() => repo.restore()).thenAnswer((_) async => profile);
+        return AuthBloc(repo);
+      },
+      act: (b) => b.add(const AuthStarted()),
+      expect: () => [const AuthUnknown(), AuthAuthenticated(profile)],
+    );
 
-    blocTest<AuthBloc, AuthState>('without a session the user must sign in',
-        build: () {
-          when(() => repo.restore()).thenAnswer((_) async => null);
-          return AuthBloc(repo);
-        },
-        act: (b) => b.add(const AuthStarted()),
-        expect: () => [const AuthUnknown(), const AuthUnauthenticated()]);
+    blocTest<AuthBloc, AuthState>(
+      'without a session the user must sign in',
+      build: () {
+        when(() => repo.restore()).thenAnswer((_) async => null);
+        return AuthBloc(repo);
+      },
+      act: (b) => b.add(const AuthStarted()),
+      expect: () => [const AuthUnknown(), const AuthUnauthenticated()],
+    );
 
-    blocTest<AuthBloc, AuthState>('a new user must complete the profile',
-        build: () => AuthBloc(repo),
-        act: (b) => b.add(AuthSignedIn(incomplete)),
-        verify: (b) => expect((b.state as AuthAuthenticated).needsProfile, isTrue));
+    blocTest<AuthBloc, AuthState>(
+      'a new user must complete the profile',
+      build: () => AuthBloc(repo),
+      act: (b) => b.add(AuthSignedIn(incomplete)),
+      verify: (b) => expect((b.state as AuthAuthenticated).needsProfile, isTrue),
+    );
 
-    blocTest<AuthBloc, AuthState>('an expired session signs the user out',
-        build: () => AuthBloc(repo),
-        seed: () => AuthAuthenticated(profile),
-        act: (b) async {
-          expired.add(null);
-          await Future<void>.delayed(Duration.zero);
-        },
-        expect: () => [const AuthUnauthenticated(expired: true)]);
+    blocTest<AuthBloc, AuthState>(
+      'an expired session signs the user out',
+      build: () => AuthBloc(repo),
+      seed: () => AuthAuthenticated(profile),
+      act: (b) async {
+        expired.add(null);
+        await Future<void>.delayed(Duration.zero);
+      },
+      expect: () => [const AuthUnauthenticated(expired: true)],
+    );
   });
 
   group('Phone and OTP', () {
@@ -91,44 +113,52 @@ void main() {
       when(() => repo.sessionExpired).thenAnswer((_) => const Stream.empty());
     });
 
-    blocTest<PhoneCubit, PhoneState>('an invalid number never reaches the backend',
-        build: () => PhoneCubit(repo),
-        act: (c) => c.submit('12345'),
-        expect: () => [isA<PhoneState>().having((s) => s.status, 'status', LoadStatus.failure)],
-        verify: (_) => verifyNever(() => repo.requestCode(any())));
+    blocTest<PhoneCubit, PhoneState>(
+      'an invalid number never reaches the backend',
+      build: () => PhoneCubit(repo),
+      act: (c) => c.submit('12345'),
+      expect: () => [isA<PhoneState>().having((s) => s.status, 'status', LoadStatus.failure)],
+      verify: (_) => verifyNever(() => repo.requestCode(any())),
+    );
 
-    blocTest<PhoneCubit, PhoneState>('a valid number asks the backend for an SMS',
-        build: () {
-          when(() => repo.requestCode('+99361234567')).thenAnswer((_) async => null);
-          return PhoneCubit(repo);
-        },
-        act: (c) => c.submit('61 23 45 67'),
-        expect: () => [
-              isA<PhoneState>().having((s) => s.status, 'status', LoadStatus.loading),
-              isA<PhoneState>().having((s) => s.phone, 'phone', '+99361234567'),
-            ]);
+    blocTest<PhoneCubit, PhoneState>(
+      'a valid number asks the backend for an SMS',
+      build: () {
+        when(() => repo.requestCode('+99361234567')).thenAnswer((_) async => null);
+        return PhoneCubit(repo);
+      },
+      act: (c) => c.submit('61 23 45 67'),
+      expect: () => [
+        isA<PhoneState>().having((s) => s.status, 'status', LoadStatus.loading),
+        isA<PhoneState>().having((s) => s.phone, 'phone', '+99361234567'),
+      ],
+    );
 
-    blocTest<OtpCubit, OtpState>('a wrong code shows the backend error',
-        build: () {
-          when(() => repo.verifyCode(any(), any())).thenThrow(const AppException('INVALID_CODE'));
-          return OtpCubit(repo, '+99361234567');
-        },
-        act: (c) => c.verify('123456'),
-        expect: () => [
-              isA<OtpState>().having((s) => s.status, 'status', LoadStatus.loading),
-              isA<OtpState>().having((s) => (s.error as AppException).code, 'code', 'INVALID_CODE'),
-            ]);
+    blocTest<OtpCubit, OtpState>(
+      'a wrong code shows the backend error',
+      build: () {
+        when(() => repo.verifyCode(any(), any())).thenThrow(const AppException('INVALID_CODE'));
+        return OtpCubit(repo, '+99361234567');
+      },
+      act: (c) => c.verify('123456'),
+      expect: () => [
+        isA<OtpState>().having((s) => s.status, 'status', LoadStatus.loading),
+        isA<OtpState>().having((s) => (s.error as AppException).code, 'code', 'INVALID_CODE'),
+      ],
+    );
 
-    blocTest<OtpCubit, OtpState>('a correct code yields the profile',
-        build: () {
-          when(() => repo.verifyCode('+99361234567', '654321')).thenAnswer((_) async => profile);
-          return OtpCubit(repo, '+99361234567');
-        },
-        act: (c) => c.verify('654321'),
-        expect: () => [
-              isA<OtpState>().having((s) => s.status, 'status', LoadStatus.loading),
-              isA<OtpState>().having((s) => s.profile, 'profile', profile),
-            ]);
+    blocTest<OtpCubit, OtpState>(
+      'a correct code yields the profile',
+      build: () {
+        when(() => repo.verifyCode('+99361234567', '654321')).thenAnswer((_) async => profile);
+        return OtpCubit(repo, '+99361234567');
+      },
+      act: (c) => c.verify('654321'),
+      expect: () => [
+        isA<OtpState>().having((s) => s.status, 'status', LoadStatus.loading),
+        isA<OtpState>().having((s) => s.profile, 'profile', profile),
+      ],
+    );
 
     test('resend waits for the countdown', () async {
       final c = OtpCubit(repo, '+99361234567');
@@ -142,35 +172,43 @@ void main() {
     late MockTrips trips;
     setUp(() => trips = MockTrips());
 
-    blocTest<TripSearchBloc, TripSearchState>('loads results',
-        build: () {
-          when(() => trips.search(any(), page: any(named: 'page'))).thenAnswer((_) async => PageResult([sampleTrip()], false));
-          return TripSearchBloc(trips, const SearchQuery());
-        },
-        act: (b) => b.add(const TripSearchRequested(SearchQuery(from: ashgabat, to: mary))),
-        expect: () => [
-              isA<TripSearchState>().having((s) => s.status, 'status', LoadStatus.loading),
-              isA<TripSearchState>().having((s) => s.trips, 'trips', hasLength(1)),
-            ]);
+    blocTest<TripSearchBloc, TripSearchState>(
+      'loads results',
+      build: () {
+        when(
+          () => trips.search(any(), page: any(named: 'page')),
+        ).thenAnswer((_) async => PageResult([sampleTrip()], false));
+        return TripSearchBloc(trips, const SearchQuery());
+      },
+      act: (b) => b.add(const TripSearchRequested(SearchQuery(from: ashgabat, to: mary))),
+      expect: () => [
+        isA<TripSearchState>().having((s) => s.status, 'status', LoadStatus.loading),
+        isA<TripSearchState>().having((s) => s.trips, 'trips', hasLength(1)),
+      ],
+    );
 
-    blocTest<TripSearchBloc, TripSearchState>('an empty result is an explicit empty state',
-        build: () {
-          when(() => trips.search(any(), page: any(named: 'page'))).thenAnswer((_) async => const PageResult([], false));
-          return TripSearchBloc(trips, const SearchQuery());
-        },
-        act: (b) => b.add(const TripSearchRequested(SearchQuery())),
-        verify: (b) => expect(b.state.isEmpty, isTrue));
+    blocTest<TripSearchBloc, TripSearchState>(
+      'an empty result is an explicit empty state',
+      build: () {
+        when(() => trips.search(any(), page: any(named: 'page'))).thenAnswer((_) async => const PageResult([], false));
+        return TripSearchBloc(trips, const SearchQuery());
+      },
+      act: (b) => b.add(const TripSearchRequested(SearchQuery())),
+      verify: (b) => expect(b.state.isEmpty, isTrue),
+    );
 
-    blocTest<TripSearchBloc, TripSearchState>('a failure keeps the query for retry',
-        build: () {
-          when(() => trips.search(any(), page: any(named: 'page'))).thenThrow(const AppException(AppException.network));
-          return TripSearchBloc(trips, const SearchQuery());
-        },
-        act: (b) => b.add(const TripSearchRequested(SearchQuery(seats: 3))),
-        verify: (b) {
-          expect(b.state.status, LoadStatus.failure);
-          expect(b.state.query.seats, 3);
-        });
+    blocTest<TripSearchBloc, TripSearchState>(
+      'a failure keeps the query for retry',
+      build: () {
+        when(() => trips.search(any(), page: any(named: 'page'))).thenThrow(const AppException(AppException.network));
+        return TripSearchBloc(trips, const SearchQuery());
+      },
+      act: (b) => b.add(const TripSearchRequested(SearchQuery(seats: 3))),
+      verify: (b) {
+        expect(b.state.status, LoadStatus.failure);
+        expect(b.state.query.seats, 3);
+      },
+    );
   });
 
   group('BookingFormCubit', () {
@@ -195,17 +233,19 @@ void main() {
       expect(c.pickupOptions.map((s) => s.order), [0, 1]);
     });
 
-    blocTest<BookingFormCubit, BookingFormState>('a seat conflict from the backend is reported',
-        build: () {
-          final repo = MockBookings();
-          when(() => repo.request(any())).thenThrow(const AppException('INSUFFICIENT_SEATS'));
-          return BookingFormCubit(repo, sampleTrip());
-        },
-        act: (c) => c.submit(),
-        expect: () => [
-              isA<BookingFormState>().having((s) => s.status, 'status', LoadStatus.loading),
-              isA<BookingFormState>().having((s) => (s.error as AppException).code, 'code', 'INSUFFICIENT_SEATS'),
-            ]);
+    blocTest<BookingFormCubit, BookingFormState>(
+      'a seat conflict from the backend is reported',
+      build: () {
+        final repo = MockBookings();
+        when(() => repo.request(any())).thenThrow(const AppException('INSUFFICIENT_SEATS'));
+        return BookingFormCubit(repo, sampleTrip());
+      },
+      act: (c) => c.submit(),
+      expect: () => [
+        isA<BookingFormState>().having((s) => s.status, 'status', LoadStatus.loading),
+        isA<BookingFormState>().having((s) => (s.error as AppException).code, 'code', 'INSUFFICIENT_SEATS'),
+      ],
+    );
   });
 
   group('PublishTripCubit', () {
@@ -215,7 +255,9 @@ void main() {
     setUp(() {
       trips = MockTrips();
       vehicles = MockVehicles();
-      when(() => vehicles.list()).thenAnswer((_) async => [const Vehicle(id: 'v-1', brand: 'Toyota', model: 'Camry', color: 'Ak', passengerSeats: 3)]);
+      when(() => vehicles.list()).thenAnswer(
+        (_) async => [const Vehicle(id: 'v-1', brand: 'Toyota', model: 'Camry', color: 'Ak', passengerSeats: 3)],
+      );
     });
 
     test('the route needs both ends and distinct cities', () {
@@ -258,23 +300,25 @@ void main() {
       expect(c.validate(PublishStep.schedule, now: now), PublishIssue.departurePast);
     });
 
-    blocTest<PublishTripCubit, PublishTripState>('an overlap rejected by the backend is surfaced',
-        build: () {
-          when(() => trips.publish(any())).thenThrow(const AppException('TRIP_OVERLAP'));
-          return PublishTripCubit(trips, vehicles, now: DateTime.now());
-        },
-        act: (c) async {
-          await c.loadVehicles();
-          c
-            ..setStopLocation(0, ashgabat)
-            ..setStopLocation(1, mary)
-            ..setTime(23, 59);
-          await c.submit();
-        },
-        verify: (c) {
-          expect(c.state.submitStatus, LoadStatus.failure);
-          expect((c.state.error as AppException).code, 'TRIP_OVERLAP');
-        });
+    blocTest<PublishTripCubit, PublishTripState>(
+      'an overlap rejected by the backend is surfaced',
+      build: () {
+        when(() => trips.publish(any())).thenThrow(const AppException('TRIP_OVERLAP'));
+        return PublishTripCubit(trips, vehicles, now: DateTime.now());
+      },
+      act: (c) async {
+        await c.loadVehicles();
+        c
+          ..setStopLocation(0, ashgabat)
+          ..setStopLocation(1, mary)
+          ..setTime(23, 59);
+        await c.submit();
+      },
+      verify: (c) {
+        expect(c.state.submitStatus, LoadStatus.failure);
+        expect((c.state.error as AppException).code, 'TRIP_OVERLAP');
+      },
+    );
   });
 
   group('TripManageCubit', () {
@@ -287,11 +331,13 @@ void main() {
     });
 
     test('groups requests by status', () async {
-      when(() => bookings.forTrip('t-1')).thenAnswer((_) async => [
-            booking('a', BookingStatus.pending),
-            booking('b', BookingStatus.approved),
-            booking('c', BookingStatus.rejected),
-          ]);
+      when(() => bookings.forTrip('t-1')).thenAnswer(
+        (_) async => [
+          booking('a', BookingStatus.pending),
+          booking('b', BookingStatus.approved),
+          booking('c', BookingStatus.rejected),
+        ],
+      );
       final c = TripManageCubit(trips, bookings, 't-1');
       await c.load();
       expect(c.state.pending.map((b) => b.id), ['a']);

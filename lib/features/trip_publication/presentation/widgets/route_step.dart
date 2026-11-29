@@ -74,23 +74,48 @@ class _StopEditorState extends State<_StopEditor> {
     final i = widget.index;
     final first = i == 0;
     final last = i == widget.count - 1;
-    final title = first ? l.publishDeparture : last ? l.publishDestination : l.publishStop(i);
+    final title = first
+        ? l.publishDeparture
+        : last
+        ? l.publishDestination
+        : l.publishStop(i);
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(children: [
-              Icon(first ? Icons.trip_origin_rounded : last ? Icons.place_rounded : Icons.more_vert_rounded, color: theme.colorScheme.primary),
-              const SizedBox(width: 8),
-              Expanded(child: Text(title, style: theme.textTheme.titleSmall)),
-              if (!first && !last) ...[
-                IconButton(tooltip: l.publishMoveUp, onPressed: i > 1 ? () => cubit.moveStop(i, -1) : null, icon: const Icon(Icons.arrow_upward_rounded)),
-                IconButton(tooltip: l.publishMoveDown, onPressed: i < widget.count - 2 ? () => cubit.moveStop(i, 1) : null, icon: const Icon(Icons.arrow_downward_rounded)),
-                IconButton(tooltip: l.publishRemoveStop, onPressed: () => cubit.removeStop(i), icon: const Icon(Icons.delete_outline_rounded)),
+            Row(
+              children: [
+                Icon(
+                  first
+                      ? Icons.trip_origin_rounded
+                      : last
+                      ? Icons.place_rounded
+                      : Icons.more_vert_rounded,
+                  color: theme.colorScheme.primary,
+                ),
+                const SizedBox(width: 8),
+                Expanded(child: Text(title, style: theme.textTheme.titleSmall)),
+                if (!first && !last) ...[
+                  IconButton(
+                    tooltip: l.publishMoveUp,
+                    onPressed: i > 1 ? () => cubit.moveStop(i, -1) : null,
+                    icon: const Icon(Icons.arrow_upward_rounded),
+                  ),
+                  IconButton(
+                    tooltip: l.publishMoveDown,
+                    onPressed: i < widget.count - 2 ? () => cubit.moveStop(i, 1) : null,
+                    icon: const Icon(Icons.arrow_downward_rounded),
+                  ),
+                  IconButton(
+                    tooltip: l.publishRemoveStop,
+                    onPressed: () => cubit.removeStop(i),
+                    icon: const Icon(Icons.delete_outline_rounded),
+                  ),
+                ],
               ],
-            ]),
+            ),
             const SizedBox(height: 8),
             InkWell(
               borderRadius: BorderRadius.circular(12),
@@ -100,8 +125,12 @@ class _StopEditorState extends State<_StopEditor> {
               },
               child: InputDecorator(
                 decoration: const InputDecoration(prefixIcon: Icon(Icons.location_city_rounded)),
-                child: Text(widget.stop.location?.name(lang) ?? l.publishChooseCity,
-                    style: widget.stop.location == null ? TextStyle(color: theme.colorScheme.onSurfaceVariant) : theme.textTheme.titleMedium),
+                child: Text(
+                  widget.stop.location?.name(lang) ?? l.publishChooseCity,
+                  style: widget.stop.location == null
+                      ? TextStyle(color: theme.colorScheme.onSurfaceVariant)
+                      : theme.textTheme.titleMedium,
+                ),
               ),
             ),
             const SizedBox(height: 10),
@@ -119,10 +148,17 @@ class _StopEditorState extends State<_StopEditor> {
               const SizedBox(height: 10),
               Text(l.publishStopType, style: theme.textTheme.labelMedium),
               const SizedBox(height: 6),
-              Wrap(spacing: 8, children: [
-                for (final t in StopType.values)
-                  ChoiceChip(label: Text(l.stopType(t)), selected: widget.stop.type == t, onSelected: (_) => cubit.setStopType(i, t)),
-              ]),
+              Wrap(
+                spacing: 8,
+                children: [
+                  for (final t in StopType.values)
+                    ChoiceChip(
+                      label: Text(l.stopType(t)),
+                      selected: widget.stop.type == t,
+                      onSelected: (_) => cubit.setStopType(i, t),
+                    ),
+                ],
+              ),
               const SizedBox(height: 6),
               _StopTime(index: i, value: widget.stop.plannedAt),
             ],
@@ -143,27 +179,33 @@ class _StopTime extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final cubit = context.read<PublishTripCubit>();
-    return Row(children: [
-      Expanded(
-        child: TextButton.icon(
-          style: TextButton.styleFrom(alignment: Alignment.centerLeft, padding: EdgeInsets.zero),
-          onPressed: () async {
-            final s = cubit.state;
-            final initial =
-                value != null ? TimeOfDay.fromDateTime(value!) : TimeOfDay(hour: s.time.hour, minute: s.time.minute);
-            final t = await showTimePicker(context: context, initialTime: initial);
-            if (t == null) return;
-            var at = DateTime(s.date.year, s.date.month, s.date.day, t.hour, t.minute);
-            if (at.isBefore(s.departsAt)) at = at.add(const Duration(days: 1));
-            cubit.setStopTime(index, at);
-          },
-          icon: const Icon(Icons.schedule_rounded),
-          label: Text(value == null
-              ? '${l.publishStopTime} (${l.commonOptional.toLowerCase()})'
-              : '${l.publishStopTime}: ${Formatters.of(context).dayAndTime(value!)}'),
+    return Row(
+      children: [
+        Expanded(
+          child: TextButton.icon(
+            style: TextButton.styleFrom(alignment: Alignment.centerLeft, padding: EdgeInsets.zero),
+            onPressed: () async {
+              final s = cubit.state;
+              final initial = value != null
+                  ? TimeOfDay.fromDateTime(value!)
+                  : TimeOfDay(hour: s.time.hour, minute: s.time.minute);
+              final t = await showTimePicker(context: context, initialTime: initial);
+              if (t == null) return;
+              var at = DateTime(s.date.year, s.date.month, s.date.day, t.hour, t.minute);
+              if (at.isBefore(s.departsAt)) at = at.add(const Duration(days: 1));
+              cubit.setStopTime(index, at);
+            },
+            icon: const Icon(Icons.schedule_rounded),
+            label: Text(
+              value == null
+                  ? '${l.publishStopTime} (${l.commonOptional.toLowerCase()})'
+                  : '${l.publishStopTime}: ${Formatters.of(context).dayAndTime(value!)}',
+            ),
+          ),
         ),
-      ),
-      if (value != null) IconButton(onPressed: () => cubit.setStopTime(index, null), icon: const Icon(Icons.close_rounded)),
-    ]);
+        if (value != null)
+          IconButton(onPressed: () => cubit.setStopTime(index, null), icon: const Icon(Icons.close_rounded)),
+      ],
+    );
   }
 }

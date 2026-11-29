@@ -33,11 +33,18 @@ class RouteTimeline extends StatelessWidget {
                     child: Text(
                       s.plannedAt == null ? '' : fmt.time(s.plannedAt!),
                       style: theme.textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.w700, color: _inRange(s.order) ? null : theme.colorScheme.onSurfaceVariant),
+                        fontWeight: FontWeight.w700,
+                        color: _inRange(s.order) ? null : theme.colorScheme.onSurfaceVariant,
+                      ),
                     ),
                   ),
                 ),
-                _Rail(first: s.order == 0, last: s.order == stops.length - 1, active: _inRange(s.order), activeBelow: _segmentActive(s.order)),
+                _Rail(
+                  first: s.order == 0,
+                  last: s.order == stops.length - 1,
+                  active: _inRange(s.order),
+                  activeBelow: _segmentActive(s.order),
+                ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Padding(
@@ -48,13 +55,19 @@ class RouteTimeline extends StatelessWidget {
                         Text(
                           s.location.name(lang),
                           style: theme.textTheme.titleMedium?.copyWith(
-                              color: _inRange(s.order) ? null : theme.colorScheme.onSurfaceVariant),
+                            color: _inRange(s.order) ? null : theme.colorScheme.onSurfaceVariant,
+                          ),
                         ),
                         if (showMeetingPoints && (s.meetingPoint?.isNotEmpty ?? false))
-                          Text(s.meetingPoint!, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+                          Text(
+                            s.meetingPoint!,
+                            style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                          ),
                         if (s.order != 0 && s.order != stops.length - 1 && s.type != StopType.both)
-                          Text(s.type == StopType.pickup ? l.tripStopPickupOnly : l.tripStopDropoffOnly,
-                              style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.secondary)),
+                          Text(
+                            s.type == StopType.pickup ? l.tripStopPickupOnly : l.tripStopDropoffOnly,
+                            style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.secondary),
+                          ),
                       ],
                     ),
                   ),

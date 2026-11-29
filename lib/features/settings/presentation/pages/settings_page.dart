@@ -42,14 +42,16 @@ class SettingsPage extends StatelessWidget {
             child: RadioGroup<String>(
               groupValue: current.languageCode,
               onChanged: (code) => code == null ? null : _setLocale(context, Locale(code)),
-              child: Column(children: [
-                for (final loc in supportedLocales)
-                  RadioListTile<String>(
-                    contentPadding: EdgeInsets.zero,
-                    value: loc.languageCode,
-                    title: Text(languageName(l, loc.languageCode)),
-                  ),
-              ]),
+              child: Column(
+                children: [
+                  for (final loc in supportedLocales)
+                    RadioListTile<String>(
+                      contentPadding: EdgeInsets.zero,
+                      value: loc.languageCode,
+                      title: Text(languageName(l, loc.languageCode)),
+                    ),
+                ],
+              ),
             ),
           ),
           const SizedBox(height: 12),
@@ -75,11 +77,10 @@ class SettingsPage extends StatelessWidget {
           SectionCard(
             title: l.settingsAbout,
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(l.settingsAboutText),
-              const SizedBox(height: 8),
-              const LegalLinks(),
-            ]),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [Text(l.settingsAboutText), const SizedBox(height: 8), const LegalLinks()],
+            ),
           ),
         ],
       ),

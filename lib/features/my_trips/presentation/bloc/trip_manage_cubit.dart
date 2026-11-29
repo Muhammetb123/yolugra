@@ -29,18 +29,25 @@ class TripManageState extends Equatable {
   final Object? error;
 
   List<Booking> get pending => bookings.where((b) => b.status == BookingStatus.pending).toList();
-  List<Booking> get accepted => bookings.where((b) => b.status == BookingStatus.approved || b.status == BookingStatus.completed).toList();
+  List<Booking> get accepted =>
+      bookings.where((b) => b.status == BookingStatus.approved || b.status == BookingStatus.completed).toList();
   List<Booking> get other => bookings.where((b) => !b.status.isActive && b.status != BookingStatus.completed).toList();
 
-  TripManageState copyWith({LoadStatus? status, Trip? trip, List<Booking>? bookings, String? Function()? busyId, ManageAction? done, Object? error}) =>
-      TripManageState(
-        status: status ?? this.status,
-        trip: trip ?? this.trip,
-        bookings: bookings ?? this.bookings,
-        busyId: busyId != null ? busyId() : this.busyId,
-        done: done,
-        error: error,
-      );
+  TripManageState copyWith({
+    LoadStatus? status,
+    Trip? trip,
+    List<Booking>? bookings,
+    String? Function()? busyId,
+    ManageAction? done,
+    Object? error,
+  }) => TripManageState(
+    status: status ?? this.status,
+    trip: trip ?? this.trip,
+    bookings: bookings ?? this.bookings,
+    busyId: busyId != null ? busyId() : this.busyId,
+    done: done,
+    error: error,
+  );
 
   @override
   List<Object?> get props => [status, trip, bookings, busyId, done, error];
@@ -71,7 +78,8 @@ class TripManageCubit extends Cubit<TripManageState> {
 
   Future<void> approve(String bookingId) => _run(bookingId, () => _bookings.approve(bookingId), ManageAction.accepted);
   Future<void> reject(String bookingId) => _run(bookingId, () => _bookings.reject(bookingId), ManageAction.rejected);
-  Future<void> cancelBooking(String bookingId) => _run(bookingId, () => _bookings.cancel(bookingId), ManageAction.bookingCancelled);
+  Future<void> cancelBooking(String bookingId) =>
+      _run(bookingId, () => _bookings.cancel(bookingId), ManageAction.bookingCancelled);
   Future<void> cancelTrip() => _run(tripId, () => _trips.cancel(tripId), ManageAction.tripCancelled);
   Future<void> completeTrip() => _run(tripId, () => _trips.complete(tripId), ManageAction.tripCompleted);
 

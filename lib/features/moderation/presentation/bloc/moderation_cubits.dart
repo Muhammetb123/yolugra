@@ -79,7 +79,8 @@ class BlockedUsersCubit extends Cubit<BlockedUsersState> {
     emit(BlockedUsersState(status: state.status, items: state.items, busyId: userId));
     try {
       await _repo.unblock(userId);
-      if (!isClosed) emit(BlockedUsersState(status: LoadStatus.success, items: state.items.where((u) => u.id != userId).toList()));
+      if (!isClosed)
+        emit(BlockedUsersState(status: LoadStatus.success, items: state.items.where((u) => u.id != userId).toList()));
       return null;
     } catch (e) {
       if (!isClosed) emit(BlockedUsersState(status: state.status, items: state.items));

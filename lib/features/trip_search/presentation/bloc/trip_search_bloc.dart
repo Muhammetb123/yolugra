@@ -69,7 +69,9 @@ class TripSearchBloc extends Bloc<TripSearchEvent, TripSearchState> {
     try {
       final page = await _repo.search(e.query);
       if (seq != _seq) return;
-      emit(TripSearchState(query: e.query, status: LoadStatus.success, trips: page.items, hasMore: page.hasMore, page: 1));
+      emit(
+        TripSearchState(query: e.query, status: LoadStatus.success, trips: page.items, hasMore: page.hasMore, page: 1),
+      );
     } catch (err) {
       if (seq != _seq) return;
       emit(TripSearchState(query: e.query, status: LoadStatus.failure, error: err));
@@ -80,13 +82,32 @@ class TripSearchBloc extends Bloc<TripSearchEvent, TripSearchState> {
     if (!state.hasMore || state.loadingMore) return;
     final s = state;
     final seq = _seq;
-    emit(TripSearchState(query: s.query, status: s.status, trips: s.trips, hasMore: s.hasMore, page: s.page, loadingMore: true));
+    emit(
+      TripSearchState(
+        query: s.query,
+        status: s.status,
+        trips: s.trips,
+        hasMore: s.hasMore,
+        page: s.page,
+        loadingMore: true,
+      ),
+    );
     try {
       final next = await _repo.search(s.query, page: s.page + 1);
       if (seq != _seq) return;
-      emit(TripSearchState(query: s.query, status: LoadStatus.success, trips: [...s.trips, ...next.items], hasMore: next.hasMore, page: s.page + 1));
+      emit(
+        TripSearchState(
+          query: s.query,
+          status: LoadStatus.success,
+          trips: [...s.trips, ...next.items],
+          hasMore: next.hasMore,
+          page: s.page + 1,
+        ),
+      );
     } catch (err) {
-      emit(TripSearchState(query: s.query, status: s.status, trips: s.trips, hasMore: s.hasMore, page: s.page, error: err));
+      emit(
+        TripSearchState(query: s.query, status: s.status, trips: s.trips, hasMore: s.hasMore, page: s.page, error: err),
+      );
     }
   }
 }

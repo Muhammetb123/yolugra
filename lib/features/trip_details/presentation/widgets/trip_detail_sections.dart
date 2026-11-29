@@ -28,17 +28,32 @@ class PriceSection extends StatelessWidget {
       child: Row(
         children: [
           Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(Formatters.of(context).price(trip.price), style: theme.textTheme.headlineSmall),
-              Text(trip.priceNegotiable ? '${l.tripPerSeat} · ${l.tripNegotiable}' : l.tripPerSeat,
-                  style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-            ]),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(Formatters.of(context).price(trip.price), style: theme.textTheme.headlineSmall),
+                Text(
+                  trip.priceNegotiable ? '${l.tripPerSeat} · ${l.tripNegotiable}' : l.tripPerSeat,
+                  style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                ),
+              ],
+            ),
           ),
-          Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-            Text(l.seatsLeft(free), style: theme.textTheme.titleMedium?.copyWith(color: free > 0 ? theme.colorScheme.primary : theme.colorScheme.error)),
-            Text(l.myTripsSeatsBooked(trip.seatsTotal - free, trip.seatsTotal),
-                style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-          ]),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text(
+                l.seatsLeft(free),
+                style: theme.textTheme.titleMedium?.copyWith(
+                  color: free > 0 ? theme.colorScheme.primary : theme.colorScheme.error,
+                ),
+              ),
+              Text(
+                l.myTripsSeatsBooked(trip.seatsTotal - free, trip.seatsTotal),
+                style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+              ),
+            ],
+          ),
         ],
       ),
     );
@@ -66,11 +81,14 @@ class DriverSection extends StatelessWidget {
         title: Text(l.userName(driver), style: theme.textTheme.titleMedium),
         subtitle: driver.deleted
             ? null
-            : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const SizedBox(height: 2),
-                RatingBadge(average: driver.ratingAvg, count: driver.ratingCount),
-                Text(l.completedTripsCount(driver.completedTrips), style: theme.textTheme.bodySmall),
-              ]),
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(height: 2),
+                  RatingBadge(average: driver.ratingAvg, count: driver.ratingCount),
+                  Text(l.completedTripsCount(driver.completedTrips), style: theme.textTheme.bodySmall),
+                ],
+              ),
         trailing: driver.deleted ? null : const Icon(Icons.chevron_right_rounded),
       ),
     );
@@ -98,28 +116,44 @@ class VehicleSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(children: [
-            if (vehicle.photoUrl != null)
-              ClipRRect(
-                borderRadius: BorderRadius.circular(12),
-                child: Image.network(AppConfig.mediaUrl(vehicle.photoUrl!), width: 72, height: 54, fit: BoxFit.cover,
-                    errorBuilder: (_, _, _) => const SizedBox(width: 72, height: 54)),
-              )
-            else
-              Container(
-                width: 72,
-                height: 54,
-                decoration: BoxDecoration(color: theme.colorScheme.primaryContainer, borderRadius: BorderRadius.circular(12)),
-                child: Icon(Icons.directions_car_rounded, color: theme.colorScheme.primary),
+          Row(
+            children: [
+              if (vehicle.photoUrl != null)
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: Image.network(
+                    AppConfig.mediaUrl(vehicle.photoUrl!),
+                    width: 72,
+                    height: 54,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, _, _) => const SizedBox(width: 72, height: 54),
+                  ),
+                )
+              else
+                Container(
+                  width: 72,
+                  height: 54,
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.primaryContainer,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Icon(Icons.directions_car_rounded, color: theme.colorScheme.primary),
+                ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(vehicle.title, style: theme.textTheme.titleMedium),
+                    Text(
+                      details,
+                      style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                    ),
+                  ],
+                ),
               ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(vehicle.title, style: theme.textTheme.titleMedium),
-                Text(details, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-              ]),
-            ),
-          ]),
+            ],
+          ),
           const SizedBox(height: 12),
           if (vehicle.plate.isNotEmpty && plateVisible)
             InfoRow(icon: Icons.pin_outlined, text: '${l.tripPlate}: ${vehicle.plate}')
@@ -144,7 +178,9 @@ class AmenitiesSection extends StatelessWidget {
       title: l.tripComfort,
       child: lines.isEmpty
           ? InfoRow(icon: Icons.remove_circle_outline_rounded, text: l.commonNotSpecified, muted: true)
-          : Column(children: [for (final (icon, text) in lines) InfoRow(icon: icon, text: text)]),
+          : Column(
+              children: [for (final (icon, text) in lines) InfoRow(icon: icon, text: text)],
+            ),
     );
   }
 }

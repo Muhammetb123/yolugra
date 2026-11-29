@@ -20,7 +20,8 @@ class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
   @override
-  Widget build(BuildContext context) => BlocProvider(create: (_) => HomeCubit(sl(), sl())..load(), child: const _HomeView());
+  Widget build(BuildContext context) =>
+      BlocProvider(create: (_) => HomeCubit(sl(), sl())..load(), child: const _HomeView());
 }
 
 class _HomeView extends StatelessWidget {
@@ -32,10 +33,7 @@ class _HomeView extends StatelessWidget {
     final theme = Theme.of(context);
     final name = context.select((AuthBloc b) => b.profile?.firstName ?? '');
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l.homeGreeting(name)),
-        actions: const [NotificationsButton(), SizedBox(width: 8)],
-      ),
+      appBar: AppBar(title: Text(l.homeGreeting(name)), actions: const [NotificationsButton(), SizedBox(width: 8)]),
       body: RefreshIndicator(
         onRefresh: () => context.read<HomeCubit>().load(),
         child: BlocBuilder<HomeCubit, HomeState>(
@@ -50,12 +48,19 @@ class _HomeView extends StatelessWidget {
                 for (final b in state.upcomingBookings)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 12),
-                    child: BookingCard(booking: b, onTap: () => context.router.push(BookingDetailsRoute(bookingId: b.id))),
+                    child: BookingCard(
+                      booking: b,
+                      onTap: () => context.router.push(BookingDetailsRoute(bookingId: b.id)),
+                    ),
                   ),
                 for (final t in state.upcomingDrives)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 12),
-                    child: TripCard(trip: t, showStatus: true, onTap: () => context.router.push(TripManageRoute(tripId: t.id))),
+                    child: TripCard(
+                      trip: t,
+                      showStatus: true,
+                      onTap: () => context.router.push(TripManageRoute(tripId: t.id)),
+                    ),
                   ),
               ],
               const SizedBox(height: 20),
@@ -71,7 +76,10 @@ class _HomeView extends StatelessWidget {
                 for (final t in state.recent)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 12),
-                    child: TripCard(trip: t, onTap: () => context.router.push(TripDetailsRoute(tripId: t.id))),
+                    child: TripCard(
+                      trip: t,
+                      onTap: () => context.router.push(TripDetailsRoute(tripId: t.id)),
+                    ),
                   ),
             ],
           ),
@@ -88,10 +96,12 @@ class _Heading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(top: 24, bottom: 10),
-        child: Row(children: [
-          Expanded(child: Text(text, style: Theme.of(context).textTheme.titleLarge)),
-          if (onMore != null) TextButton(onPressed: onMore, child: Text(context.l10n.commonSeeAll)),
-        ]),
-      );
+    padding: const EdgeInsets.only(top: 24, bottom: 10),
+    child: Row(
+      children: [
+        Expanded(child: Text(text, style: Theme.of(context).textTheme.titleLarge)),
+        if (onMore != null) TextButton(onPressed: onMore, child: Text(context.l10n.commonSeeAll)),
+      ],
+    ),
+  );
 }

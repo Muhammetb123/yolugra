@@ -70,8 +70,22 @@ class Profile extends Equatable {
   String get fullName => '$firstName $lastName'.trim();
 
   @override
-  List<Object?> get props => [id, phone, firstName, lastName, bio, photoUrl, locale, ratingAvg, ratingCount,
-        tripsAsDriver, tripsAsPassenger, memberSince, profileComplete, newsPush];
+  List<Object?> get props => [
+    id,
+    phone,
+    firstName,
+    lastName,
+    bio,
+    photoUrl,
+    locale,
+    ratingAvg,
+    ratingCount,
+    tripsAsDriver,
+    tripsAsPassenger,
+    memberSince,
+    profileComplete,
+    newsPush,
+  ];
 }
 
 abstract interface class ProfileRepository {

@@ -48,18 +48,24 @@ class LegalLinks extends StatelessWidget {
         spacing: 16,
         children: [
           for (final (page, label) in pages)
-            TextButton(style: style, onPressed: () => openSitePage(context, page, siteUrl: siteUrl), child: Text(label)),
+            TextButton(
+              style: style,
+              onPressed: () => openSitePage(context, page, siteUrl: siteUrl),
+              child: Text(label),
+            ),
         ],
       );
     }
-    return Column(children: [
-      for (final (page, label) in pages)
-        ListTile(
-          contentPadding: EdgeInsets.zero,
-          title: Text(label),
-          trailing: const Icon(Icons.open_in_new_rounded, size: 20),
-          onTap: () => openSitePage(context, page, siteUrl: siteUrl),
-        ),
-    ]);
+    return Column(
+      children: [
+        for (final (page, label) in pages)
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(label),
+            trailing: const Icon(Icons.open_in_new_rounded, size: 20),
+            onTap: () => openSitePage(context, page, siteUrl: siteUrl),
+          ),
+      ],
+    );
   }
 }

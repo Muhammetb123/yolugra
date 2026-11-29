@@ -51,7 +51,8 @@ class BlockedUsersView extends StatelessWidget {
           final cubit = context.read<BlockedUsersCubit>();
           if (s.status == LoadStatus.failure && s.items.isEmpty) return ErrorView(error: s.error!, onRetry: cubit.load);
           if (s.status != LoadStatus.success && s.items.isEmpty) return const LoadingView();
-          if (s.items.isEmpty) return EmptyState(icon: Icons.block_rounded, title: l.blockedUsersEmpty, subtitle: l.blockedUsersHint);
+          if (s.items.isEmpty)
+            return EmptyState(icon: Icons.block_rounded, title: l.blockedUsersEmpty, subtitle: l.blockedUsersHint);
           return RefreshIndicator(
             onRefresh: cubit.load,
             child: ListView(
@@ -70,7 +71,10 @@ class BlockedUsersView extends StatelessWidget {
                               padding: EdgeInsets.all(12),
                               child: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)),
                             )
-                          : TextButton(onPressed: s.busyId == null ? () => _unblock(context, u) : null, child: Text(l.unblockUser)),
+                          : TextButton(
+                              onPressed: s.busyId == null ? () => _unblock(context, u) : null,
+                              child: Text(l.unblockUser),
+                            ),
                     ),
                   ),
               ],

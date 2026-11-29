@@ -2,7 +2,13 @@ import 'package:flutter/material.dart';
 
 /// A bordered card with an optional heading, the basic block of detail screens.
 class SectionCard extends StatelessWidget {
-  const SectionCard({super.key, this.title, this.trailing, required this.child, this.padding = const EdgeInsets.all(16)});
+  const SectionCard({
+    super.key,
+    this.title,
+    this.trailing,
+    required this.child,
+    this.padding = const EdgeInsets.all(16),
+  });
 
   final String? title;
   final Widget? trailing;
@@ -52,8 +58,10 @@ class InfoRow extends StatelessWidget {
           Icon(icon, size: 20, color: muted ? scheme.onSurfaceVariant : scheme.primary),
           const SizedBox(width: 12),
           Expanded(
-            child: Text(text,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: muted ? scheme.onSurfaceVariant : null)),
+            child: Text(
+              text,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: muted ? scheme.onSurfaceVariant : null),
+            ),
           ),
         ],
       ),

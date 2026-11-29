@@ -25,7 +25,10 @@ class StatusChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(color: color.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(20)),
-      child: Text(label, style: Theme.of(context).textTheme.labelMedium?.copyWith(color: color, fontWeight: FontWeight.w700)),
+      child: Text(
+        label,
+        style: Theme.of(context).textTheme.labelMedium?.copyWith(color: color, fontWeight: FontWeight.w700),
+      ),
     );
   }
 }
@@ -48,7 +51,9 @@ Future<bool> confirm(BuildContext context, String message, {String? confirmLabel
       actions: [
         TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.commonKeep)),
         FilledButton(
-          style: danger ? FilledButton.styleFrom(backgroundColor: Theme.of(ctx).colorScheme.error, minimumSize: const Size(0, 44)) : FilledButton.styleFrom(minimumSize: const Size(0, 44)),
+          style: danger
+              ? FilledButton.styleFrom(backgroundColor: Theme.of(ctx).colorScheme.error, minimumSize: const Size(0, 44))
+              : FilledButton.styleFrom(minimumSize: const Size(0, 44)),
           onPressed: () => Navigator.pop(ctx, true),
           child: Text(confirmLabel ?? l.commonConfirm),
         ),
@@ -60,7 +65,14 @@ Future<bool> confirm(BuildContext context, String message, {String? confirmLabel
 
 /// A − n + control with bounds.
 class CounterField extends StatelessWidget {
-  const CounterField({super.key, required this.value, required this.min, required this.max, required this.onChanged, this.label});
+  const CounterField({
+    super.key,
+    required this.value,
+    required this.min,
+    required this.max,
+    required this.onChanged,
+    this.label,
+  });
 
   final int value;
   final int min;

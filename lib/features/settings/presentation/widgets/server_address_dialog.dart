@@ -8,7 +8,10 @@ import '../../../../init/dependency_injection.dart';
 
 /// Lets a test build point at another backend. Resolves to true when the address changed.
 Future<bool> showServerAddressDialog(BuildContext context) async {
-  final changed = await showDialog<bool>(context: context, builder: (_) => _ServerAddressDialog(address: sl<ServerAddress>()));
+  final changed = await showDialog<bool>(
+    context: context,
+    builder: (_) => _ServerAddressDialog(address: sl<ServerAddress>()),
+  );
   if ((changed ?? false) && context.mounted) showMessage(context, context.l10n.serverSaved);
   return changed ?? false;
 }
@@ -84,19 +87,23 @@ class _ServerAddressDialogState extends State<_ServerAddressDialog> {
             onChanged: (_) => setState(() => _reachable = null),
           ),
           const SizedBox(height: 8),
-          Row(children: [
-            TextButton.icon(
-              onPressed: _checking ? null : _check,
-              icon: _checking
-                  ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
-                  : const Icon(Icons.wifi_tethering_rounded),
-              label: Text(l.serverCheck),
-            ),
-          ]),
+          Row(
+            children: [
+              TextButton.icon(
+                onPressed: _checking ? null : _check,
+                icon: _checking
+                    ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
+                    : const Icon(Icons.wifi_tethering_rounded),
+                label: Text(l.serverCheck),
+              ),
+            ],
+          ),
           if (_reachable != null)
             Text(
               _reachable! ? l.serverReachable : l.serverUnreachable(url),
-              style: theme.textTheme.bodySmall?.copyWith(color: _reachable! ? theme.colorScheme.primary : theme.colorScheme.error),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: _reachable! ? theme.colorScheme.primary : theme.colorScheme.error,
+              ),
             ),
         ],
       ),

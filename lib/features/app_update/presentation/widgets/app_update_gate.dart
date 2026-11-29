@@ -68,7 +68,12 @@ class _AppUpdateGateState extends State<AppUpdateGate> with WidgetsBindingObserv
       listener: (_, s) => _offer(s),
       buildWhen: (a, b) => a.required != b.required || a.updating != b.updating || a.info != b.info,
       builder: (context, s) => s.required
-          ? Stack(children: [widget.child, Positioned.fill(child: _UpdateRequiredScreen(state: s))])
+          ? Stack(
+              children: [
+                widget.child,
+                Positioned.fill(child: _UpdateRequiredScreen(state: s)),
+              ],
+            )
           : widget.child,
     );
   }

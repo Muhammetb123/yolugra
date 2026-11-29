@@ -46,7 +46,12 @@ class _ViewState extends State<_View> {
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        actions: [TextButton(onPressed: () => context.read<AuthBloc>().add(const AuthLogoutRequested()), child: Text(l.profileLogout))],
+        actions: [
+          TextButton(
+            onPressed: () => context.read<AuthBloc>().add(const AuthLogoutRequested()),
+            child: Text(l.profileLogout),
+          ),
+        ],
       ),
       body: BlocConsumer<ProfileFormCubit, ProfileFormState>(
         listener: (context, state) {
@@ -64,7 +69,10 @@ class _ViewState extends State<_View> {
               children: [
                 Text(l.completeProfileTitle, style: theme.textTheme.headlineMedium),
                 const SizedBox(height: 12),
-                Text(l.completeProfileSubtitle, style: theme.textTheme.bodyLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+                Text(
+                  l.completeProfileSubtitle,
+                  style: theme.textTheme.bodyLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                ),
                 const SizedBox(height: 28),
                 NameFields(first: _first, last: _last),
                 const SizedBox(height: 24),

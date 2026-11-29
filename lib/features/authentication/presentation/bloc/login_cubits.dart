@@ -63,16 +63,23 @@ class OtpState extends Equatable {
   final Profile? profile;
   final Object? error;
 
-  OtpState copyWith({LoadStatus? status, int? resendIn, bool? resending, bool? resent, String? devCode, Profile? profile, Object? error}) =>
-      OtpState(
-        status: status ?? this.status,
-        resendIn: resendIn ?? this.resendIn,
-        resending: resending ?? this.resending,
-        resent: resent ?? this.resent,
-        devCode: devCode ?? this.devCode,
-        profile: profile ?? this.profile,
-        error: error,
-      );
+  OtpState copyWith({
+    LoadStatus? status,
+    int? resendIn,
+    bool? resending,
+    bool? resent,
+    String? devCode,
+    Profile? profile,
+    Object? error,
+  }) => OtpState(
+    status: status ?? this.status,
+    resendIn: resendIn ?? this.resendIn,
+    resending: resending ?? this.resending,
+    resent: resent ?? this.resent,
+    devCode: devCode ?? this.devCode,
+    profile: profile ?? this.profile,
+    error: error,
+  );
 
   @override
   List<Object?> get props => [status, resendIn, resending, resent, devCode, profile, error];
@@ -81,8 +88,8 @@ class OtpState extends Equatable {
 /// Step 2: the code. Resend follows the backend's one-SMS-per-minute limit.
 class OtpCubit extends Cubit<OtpState> {
   OtpCubit(this._repo, this.phone, {String? devCode, Duration resendDelay = const Duration(seconds: 60)})
-      : _delay = resendDelay,
-        super(OtpState(devCode: devCode, resendIn: resendDelay.inSeconds)) {
+    : _delay = resendDelay,
+      super(OtpState(devCode: devCode, resendIn: resendDelay.inSeconds)) {
     _startTimer(resendDelay);
   }
 

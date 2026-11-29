@@ -38,13 +38,15 @@ void main() {
       expect(other.state.blocked, isFalse);
     });
 
-    blocTest<UserBlockCubit, UserBlockState>('blocking shows progress, then the new state',
-        build: () {
-          when(() => repo.block('u-a')).thenAnswer((_) async {});
-          return UserBlockCubit(repo, 'u-a');
-        },
-        act: (c) => c.setBlocked(true),
-        expect: () => [const UserBlockState(busy: true), const UserBlockState(blocked: true)]);
+    blocTest<UserBlockCubit, UserBlockState>(
+      'blocking shows progress, then the new state',
+      build: () {
+        when(() => repo.block('u-a')).thenAnswer((_) async {});
+        return UserBlockCubit(repo, 'u-a');
+      },
+      act: (c) => c.setBlocked(true),
+      expect: () => [const UserBlockState(busy: true), const UserBlockState(blocked: true)],
+    );
 
     test('a failed block keeps the old state and returns the error', () async {
       when(() => repo.block('u-a')).thenThrow(const AppException(AppException.network));
@@ -82,12 +84,14 @@ void main() {
     late MockModeration repo;
     setUp(() {
       repo = MockModeration();
-      when(() => repo.report(
-            userId: any(named: 'userId'),
-            reason: any(named: 'reason'),
-            tripId: any(named: 'tripId'),
-            details: any(named: 'details'),
-          )).thenAnswer((_) async {});
+      when(
+        () => repo.report(
+          userId: any(named: 'userId'),
+          reason: any(named: 'reason'),
+          tripId: any(named: 'tripId'),
+          details: any(named: 'details'),
+        ),
+      ).thenAnswer((_) async {});
     });
 
     test('needs a reason, and a description for "something else"', () {
@@ -106,7 +110,14 @@ void main() {
     test('an incomplete form never reaches the backend', () async {
       final c = ReportCubit(repo, 'u-a')..setReason(ReportReason.other);
       await c.submit();
-      verifyNever(() => repo.report(userId: any(named: 'userId'), reason: any(named: 'reason'), tripId: any(named: 'tripId'), details: any(named: 'details')));
+      verifyNever(
+        () => repo.report(
+          userId: any(named: 'userId'),
+          reason: any(named: 'reason'),
+          tripId: any(named: 'tripId'),
+          details: any(named: 'details'),
+        ),
+      );
     });
 
     test('sends the trip it was opened from and trimmed details', () async {
@@ -115,7 +126,9 @@ void main() {
         ..setDetails('  prepayment  ');
       await c.submit();
       expect(c.state.status, LoadStatus.success);
-      verify(() => repo.report(userId: 'u-a', reason: ReportReason.fraud, tripId: 't-1', details: 'prepayment')).called(1);
+      verify(
+        () => repo.report(userId: 'u-a', reason: ReportReason.fraud, tripId: 't-1', details: 'prepayment'),
+      ).called(1);
     });
   });
 
@@ -133,15 +146,19 @@ void main() {
       verify(() => auth.deleteAccount()).called(2);
     });
 
-    blocTest<AuthBloc, AuthState>('a deleted account signs out without a logout call',
-        build: () {
-          final auth = MockAuth();
-          when(() => auth.sessionExpired).thenAnswer((_) => const Stream.empty());
-          return AuthBloc(auth);
-        },
-        seed: () => AuthAuthenticated(Profile(id: 'u-1', firstName: 'A', lastName: 'B', memberSince: DateTime(2026), profileComplete: true)),
-        act: (b) => b.add(const AuthAccountDeleted()),
-        expect: () => [const AuthUnauthenticated()]);
+    blocTest<AuthBloc, AuthState>(
+      'a deleted account signs out without a logout call',
+      build: () {
+        final auth = MockAuth();
+        when(() => auth.sessionExpired).thenAnswer((_) => const Stream.empty());
+        return AuthBloc(auth);
+      },
+      seed: () => AuthAuthenticated(
+        Profile(id: 'u-1', firstName: 'A', lastName: 'B', memberSince: DateTime(2026), profileComplete: true),
+      ),
+      act: (b) => b.add(const AuthAccountDeleted()),
+      expect: () => [const AuthUnauthenticated()],
+    );
   });
 
   group('wire format', () {

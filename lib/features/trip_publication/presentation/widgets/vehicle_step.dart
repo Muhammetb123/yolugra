@@ -43,15 +43,28 @@ class VehicleStep extends StatelessWidget {
               padding: const EdgeInsets.only(bottom: 8),
               child: VehicleTile(vehicle: v, selected: v.id == s.vehicleId, onTap: () => cubit.selectVehicle(v.id!)),
             ),
-        OutlinedButton.icon(onPressed: () => _add(context), icon: const Icon(Icons.add_rounded), label: Text(l.vehicleAdd)),
+        OutlinedButton.icon(
+          onPressed: () => _add(context),
+          icon: const Icon(Icons.add_rounded),
+          label: Text(l.vehicleAdd),
+        ),
         const SizedBox(height: 16),
         SectionCard(
           title: l.publishSeats,
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            CounterField(value: s.seats, min: 1, max: s.maxSeats, onChanged: cubit.setSeats, label: l.seatsCount(s.seats)),
-            const SizedBox(height: 8),
-            InfoRow(icon: Icons.info_outline_rounded, text: l.publishSeatsHint, muted: true),
-          ]),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              CounterField(
+                value: s.seats,
+                min: 1,
+                max: s.maxSeats,
+                onChanged: cubit.setSeats,
+                label: l.seatsCount(s.seats),
+              ),
+              const SizedBox(height: 8),
+              InfoRow(icon: Icons.info_outline_rounded, text: l.publishSeatsHint, muted: true),
+            ],
+          ),
         ),
       ],
     );

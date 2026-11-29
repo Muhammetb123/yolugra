@@ -29,7 +29,12 @@ class LocationsCubit extends Cubit<LocationsState> {
     if (state.status == LoadStatus.success && !refresh) return;
     emit(LocationsState(status: LoadStatus.loading, all: state.all));
     try {
-      emit(LocationsState(status: LoadStatus.success, all: await _repo.all(refresh: refresh)));
+      emit(
+        LocationsState(
+          status: LoadStatus.success,
+          all: await _repo.all(refresh: refresh),
+        ),
+      );
     } catch (e) {
       emit(LocationsState(status: LoadStatus.failure, all: state.all, error: e));
     }

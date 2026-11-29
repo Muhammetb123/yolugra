@@ -16,15 +16,22 @@ import '../widgets/report_labels.dart';
 /// the form was opened from a trip, so the team knows which one it is about.
 @RoutePage()
 class ReportUserPage extends StatelessWidget {
-  const ReportUserPage({super.key, @PathParam('userId') required this.userId, this.name = '', @QueryParam('trip') this.tripId});
+  const ReportUserPage({
+    super.key,
+    @PathParam('userId') required this.userId,
+    this.name = '',
+    @QueryParam('trip') this.tripId,
+  });
 
   final String userId;
   final String name;
   final String? tripId;
 
   @override
-  Widget build(BuildContext context) =>
-      BlocProvider(create: (_) => ReportCubit(sl(), userId, tripId: tripId), child: ReportUserView(name: name));
+  Widget build(BuildContext context) => BlocProvider(
+    create: (_) => ReportCubit(sl(), userId, tripId: tripId),
+    child: ReportUserView(name: name),
+  );
 }
 
 class ReportUserView extends StatelessWidget {
@@ -63,10 +70,16 @@ class ReportUserView extends StatelessWidget {
               RadioGroup<ReportReason>(
                 groupValue: s.reason,
                 onChanged: (r) => r == null ? null : cubit.setReason(r),
-                child: Column(children: [
-                  for (final r in ReportReason.values)
-                    RadioListTile<ReportReason>(contentPadding: EdgeInsets.zero, value: r, title: Text(l.reportReason(r))),
-                ]),
+                child: Column(
+                  children: [
+                    for (final r in ReportReason.values)
+                      RadioListTile<ReportReason>(
+                        contentPadding: EdgeInsets.zero,
+                        value: r,
+                        title: Text(l.reportReason(r)),
+                      ),
+                  ],
+                ),
               ),
               const SizedBox(height: 12),
               TextField(

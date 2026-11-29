@@ -10,10 +10,21 @@ Future<String?> pickPhoto(BuildContext context) async {
   final source = await showModalBottomSheet<ImageSource>(
     context: context,
     builder: (ctx) => SafeArea(
-      child: Column(mainAxisSize: MainAxisSize.min, children: [
-        ListTile(leading: const Icon(Icons.photo_library_outlined), title: Text(l.photoFromGallery), onTap: () => Navigator.pop(ctx, ImageSource.gallery)),
-        ListTile(leading: const Icon(Icons.photo_camera_outlined), title: Text(l.photoFromCamera), onTap: () => Navigator.pop(ctx, ImageSource.camera)),
-      ]),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ListTile(
+            leading: const Icon(Icons.photo_library_outlined),
+            title: Text(l.photoFromGallery),
+            onTap: () => Navigator.pop(ctx, ImageSource.gallery),
+          ),
+          ListTile(
+            leading: const Icon(Icons.photo_camera_outlined),
+            title: Text(l.photoFromCamera),
+            onTap: () => Navigator.pop(ctx, ImageSource.camera),
+          ),
+        ],
+      ),
     ),
   );
   if (source == null) return null;

@@ -42,9 +42,15 @@ class TripCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Text(fmt.relativeDay(depart), style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.primary)),
+                  Text(
+                    fmt.relativeDay(depart),
+                    style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.primary),
+                  ),
                   const Spacer(),
-                  if (showStatus) TripStatusChip(trip.status) else Text(fmt.price(trip.price), style: theme.textTheme.titleLarge),
+                  if (showStatus)
+                    TripStatusChip(trip.status)
+                  else
+                    Text(fmt.price(trip.price), style: theme.textTheme.titleLarge),
                 ],
               ),
               const SizedBox(height: 10),
@@ -52,7 +58,9 @@ class TripCard extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(left: 58),
                 child: Text(
-                  trip.stops.length > 2 && to - from > 1 ? '· · ·  ${fmt.duration(arrive.difference(depart))}' : fmt.duration(arrive.difference(depart)),
+                  trip.stops.length > 2 && to - from > 1
+                      ? '· · ·  ${fmt.duration(arrive.difference(depart))}'
+                      : fmt.duration(arrive.difference(depart)),
                   style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                 ),
               ),
@@ -85,9 +93,13 @@ class _Leg extends StatelessWidget {
       children: [
         SizedBox(width: 58, child: Text(time, style: theme.textTheme.titleMedium)),
         Expanded(
-          child: Text(place,
-              style: strong ? theme.textTheme.titleMedium : theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
-              overflow: TextOverflow.ellipsis),
+          child: Text(
+            place,
+            style: strong
+                ? theme.textTheme.titleMedium
+                : theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+            overflow: TextOverflow.ellipsis,
+          ),
         ),
       ],
     );
@@ -125,8 +137,9 @@ class _DriverRow extends StatelessWidget {
           children: [
             Text(
               l.seatsLeft(free),
-              style: theme.textTheme.labelLarge
-                  ?.copyWith(color: free > 0 ? theme.colorScheme.primary : theme.colorScheme.error),
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: free > 0 ? theme.colorScheme.primary : theme.colorScheme.error,
+              ),
             ),
             if (trip.vehicle != null) Text('${trip.vehicle!.title} · ${trip.vehicle!.color}', style: muted),
           ],
@@ -151,11 +164,14 @@ class _AmenityLine extends StatelessWidget {
       runSpacing: 4,
       children: [
         for (final (icon, text) in items)
-          Row(mainAxisSize: MainAxisSize.min, children: [
-            Icon(icon, size: 16, color: color),
-            const SizedBox(width: 4),
-            Text(text, style: theme.textTheme.bodySmall?.copyWith(color: color)),
-          ]),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 16, color: color),
+              const SizedBox(width: 4),
+              Text(text, style: theme.textTheme.bodySmall?.copyWith(color: color)),
+            ],
+          ),
       ],
     );
   }

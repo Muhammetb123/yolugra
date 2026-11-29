@@ -19,7 +19,10 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<String?> requestCode(String phone) async {
     final normalized = normalizePhone(phone);
     if (normalized == null) throw const AppException('INVALID_PHONE');
-    final res = await _api.publicPost('/v1/auth/request-otp', {'phone': normalized, 'device_id': await _session.deviceId()});
+    final res = await _api.publicPost('/v1/auth/request-otp', {
+      'phone': normalized,
+      'device_id': await _session.deviceId(),
+    });
     return res['dev_code'] as String?;
   }
 

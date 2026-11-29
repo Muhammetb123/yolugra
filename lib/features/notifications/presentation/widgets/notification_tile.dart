@@ -29,17 +29,19 @@ String notificationText(AppLocalizations l, String lang, AppNotification n) {
 }
 
 IconData notificationIcon(NotificationType t) => switch (t) {
-      NotificationType.bookingRequested => Icons.person_add_alt_1_rounded,
-      NotificationType.bookingApproved => Icons.check_circle_rounded,
-      NotificationType.bookingRejected || NotificationType.bookingExpired => Icons.cancel_rounded,
-      NotificationType.bookingCancelledByPassenger || NotificationType.bookingCancelledByDriver || NotificationType.tripCancelled => Icons.event_busy_rounded,
-      NotificationType.tripUpdated => Icons.edit_calendar_rounded,
-      NotificationType.tripReminder => Icons.alarm_rounded,
-      NotificationType.tripCompleted => Icons.flag_rounded,
-      NotificationType.reviewReceived => Icons.star_rounded,
-      NotificationType.news => Icons.campaign_rounded,
-      NotificationType.unknown => Icons.notifications_rounded,
-    };
+  NotificationType.bookingRequested => Icons.person_add_alt_1_rounded,
+  NotificationType.bookingApproved => Icons.check_circle_rounded,
+  NotificationType.bookingRejected || NotificationType.bookingExpired => Icons.cancel_rounded,
+  NotificationType.bookingCancelledByPassenger ||
+  NotificationType.bookingCancelledByDriver ||
+  NotificationType.tripCancelled => Icons.event_busy_rounded,
+  NotificationType.tripUpdated => Icons.edit_calendar_rounded,
+  NotificationType.tripReminder => Icons.alarm_rounded,
+  NotificationType.tripCompleted => Icons.flag_rounded,
+  NotificationType.reviewReceived => Icons.star_rounded,
+  NotificationType.news => Icons.campaign_rounded,
+  NotificationType.unknown => Icons.notifications_rounded,
+};
 
 class NotificationTile extends StatelessWidget {
   const NotificationTile({super.key, required this.notification, required this.onTap});
@@ -60,11 +62,15 @@ class NotificationTile extends StatelessWidget {
           backgroundColor: theme.colorScheme.surface,
           child: Icon(notificationIcon(n.type), color: theme.colorScheme.primary),
         ),
-        title: Text(notificationText(context.l10n, context.languageCode, n),
-            style: theme.textTheme.bodyMedium?.copyWith(fontWeight: n.read ? FontWeight.w400 : FontWeight.w700)),
-        subtitle: Text(n.type == NotificationType.news && (n.body ?? '').isNotEmpty
-            ? '${n.body}\n${fmt.dayAndTime(n.createdAt)}'
-            : fmt.dayAndTime(n.createdAt)),
+        title: Text(
+          notificationText(context.l10n, context.languageCode, n),
+          style: theme.textTheme.bodyMedium?.copyWith(fontWeight: n.read ? FontWeight.w400 : FontWeight.w700),
+        ),
+        subtitle: Text(
+          n.type == NotificationType.news && (n.body ?? '').isNotEmpty
+              ? '${n.body}\n${fmt.dayAndTime(n.createdAt)}'
+              : fmt.dayAndTime(n.createdAt),
+        ),
         isThreeLine: n.type == NotificationType.news && (n.body ?? '').isNotEmpty,
       ),
     );

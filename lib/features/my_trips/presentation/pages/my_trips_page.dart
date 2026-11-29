@@ -27,9 +27,17 @@ class MyTripsPage extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           title: Text(l.myTripsTitle),
-          bottom: TabBar(tabs: [Tab(text: l.myTripsAsDriver), Tab(text: l.myTripsAsPassenger), Tab(text: l.myTripsHistory)]),
+          bottom: TabBar(
+            tabs: [
+              Tab(text: l.myTripsAsDriver),
+              Tab(text: l.myTripsAsPassenger),
+              Tab(text: l.myTripsHistory),
+            ],
+          ),
         ),
-        body: const TabBarView(children: [_DriverTab(TripScope.upcoming), _PassengerTab(TripScope.upcoming), _HistoryTab()]),
+        body: const TabBarView(
+          children: [_DriverTab(TripScope.upcoming), _PassengerTab(TripScope.upcoming), _HistoryTab()],
+        ),
       ),
     );
   }
@@ -131,8 +139,16 @@ class _HistoryTabState extends State<_HistoryTab> {
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
           child: SegmentedButton<bool>(
             segments: [
-              ButtonSegment(value: false, label: Text(l.historyAsPassengerTitle), icon: const Icon(Icons.event_seat_outlined)),
-              ButtonSegment(value: true, label: Text(l.historyAsDriverTitle), icon: const Icon(Icons.directions_car_outlined)),
+              ButtonSegment(
+                value: false,
+                label: Text(l.historyAsPassengerTitle),
+                icon: const Icon(Icons.event_seat_outlined),
+              ),
+              ButtonSegment(
+                value: true,
+                label: Text(l.historyAsDriverTitle),
+                icon: const Icon(Icons.directions_car_outlined),
+              ),
             ],
             selected: {_asDriver},
             onSelectionChanged: (v) => setState(() => _asDriver = v.first),

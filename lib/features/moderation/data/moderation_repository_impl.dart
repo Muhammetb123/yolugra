@@ -24,13 +24,21 @@ class ModerationRepositoryImpl implements ModerationRepository {
 
   @override
   Future<void> report({required String userId, required ReportReason reason, String? tripId, String details = ''}) =>
-      _api.post('/v1/reports', body: reportToJson(userId: userId, reason: reason, tripId: tripId, details: details));
+      _api.post(
+        '/v1/reports',
+        body: reportToJson(userId: userId, reason: reason, tripId: tripId, details: details),
+      );
 }
 
 /// The POST /v1/reports body. Empty optional fields are left out.
-Map<String, dynamic> reportToJson({required String userId, required ReportReason reason, String? tripId, String details = ''}) => {
-      'reported_user_id': userId,
-      'reason': wire(reason),
-      if (tripId != null && tripId.isNotEmpty) 'trip_id': tripId,
-      if (details.trim().isNotEmpty) 'details': details.trim(),
-    };
+Map<String, dynamic> reportToJson({
+  required String userId,
+  required ReportReason reason,
+  String? tripId,
+  String details = '',
+}) => {
+  'reported_user_id': userId,
+  'reason': wire(reason),
+  if (tripId != null && tripId.isNotEmpty) 'trip_id': tripId,
+  if (details.trim().isNotEmpty) 'details': details.trim(),
+};

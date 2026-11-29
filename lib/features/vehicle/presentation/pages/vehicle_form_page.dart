@@ -24,7 +24,10 @@ class VehicleFormPage extends StatelessWidget {
   final Vehicle? vehicle;
 
   @override
-  Widget build(BuildContext context) => BlocProvider(create: (_) => VehicleFormCubit(sl()), child: _Form(vehicle: vehicle));
+  Widget build(BuildContext context) => BlocProvider(
+    create: (_) => VehicleFormCubit(sl()),
+    child: _Form(vehicle: vehicle),
+  );
 }
 
 // Limits the backend enforces for a vehicle.
@@ -65,18 +68,18 @@ class _FormState extends State<_Form> {
   void _save() {
     if (!_key.currentState!.validate()) return;
     context.read<VehicleFormCubit>().save(
-          Vehicle(
-            id: widget.vehicle?.id,
-            brand: _brand.text.trim(),
-            model: _model.text.trim(),
-            color: _color.text.trim(),
-            plate: _plate.text.trim(),
-            year: int.tryParse(_year.text.trim()),
-            type: _type,
-            passengerSeats: _seats,
-          ),
-          photoPath: _photo,
-        );
+      Vehicle(
+        id: widget.vehicle?.id,
+        brand: _brand.text.trim(),
+        model: _model.text.trim(),
+        color: _color.text.trim(),
+        plate: _plate.text.trim(),
+        year: int.tryParse(_year.text.trim()),
+        type: _type,
+        passengerSeats: _seats,
+      ),
+      photoPath: _photo,
+    );
   }
 
   @override
@@ -106,23 +109,39 @@ class _FormState extends State<_Form> {
           child: ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              _PhotoPicker(
-                path: _photo,
-                existingUrl: existingPhoto,
-                onPicked: (path) => setState(() => _photo = path),
-              ),
+              _PhotoPicker(path: _photo, existingUrl: existingPhoto, onPicked: (path) => setState(() => _photo = path)),
               const SizedBox(height: 16),
-              TextFormField(controller: _brand, textCapitalization: TextCapitalization.words,
-                  decoration: InputDecoration(labelText: l.vehicleBrand, hintText: l.vehicleBrandHint), validator: (v) => required(v, _nameMax)),
+              TextFormField(
+                controller: _brand,
+                textCapitalization: TextCapitalization.words,
+                decoration: InputDecoration(labelText: l.vehicleBrand, hintText: l.vehicleBrandHint),
+                validator: (v) => required(v, _nameMax),
+              ),
               const SizedBox(height: 12),
-              TextFormField(controller: _model, textCapitalization: TextCapitalization.words,
-                  decoration: InputDecoration(labelText: l.vehicleModel, hintText: l.vehicleModelHint), validator: (v) => required(v, _nameMax)),
+              TextFormField(
+                controller: _model,
+                textCapitalization: TextCapitalization.words,
+                decoration: InputDecoration(labelText: l.vehicleModel, hintText: l.vehicleModelHint),
+                validator: (v) => required(v, _nameMax),
+              ),
               const SizedBox(height: 12),
-              TextFormField(controller: _color, textCapitalization: TextCapitalization.sentences,
-                  decoration: InputDecoration(labelText: l.vehicleColor), validator: (v) => required(v, _colorMax)),
+              TextFormField(
+                controller: _color,
+                textCapitalization: TextCapitalization.sentences,
+                decoration: InputDecoration(labelText: l.vehicleColor),
+                validator: (v) => required(v, _colorMax),
+              ),
               const SizedBox(height: 12),
-              TextFormField(controller: _plate, textCapitalization: TextCapitalization.characters,
-                  decoration: InputDecoration(labelText: l.vehiclePlate, helperText: l.vehiclePlateNote, helperMaxLines: 2), validator: (v) => required(v, _plateMax)),
+              TextFormField(
+                controller: _plate,
+                textCapitalization: TextCapitalization.characters,
+                decoration: InputDecoration(
+                  labelText: l.vehiclePlate,
+                  helperText: l.vehiclePlateNote,
+                  helperMaxLines: 2,
+                ),
+                validator: (v) => required(v, _plateMax),
+              ),
               const SizedBox(height: 12),
               TextFormField(
                 controller: _year,
@@ -146,7 +165,13 @@ class _FormState extends State<_Form> {
                 onChanged: (v) => setState(() => _type = v),
               ),
               const SizedBox(height: 16),
-              CounterField(label: l.vehicleSeats, value: _seats, min: 1, max: _seatsMax, onChanged: (v) => setState(() => _seats = v)),
+              CounterField(
+                label: l.vehicleSeats,
+                value: _seats,
+                min: 1,
+                max: _seatsMax,
+                onChanged: (v) => setState(() => _seats = v),
+              ),
               Text(l.publishSeatsHint, style: Theme.of(context).textTheme.bodySmall),
               const SizedBox(height: 24),
               PrimaryButton(label: l.commonSave, loading: s.status == LoadStatus.loading, onPressed: _save),
@@ -185,12 +210,15 @@ class _PhotoPicker extends StatelessWidget {
         child: picked != null
             ? Image.file(File(picked), fit: BoxFit.cover)
             : existing != null
-                ? Image.network(AppConfig.mediaUrl(existing), fit: BoxFit.cover)
-                : Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                    const Icon(Icons.add_a_photo_outlined, size: 36),
-                    const SizedBox(height: 8),
-                    Text('${l.vehiclePhoto} (${l.commonOptional.toLowerCase()})'),
-                  ]),
+            ? Image.network(AppConfig.mediaUrl(existing), fit: BoxFit.cover)
+            : Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(Icons.add_a_photo_outlined, size: 36),
+                  const SizedBox(height: 8),
+                  Text('${l.vehiclePhoto} (${l.commonOptional.toLowerCase()})'),
+                ],
+              ),
       ),
     );
   }

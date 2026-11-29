@@ -21,23 +21,23 @@ Amenities amenitiesFromJson(Map<String, dynamic>? j) {
 }
 
 Map<String, String> amenitiesToJson(Amenities a) => {
-      'air_conditioning': wire(a.airConditioning),
-      'audio_system': wire(a.audioSystem),
-      'music_policy': wire(a.music),
-      'smoking_policy': wire(a.smoking),
-      'pets_policy': wire(a.pets),
-      'luggage_size': wire(a.luggage),
-      'child_seat': wire(a.childSeat),
-      'conversation': wire(a.conversation),
-    };
+  'air_conditioning': wire(a.airConditioning),
+  'audio_system': wire(a.audioSystem),
+  'music_policy': wire(a.music),
+  'smoking_policy': wire(a.smoking),
+  'pets_policy': wire(a.pets),
+  'luggage_size': wire(a.luggage),
+  'child_seat': wire(a.childSeat),
+  'conversation': wire(a.conversation),
+};
 
 TripStop _stopFromJson(Map<String, dynamic> s) => TripStop(
-      order: s['order'] as int,
-      location: locationFromJson(s['location'] as Map<String, dynamic>),
-      meetingPoint: s['meeting_point'] as String?,
-      plannedAt: parseTime(s['planned_at']),
-      type: fromWire(StopType.values, s['stop_type'], StopType.both),
-    );
+  order: s['order'] as int,
+  location: locationFromJson(s['location'] as Map<String, dynamic>),
+  meetingPoint: s['meeting_point'] as String?,
+  plannedAt: parseTime(s['planned_at']),
+  type: fromWire(StopType.values, s['stop_type'], StopType.both),
+);
 
 SegmentMatch? _matchFromJson(Map<String, dynamic>? m) => m == null
     ? null
@@ -82,38 +82,38 @@ Trip tripFromJson(Map<String, dynamic> j) {
 }
 
 Map<String, dynamic> draftToJson(TripDraft d) => {
-      'vehicle_id': d.vehicleId,
-      'departs_at': d.departsAt.toUtc().toIso8601String(),
-      'arrives_at': d.arrivesAt.toUtc().toIso8601String(),
-      'seats_total': d.seats,
-      'price': d.price,
-      'price_negotiable': d.priceNegotiable,
-      'description': d.description,
-      'conditions': d.conditions,
-      'amenities': amenitiesToJson(d.amenities),
-      'stops': [
-        for (final s in d.stops)
-          {
-            'location_id': s.location!.id,
-            'meeting_point': s.meetingPoint,
-            'planned_at': s.plannedAt?.toUtc().toIso8601String(),
-            'stop_type': wire(s.type),
-          },
-      ],
-    };
+  'vehicle_id': d.vehicleId,
+  'departs_at': d.departsAt.toUtc().toIso8601String(),
+  'arrives_at': d.arrivesAt.toUtc().toIso8601String(),
+  'seats_total': d.seats,
+  'price': d.price,
+  'price_negotiable': d.priceNegotiable,
+  'description': d.description,
+  'conditions': d.conditions,
+  'amenities': amenitiesToJson(d.amenities),
+  'stops': [
+    for (final s in d.stops)
+      {
+        'location_id': s.location!.id,
+        'meeting_point': s.meetingPoint,
+        'planned_at': s.plannedAt?.toUtc().toIso8601String(),
+        'stop_type': wire(s.type),
+      },
+  ],
+};
 
 Map<String, dynamic> patchToJson(TripPatch p) => {
-      'seats_total': ?p.seats,
-      'price': ?p.price,
-      if (p.clearPrice) 'clear_price': true,
-      'price_negotiable': ?p.priceNegotiable,
-      'description': ?p.description,
-      'conditions': ?p.conditions,
-      if (p.amenities != null) 'amenities': amenitiesToJson(p.amenities!),
-      if (p.departsAt != null) 'departs_at': p.departsAt!.toUtc().toIso8601String(),
-      if (p.arrivesAt != null) 'arrives_at': p.arrivesAt!.toUtc().toIso8601String(),
-      if (p.meetingPoints.isNotEmpty) 'meeting_points': p.meetingPoints.map((k, v) => MapEntry('$k', v)),
-    };
+  'seats_total': ?p.seats,
+  'price': ?p.price,
+  if (p.clearPrice) 'clear_price': true,
+  'price_negotiable': ?p.priceNegotiable,
+  'description': ?p.description,
+  'conditions': ?p.conditions,
+  if (p.amenities != null) 'amenities': amenitiesToJson(p.amenities!),
+  if (p.departsAt != null) 'departs_at': p.departsAt!.toUtc().toIso8601String(),
+  if (p.arrivesAt != null) 'arrives_at': p.arrivesAt!.toUtc().toIso8601String(),
+  if (p.meetingPoints.isNotEmpty) 'meeting_points': p.meetingPoints.map((k, v) => MapEntry('$k', v)),
+};
 
 /// Builds the GET /v1/trips query. Dates are sent as the local calendar day; the
 /// backend interprets them in Turkmenistan time.
@@ -154,9 +154,9 @@ class TripsRepositoryImpl implements TripsRepository {
   final ApiClient _api;
 
   PageResult<Trip> _page(Map<String, dynamic> res) => PageResult(
-        (res['items'] as List).cast<Map<String, dynamic>>().map(tripFromJson).toList(),
-        res['has_more'] as bool? ?? false,
-      );
+    (res['items'] as List).cast<Map<String, dynamic>>().map(tripFromJson).toList(),
+    res['has_more'] as bool? ?? false,
+  );
 
   @override
   Future<PageResult<Trip>> search(SearchQuery query, {int page = 1}) async =>

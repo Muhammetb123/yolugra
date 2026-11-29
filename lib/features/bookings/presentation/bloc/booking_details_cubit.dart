@@ -5,7 +5,13 @@ import '../../../../core/bloc/paged_cubit.dart';
 import '../../domain/booking.dart';
 
 class BookingDetailsState extends Equatable {
-  const BookingDetailsState({this.status = LoadStatus.initial, this.booking, this.cancelling = false, this.cancelled = false, this.error});
+  const BookingDetailsState({
+    this.status = LoadStatus.initial,
+    this.booking,
+    this.cancelling = false,
+    this.cancelled = false,
+    this.error,
+  });
 
   final LoadStatus status;
   final Booking? booking;

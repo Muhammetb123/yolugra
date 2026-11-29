@@ -28,7 +28,12 @@ void main() {
     expect(n.markRead().title, 'Новые маршруты');
 
     // An unknown target falls back to the notification list.
-    final odd = notificationFromJson(const {'id': 'n2', 'type': 'news', 'created_at': '2026-11-30T03:00:00Z', 'target': 'url'});
+    final odd = notificationFromJson(const {
+      'id': 'n2',
+      'type': 'news',
+      'created_at': '2026-11-30T03:00:00Z',
+      'target': 'url',
+    });
     expect(odd.target, NewsTarget.inbox);
   });
 

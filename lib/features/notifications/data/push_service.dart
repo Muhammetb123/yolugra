@@ -28,15 +28,15 @@ class PushPayload {
   factory PushPayload.fromMessage(RemoteMessage m) => PushPayload.fromData(m.data, body: m.notification?.body);
 
   factory PushPayload.fromData(Map<String, dynamic> data, {String? body}) => PushPayload(
-        type: fromWire(NotificationType.values, data['type'], NotificationType.unknown),
-        notificationId: data['notification_id'] as String?,
-        tripId: data['trip_id'] as String?,
-        bookingId: data['booking_id'] as String?,
-        body: body,
-        target: fromWire(NewsTarget.values, data['target'], NewsTarget.inbox),
-        fromId: data['from_id'] as String?,
-        toId: data['to_id'] as String?,
-      );
+    type: fromWire(NotificationType.values, data['type'], NotificationType.unknown),
+    notificationId: data['notification_id'] as String?,
+    tripId: data['trip_id'] as String?,
+    bookingId: data['booking_id'] as String?,
+    body: body,
+    target: fromWire(NewsTarget.values, data['target'], NewsTarget.inbox),
+    fromId: data['from_id'] as String?,
+    toId: data['to_id'] as String?,
+  );
 
   final NotificationType type;
   final String? notificationId;
@@ -210,34 +210,36 @@ class PushService {
     final n = m.notification;
     if (!_localReady || n == null || ((n.title ?? '').isEmpty && (n.body ?? '').isEmpty)) return;
     final news = m.data['type'] == 'news';
-    unawaited(_local
-        .show(
-          // Stable per push, so a redelivered message replaces its banner. 31 bits: Android ids are ints.
-          id: (m.messageId ?? m.data['notification_id'] ?? DateTime.now().toIso8601String()).hashCode & 0x7fffffff,
-          title: n.title,
-          body: n.body,
-          notificationDetails: NotificationDetails(
-            android: news
-                ? const AndroidNotificationDetails(
-                    _newsChannelId,
-                    // Used only if the channel is missing; MainActivity names it per language.
-                    'News',
-                    importance: Importance.defaultImportance,
-                    priority: Priority.defaultPriority,
-                    color: Color(0xFF0B7A6B),
-                  )
-                : const AndroidNotificationDetails(
-                    _androidChannelId,
-                    // Used only if the channel is missing; MainActivity names it per language.
-                    'Notifications',
-                    importance: Importance.high,
-                    priority: Priority.high,
-                    color: Color(0xFF0B7A6B), // AppTheme.teal, as default_notification_color
-                  ),
-          ),
-          payload: jsonEncode({...m.data, 'body': n.body}),
-        )
-        .catchError((Object e) => debugPrint('Foreground banner failed: $e')));
+    unawaited(
+      _local
+          .show(
+            // Stable per push, so a redelivered message replaces its banner. 31 bits: Android ids are ints.
+            id: (m.messageId ?? m.data['notification_id'] ?? DateTime.now().toIso8601String()).hashCode & 0x7fffffff,
+            title: n.title,
+            body: n.body,
+            notificationDetails: NotificationDetails(
+              android: news
+                  ? const AndroidNotificationDetails(
+                      _newsChannelId,
+                      // Used only if the channel is missing; MainActivity names it per language.
+                      'News',
+                      importance: Importance.defaultImportance,
+                      priority: Priority.defaultPriority,
+                      color: Color(0xFF0B7A6B),
+                    )
+                  : const AndroidNotificationDetails(
+                      _androidChannelId,
+                      // Used only if the channel is missing; MainActivity names it per language.
+                      'Notifications',
+                      importance: Importance.high,
+                      priority: Priority.high,
+                      color: Color(0xFF0B7A6B), // AppTheme.teal, as default_notification_color
+                    ),
+            ),
+            payload: jsonEncode({...m.data, 'body': n.body}),
+          )
+          .catchError((Object e) => debugPrint('Foreground banner failed: $e')),
+    );
   }
 
   void _onLocalTap(NotificationResponse r) {

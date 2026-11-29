@@ -40,15 +40,15 @@ class SearchQuery extends Equatable {
   final SearchSort sort;
 
   int get activeFilters => [
-        timeWindow != TimeWindow.any,
-        priceMax != null,
-        airConditioning,
-        petsAllowed,
-        noSmoking,
-        childSeat,
-        minLuggage != null,
-        topRated,
-      ].where((f) => f).length;
+    timeWindow != TimeWindow.any,
+    priceMax != null,
+    airConditioning,
+    petsAllowed,
+    noSmoking,
+    childSeat,
+    minLuggage != null,
+    topRated,
+  ].where((f) => f).length;
 
   SearchQuery copyWith({
     Location? Function()? from,
@@ -64,27 +64,39 @@ class SearchQuery extends Equatable {
     LuggageSize? Function()? minLuggage,
     bool? topRated,
     SearchSort? sort,
-  }) =>
-      SearchQuery(
-        from: from != null ? from() : this.from,
-        to: to != null ? to() : this.to,
-        date: date != null ? date() : this.date,
-        seats: seats ?? this.seats,
-        timeWindow: timeWindow ?? this.timeWindow,
-        priceMax: priceMax != null ? priceMax() : this.priceMax,
-        airConditioning: airConditioning ?? this.airConditioning,
-        petsAllowed: petsAllowed ?? this.petsAllowed,
-        noSmoking: noSmoking ?? this.noSmoking,
-        childSeat: childSeat ?? this.childSeat,
-        minLuggage: minLuggage != null ? minLuggage() : this.minLuggage,
-        topRated: topRated ?? this.topRated,
-        sort: sort ?? this.sort,
-      );
+  }) => SearchQuery(
+    from: from != null ? from() : this.from,
+    to: to != null ? to() : this.to,
+    date: date != null ? date() : this.date,
+    seats: seats ?? this.seats,
+    timeWindow: timeWindow ?? this.timeWindow,
+    priceMax: priceMax != null ? priceMax() : this.priceMax,
+    airConditioning: airConditioning ?? this.airConditioning,
+    petsAllowed: petsAllowed ?? this.petsAllowed,
+    noSmoking: noSmoking ?? this.noSmoking,
+    childSeat: childSeat ?? this.childSeat,
+    minLuggage: minLuggage != null ? minLuggage() : this.minLuggage,
+    topRated: topRated ?? this.topRated,
+    sort: sort ?? this.sort,
+  );
 
   /// Keeps the route, date and seats; clears every filter.
   SearchQuery withoutFilters() => SearchQuery(from: from, to: to, date: date, seats: seats, sort: sort);
 
   @override
-  List<Object?> get props => [from, to, date, seats, timeWindow, priceMax, airConditioning, petsAllowed, noSmoking,
-        childSeat, minLuggage, topRated, sort];
+  List<Object?> get props => [
+    from,
+    to,
+    date,
+    seats,
+    timeWindow,
+    priceMax,
+    airConditioning,
+    petsAllowed,
+    noSmoking,
+    childSeat,
+    minLuggage,
+    topRated,
+    sort,
+  ];
 }

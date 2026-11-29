@@ -79,7 +79,10 @@ void main() {
 
     test('a draft serializes to the POST /v1/trips contract', () {
       final draft = TripDraft(
-        stops: const [StopDraft(location: ashgabat, meetingPoint: 'Teke', type: StopType.pickup), StopDraft(location: mary, type: StopType.dropoff)],
+        stops: const [
+          StopDraft(location: ashgabat, meetingPoint: 'Teke', type: StopType.pickup),
+          StopDraft(location: mary, type: StopType.dropoff),
+        ],
         departsAt: DateTime.utc(2026, 11, 15, 3),
         duration: const Duration(hours: 6),
         vehicleId: 'v-1',
@@ -95,7 +98,18 @@ void main() {
     });
 
     test('search parameters use the backend names and drop empty filters', () {
-      final p = queryToParams(SearchQuery(from: ashgabat, to: mary, date: DateTime(2026, 11, 15), seats: 2, timeWindow: TimeWindow.morning, airConditioning: true, sort: SearchSort.priceAsc), 1);
+      final p = queryToParams(
+        SearchQuery(
+          from: ashgabat,
+          to: mary,
+          date: DateTime(2026, 11, 15),
+          seats: 2,
+          timeWindow: TimeWindow.morning,
+          airConditioning: true,
+          sort: SearchSort.priceAsc,
+        ),
+        1,
+      );
       expect(p['date'], '2026-11-15');
       expect(p['time_to'], '11:59');
       expect(p['air_conditioning'], 'yes');
@@ -106,9 +120,23 @@ void main() {
 
   test('booking JSON exposes the phone only as sent by the backend', () {
     final base = {
-      'id': 'b-1', 'trip_id': 't-1', 'status': 'pending', 'seats': 2, 'pickup_order': 1, 'dropoff_order': 2,
-      'luggage': 'small', 'created_at': '2026-11-01T10:00:00Z', 'reviewed': false,
-      'passenger': {'id': 'u-p', 'first_name': 'Aýna', 'last_name': 'Orazowa', 'rating_avg': 0, 'rating_count': 0, 'completed_trips': 0},
+      'id': 'b-1',
+      'trip_id': 't-1',
+      'status': 'pending',
+      'seats': 2,
+      'pickup_order': 1,
+      'dropoff_order': 2,
+      'luggage': 'small',
+      'created_at': '2026-11-01T10:00:00Z',
+      'reviewed': false,
+      'passenger': {
+        'id': 'u-p',
+        'first_name': 'Aýna',
+        'last_name': 'Orazowa',
+        'rating_avg': 0,
+        'rating_count': 0,
+        'completed_trips': 0,
+      },
     };
     expect(bookingFromJson(base).contactPhone, isNull);
     final approved = bookingFromJson({...base, 'status': 'approved', 'contact_phone': '+99361234567'});
@@ -119,29 +147,47 @@ void main() {
 
   group('errors', () {
     test('backend envelope becomes an AppException with code, field and retry', () {
-      final e = ApiClient.mapError(DioException(
-        requestOptions: RequestOptions(path: '/v1/trips'),
-        type: DioExceptionType.badResponse,
-        response: Response(
+      final e = ApiClient.mapError(
+        DioException(
           requestOptions: RequestOptions(path: '/v1/trips'),
-          statusCode: 409,
-          data: {'error': {'code': 'TRIP_OVERLAP', 'message': '…', 'details': {'trip_id': 't-9'}}},
-          headers: Headers.fromMap({'retry-after': ['30']}),
+          type: DioExceptionType.badResponse,
+          response: Response(
+            requestOptions: RequestOptions(path: '/v1/trips'),
+            statusCode: 409,
+            data: {
+              'error': {
+                'code': 'TRIP_OVERLAP',
+                'message': '…',
+                'details': {'trip_id': 't-9'},
+              },
+            },
+            headers: Headers.fromMap({
+              'retry-after': ['30'],
+            }),
+          ),
         ),
-      ));
+      );
       expect(e.code, 'TRIP_OVERLAP');
       expect(e.details['trip_id'], 't-9');
       expect(e.retryAfter, const Duration(seconds: 30));
     });
 
     test('network failures are explained, not shown raw', () {
-      final e = ApiClient.mapError(DioException(requestOptions: RequestOptions(), type: DioExceptionType.connectionError));
+      final e = ApiClient.mapError(
+        DioException(requestOptions: RequestOptions(), type: DioExceptionType.connectionError),
+      );
       expect(e.code, AppException.network);
     });
 
     test('every language has its own text for backend codes', () {
       final langs = <AppLocalizations>[AppLocalizationsTk(), AppLocalizationsRu(), AppLocalizationsEn()];
-      for (final code in ['INSUFFICIENT_SEATS', 'TRIP_OVERLAP', 'CONTACT_UNAVAILABLE', 'INVALID_CODE', 'BOOKING_NOT_PENDING']) {
+      for (final code in [
+        'INSUFFICIENT_SEATS',
+        'TRIP_OVERLAP',
+        'CONTACT_UNAVAILABLE',
+        'INVALID_CODE',
+        'BOOKING_NOT_PENDING',
+      ]) {
         final texts = langs.map((l) => errorText(l, AppException(code))).toSet();
         expect(texts, hasLength(3), reason: code);
         expect(texts.contains(langs.first.errorUnknown), isFalse, reason: code);

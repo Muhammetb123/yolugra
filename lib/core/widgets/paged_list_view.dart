@@ -6,7 +6,12 @@ import 'state_views.dart';
 
 /// Renders a [PagedCubit] with loading, error, empty, pull-to-refresh and infinite scroll.
 class PagedListView<T> extends StatelessWidget {
-  const PagedListView({super.key, required this.itemBuilder, required this.empty, this.padding = const EdgeInsets.all(16)});
+  const PagedListView({
+    super.key,
+    required this.itemBuilder,
+    required this.empty,
+    this.padding = const EdgeInsets.all(16),
+  });
 
   final Widget Function(BuildContext context, T item) itemBuilder;
   final Widget empty;
@@ -17,8 +22,10 @@ class PagedListView<T> extends StatelessWidget {
     return BlocBuilder<PagedCubit<T>, PagedState<T>>(
       builder: (context, s) {
         final cubit = context.read<PagedCubit<T>>();
-        if (s.status == LoadStatus.failure && s.items.isEmpty) return ErrorView(error: s.error!, onRetry: cubit.refresh);
-        if ((s.status == LoadStatus.loading || s.status == LoadStatus.initial) && s.items.isEmpty) return const LoadingView();
+        if (s.status == LoadStatus.failure && s.items.isEmpty)
+          return ErrorView(error: s.error!, onRetry: cubit.refresh);
+        if ((s.status == LoadStatus.loading || s.status == LoadStatus.initial) && s.items.isEmpty)
+          return const LoadingView();
         return RefreshIndicator(
           onRefresh: cubit.refresh,
           child: s.items.isEmpty

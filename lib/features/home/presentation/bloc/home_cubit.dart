@@ -34,19 +34,28 @@ class HomeCubit extends Cubit<HomeState> {
   final BookingsRepository _bookings;
 
   Future<void> load() async {
-    emit(HomeState(status: LoadStatus.loading, upcomingBookings: state.upcomingBookings, upcomingDrives: state.upcomingDrives, recent: state.recent));
+    emit(
+      HomeState(
+        status: LoadStatus.loading,
+        upcomingBookings: state.upcomingBookings,
+        upcomingDrives: state.upcomingDrives,
+        recent: state.recent,
+      ),
+    );
     try {
       final (bookings, drives, recent) = await (
         _bookings.mine(TripScope.upcoming),
         _trips.mine(TripScope.upcoming),
         _trips.search(const SearchQuery()),
       ).wait;
-      emit(HomeState(
-        status: LoadStatus.success,
-        upcomingBookings: bookings.items.take(3).toList(),
-        upcomingDrives: drives.items.take(3).toList(),
-        recent: recent.items.take(6).toList(),
-      ));
+      emit(
+        HomeState(
+          status: LoadStatus.success,
+          upcomingBookings: bookings.items.take(3).toList(),
+          upcomingDrives: drives.items.take(3).toList(),
+          recent: recent.items.take(6).toList(),
+        ),
+      );
     } catch (e) {
       emit(HomeState(status: LoadStatus.failure, error: _firstError(e)));
     }

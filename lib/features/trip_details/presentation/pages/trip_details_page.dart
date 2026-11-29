@@ -35,9 +35,9 @@ class TripDetailsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-        create: (_) => TripDetailsCubit(sl(), tripId)..load(),
-        child: _TripDetailsView(seats: seats, pickup: pickup, dropoff: dropoff),
-      );
+    create: (_) => TripDetailsCubit(sl(), tripId)..load(),
+    child: _TripDetailsView(seats: seats, pickup: pickup, dropoff: dropoff),
+  );
 }
 
 class _TripDetailsView extends StatelessWidget {
@@ -67,21 +67,28 @@ class _TripDetailsView extends StatelessWidget {
               // Someone else's trip can be reported; the report names the driver and this trip.
               if (trip != null && !trip.isMine && !trip.driver.deleted)
                 PopupMenuButton<bool>(
-                  onSelected: (_) =>
-                      context.router.push(ReportUserRoute(userId: trip.driver.id, name: trip.driver.fullName, tripId: trip.id)),
+                  onSelected: (_) => context.router.push(
+                    ReportUserRoute(userId: trip.driver.id, name: trip.driver.fullName, tripId: trip.id),
+                  ),
                   itemBuilder: (_) => [
-                    PopupMenuItem(value: true, child: ListTile(leading: const Icon(Icons.flag_outlined), title: Text(l.reportTrip))),
+                    PopupMenuItem(
+                      value: true,
+                      child: ListTile(leading: const Icon(Icons.flag_outlined), title: Text(l.reportTrip)),
+                    ),
                   ],
                 ),
             ],
           ),
           body: switch ((state.status, trip)) {
-            (LoadStatus.failure, null) => ErrorView(error: state.error!, onRetry: context.read<TripDetailsCubit>().load),
+            (LoadStatus.failure, null) => ErrorView(
+              error: state.error!,
+              onRetry: context.read<TripDetailsCubit>().load,
+            ),
             (_, null) => const LoadingView(),
             (_, final Trip t) => RefreshIndicator(
-                onRefresh: context.read<TripDetailsCubit>().load,
-                child: _Body(trip: t, highlight: _segment(t)),
-              ),
+              onRefresh: context.read<TripDetailsCubit>().load,
+              child: _Body(trip: t, highlight: _segment(t)),
+            ),
           },
           bottomNavigationBar: trip == null ? null : _ActionBar(trip: trip, onBook: () => _book(context, trip)),
         );
@@ -109,10 +116,12 @@ class _Body extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        Row(children: [
-          Expanded(child: Text(fmt.fullDate(trip.departsAt), style: theme.textTheme.titleLarge)),
-          TripStatusChip(trip.status),
-        ]),
+        Row(
+          children: [
+            Expanded(child: Text(fmt.fullDate(trip.departsAt), style: theme.textTheme.titleLarge)),
+            TripStatusChip(trip.status),
+          ],
+        ),
         const SizedBox(height: 12),
         SectionCard(
           title: l.tripRoute,
@@ -120,17 +129,26 @@ class _Body extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               RouteTimeline(stops: trip.stops, highlight: highlight),
-              Text(l.tripEstimateNote, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+              Text(
+                l.tripEstimateNote,
+                style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+              ),
             ],
           ),
         ),
         const SizedBox(height: 12),
         PriceSection(trip: trip, segment: highlight ?? trip.defaultSegment),
         const SizedBox(height: 12),
-        DriverSection(driver: trip.driver, onTap: () => context.router.push(PublicProfileRoute(userId: trip.driver.id, tripId: trip.id))),
+        DriverSection(
+          driver: trip.driver,
+          onTap: () => context.router.push(PublicProfileRoute(userId: trip.driver.id, tripId: trip.id)),
+        ),
         if (trip.vehicle != null) ...[
           const SizedBox(height: 12),
-          VehicleSection(vehicle: trip.vehicle!, plateVisible: trip.isMine || (trip.viewer?.bookingStatus?.contactVisible ?? false)),
+          VehicleSection(
+            vehicle: trip.vehicle!,
+            plateVisible: trip.isMine || (trip.viewer?.bookingStatus?.contactVisible ?? false),
+          ),
         ],
         const SizedBox(height: 12),
         AmenitiesSection(amenities: trip.amenities),
@@ -138,15 +156,18 @@ class _Body extends StatelessWidget {
           const SizedBox(height: 12),
           SectionCard(
             title: l.tripDescription,
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              if (trip.description?.isNotEmpty ?? false) Text(trip.description!),
-              if (trip.conditions?.isNotEmpty ?? false) ...[
-                const SizedBox(height: 12),
-                Text(l.tripConditions, style: theme.textTheme.titleSmall),
-                const SizedBox(height: 4),
-                Text(trip.conditions!),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (trip.description?.isNotEmpty ?? false) Text(trip.description!),
+                if (trip.conditions?.isNotEmpty ?? false) ...[
+                  const SizedBox(height: 12),
+                  Text(l.tripConditions, style: theme.textTheme.titleSmall),
+                  const SizedBox(height: 4),
+                  Text(trip.conditions!),
+                ],
               ],
-            ]),
+            ),
           ),
         ],
         const SizedBox(height: 12),
@@ -170,7 +191,8 @@ class _ActionBar extends StatelessWidget {
     final l = context.l10n;
     final viewer = trip.viewer;
     final status = viewer?.bookingStatus;
-    final hasBooking = viewer?.bookingId != null && status != null && (status.isActive || status == BookingStatus.completed);
+    final hasBooking =
+        viewer?.bookingId != null && status != null && (status.isActive || status == BookingStatus.completed);
     final Widget button;
     if (trip.isMine) {
       button = FilledButton.icon(
@@ -185,7 +207,11 @@ class _ActionBar extends StatelessWidget {
         label: Text(l.bookViewRequest),
       );
     } else if (trip.status.bookable && trip.departsAt.isAfter(DateTime.now())) {
-      button = FilledButton.icon(onPressed: onBook, icon: const Icon(Icons.event_seat_rounded), label: Text(l.bookFormTitle));
+      button = FilledButton.icon(
+        onPressed: onBook,
+        icon: const Icon(Icons.event_seat_rounded),
+        label: Text(l.bookFormTitle),
+      );
     } else {
       return const SizedBox.shrink();
     }

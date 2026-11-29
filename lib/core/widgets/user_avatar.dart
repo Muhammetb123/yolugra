@@ -22,7 +22,10 @@ class UserAvatar extends StatelessWidget {
     final initials = _initials;
     final Widget fallback = initials.isEmpty
         ? Icon(Icons.person_outline_rounded, size: radius * 1.1, color: scheme.onPrimaryContainer)
-        : Text(initials, style: TextStyle(fontSize: radius * 0.72, fontWeight: FontWeight.w700, color: scheme.onPrimaryContainer));
+        : Text(
+            initials,
+            style: TextStyle(fontSize: radius * 0.72, fontWeight: FontWeight.w700, color: scheme.onPrimaryContainer),
+          );
     final url = photoUrl;
     return CircleAvatar(
       radius: radius,

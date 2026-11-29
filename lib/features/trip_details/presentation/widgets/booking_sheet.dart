@@ -54,10 +54,20 @@ class _BookingSheet extends StatelessWidget {
               const SizedBox(height: 16),
               _SegmentFields(state: s),
               const SizedBox(height: 12),
-              Text(l.bookFreeOnSegment(free),
-                  style: theme.textTheme.bodyMedium?.copyWith(color: free > 0 ? theme.colorScheme.primary : theme.colorScheme.error)),
+              Text(
+                l.bookFreeOnSegment(free),
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: free > 0 ? theme.colorScheme.primary : theme.colorScheme.error,
+                ),
+              ),
               const SizedBox(height: 8),
-              CounterField(label: l.bookSeats, value: s.seats, min: 1, max: free < 1 ? 1 : free, onChanged: cubit.setSeats),
+              CounterField(
+                label: l.bookSeats,
+                value: s.seats,
+                min: 1,
+                max: free < 1 ? 1 : free,
+                onChanged: cubit.setSeats,
+              ),
               const SizedBox(height: 16),
               _LuggageChoice(selected: s.luggage),
               const SizedBox(height: 16),
@@ -66,7 +76,10 @@ class _BookingSheet extends StatelessWidget {
                 maxLines: 3,
                 minLines: 2,
                 onChanged: cubit.setMessage,
-                decoration: InputDecoration(labelText: '${l.bookMessage} (${l.commonOptional.toLowerCase()})', hintText: l.bookMessageHint),
+                decoration: InputDecoration(
+                  labelText: '${l.bookMessage} (${l.commonOptional.toLowerCase()})',
+                  hintText: l.bookMessageHint,
+                ),
               ),
               if (trip.price != null)
                 Padding(
@@ -112,7 +125,8 @@ class _SegmentFields extends StatelessWidget {
           initialValue: s.pickup,
           decoration: InputDecoration(labelText: l.bookPickup, prefixIcon: const Icon(Icons.trip_origin_rounded)),
           items: [
-            for (final st in cubit.pickupOptions) DropdownMenuItem(value: st.order, child: Text(st.location.name(lang))),
+            for (final st in cubit.pickupOptions)
+              DropdownMenuItem(value: st.order, child: Text(st.location.name(lang))),
           ],
           onChanged: (v) => v == null ? null : cubit.setPickup(v),
         ),
@@ -122,7 +136,8 @@ class _SegmentFields extends StatelessWidget {
           initialValue: cubit.dropoffOptions.any((o) => o.order == s.dropoff) ? s.dropoff : null,
           decoration: InputDecoration(labelText: l.bookDropoff, prefixIcon: const Icon(Icons.place_rounded)),
           items: [
-            for (final st in cubit.dropoffOptions) DropdownMenuItem(value: st.order, child: Text(st.location.name(lang))),
+            for (final st in cubit.dropoffOptions)
+              DropdownMenuItem(value: st.order, child: Text(st.location.name(lang))),
           ],
           onChanged: (v) => v == null ? null : cubit.setDropoff(v),
         ),
@@ -145,14 +160,18 @@ class _LuggageChoice extends StatelessWidget {
       children: [
         Text(l.bookLuggage, style: Theme.of(context).textTheme.titleSmall),
         const SizedBox(height: 8),
-        Wrap(spacing: 8, runSpacing: 8, children: [
-          for (final size in LuggageSize.values)
-            ChoiceChip(
-              label: Text(size == LuggageSize.unspecified ? l.commonNotSpecified : l.luggage(size)),
-              selected: selected == size,
-              onSelected: (_) => cubit.setLuggage(size),
-            ),
-        ]),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final size in LuggageSize.values)
+              ChoiceChip(
+                label: Text(size == LuggageSize.unspecified ? l.commonNotSpecified : l.luggage(size)),
+                selected: selected == size,
+                onSelected: (_) => cubit.setLuggage(size),
+              ),
+          ],
+        ),
       ],
     );
   }

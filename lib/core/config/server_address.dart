@@ -46,7 +46,8 @@ class ServerAddress {
 
   /// True when GET [url]/healthz answers within a few seconds.
   static Future<bool> reachable(String url, {Dio? dio}) async {
-    final client = dio ?? Dio(BaseOptions(connectTimeout: const Duration(seconds: 4), receiveTimeout: const Duration(seconds: 4)));
+    final client =
+        dio ?? Dio(BaseOptions(connectTimeout: const Duration(seconds: 4), receiveTimeout: const Duration(seconds: 4)));
     try {
       final res = await client.get<dynamic>('$url/healthz');
       return res.statusCode == 200;

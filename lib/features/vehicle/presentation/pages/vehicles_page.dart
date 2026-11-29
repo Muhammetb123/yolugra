@@ -34,12 +34,18 @@ class _View extends StatelessWidget {
     final l = context.l10n;
     return Scaffold(
       appBar: AppBar(title: Text(l.vehiclesTitle)),
-      floatingActionButton: FloatingActionButton.extended(onPressed: () => _open(context), icon: const Icon(Icons.add_rounded), label: Text(l.vehicleAdd)),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => _open(context),
+        icon: const Icon(Icons.add_rounded),
+        label: Text(l.vehicleAdd),
+      ),
       body: BlocBuilder<VehiclesCubit, VehiclesState>(
         builder: (context, s) {
-          if (s.status == LoadStatus.failure && s.items.isEmpty) return ErrorView(error: s.error!, onRetry: context.read<VehiclesCubit>().load);
+          if (s.status == LoadStatus.failure && s.items.isEmpty)
+            return ErrorView(error: s.error!, onRetry: context.read<VehiclesCubit>().load);
           if (s.status != LoadStatus.success && s.items.isEmpty) return const LoadingView();
-          if (s.items.isEmpty) return EmptyState(icon: Icons.directions_car_outlined, title: l.vehicleEmpty, subtitle: l.vehiclePlateNote);
+          if (s.items.isEmpty)
+            return EmptyState(icon: Icons.directions_car_outlined, title: l.vehicleEmpty, subtitle: l.vehiclePlateNote);
           return ListView(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
             children: [
@@ -53,7 +59,8 @@ class _View extends StatelessWidget {
                       tooltip: l.commonDelete,
                       icon: const Icon(Icons.delete_outline_rounded),
                       onPressed: () async {
-                        if (!await confirm(context, l.vehicleDeleteConfirm, confirmLabel: l.commonDelete, danger: true)) return;
+                        if (!await confirm(context, l.vehicleDeleteConfirm, confirmLabel: l.commonDelete, danger: true))
+                          return;
                         if (!context.mounted) return;
                         final err = await context.read<VehiclesCubit>().delete(v.id!);
                         if (err != null && context.mounted) showError(context, err);

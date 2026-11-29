@@ -47,7 +47,12 @@ class _PriceStepState extends State<PriceStep> {
             suffixText: 'TMT',
           ),
         ),
-        SwitchListTile(contentPadding: EdgeInsets.zero, title: Text(l.publishNegotiable), value: negotiable, onChanged: _cubit.setNegotiable),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(l.publishNegotiable),
+          value: negotiable,
+          onChanged: _cubit.setNegotiable,
+        ),
         InfoRow(icon: Icons.info_outline_rounded, text: l.tripPaymentNote, muted: true),
         const SizedBox(height: 16),
         TextField(
@@ -56,7 +61,11 @@ class _PriceStepState extends State<PriceStep> {
           maxLines: 5,
           minLines: 3,
           onChanged: _cubit.setDescription,
-          decoration: InputDecoration(labelText: '${l.publishDescription} (${l.commonOptional.toLowerCase()})', hintText: l.publishDescriptionHint, alignLabelWithHint: true),
+          decoration: InputDecoration(
+            labelText: '${l.publishDescription} (${l.commonOptional.toLowerCase()})',
+            hintText: l.publishDescriptionHint,
+            alignLabelWithHint: true,
+          ),
         ),
         const SizedBox(height: 8),
         TextField(
@@ -65,7 +74,11 @@ class _PriceStepState extends State<PriceStep> {
           maxLines: 3,
           minLines: 2,
           onChanged: _cubit.setConditions,
-          decoration: InputDecoration(labelText: '${l.publishConditions} (${l.commonOptional.toLowerCase()})', hintText: l.publishConditionsHint, alignLabelWithHint: true),
+          decoration: InputDecoration(
+            labelText: '${l.publishConditions} (${l.commonOptional.toLowerCase()})',
+            hintText: l.publishConditionsHint,
+            alignLabelWithHint: true,
+          ),
         ),
       ],
     );

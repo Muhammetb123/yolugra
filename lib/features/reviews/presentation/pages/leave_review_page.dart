@@ -13,7 +13,12 @@ import '../bloc/review_cubit.dart';
 /// Rates the other participant of a completed booking. The backend decides eligibility.
 @RoutePage()
 class LeaveReviewPage extends StatelessWidget {
-  const LeaveReviewPage({super.key, @PathParam('bookingId') required this.bookingId, required this.name, required this.aboutDriver});
+  const LeaveReviewPage({
+    super.key,
+    @PathParam('bookingId') required this.bookingId,
+    required this.name,
+    required this.aboutDriver,
+  });
 
   final String bookingId;
   final String name;
@@ -41,8 +46,11 @@ class LeaveReviewPage extends StatelessWidget {
             body: ListView(
               padding: const EdgeInsets.all(24),
               children: [
-                Text(aboutDriver ? l.reviewAboutDriver(name) : l.reviewAboutPassenger(name),
-                    style: theme.textTheme.headlineSmall, textAlign: TextAlign.center),
+                Text(
+                  aboutDriver ? l.reviewAboutDriver(name) : l.reviewAboutPassenger(name),
+                  style: theme.textTheme.headlineSmall,
+                  textAlign: TextAlign.center,
+                ),
                 const SizedBox(height: 20),
                 StarRatingInput(value: s.rating, onChanged: cubit.setRating),
                 if (s.rating == 0)

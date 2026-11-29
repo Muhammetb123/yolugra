@@ -19,11 +19,11 @@ class ApiClient {
     AppBuild build = AppBuild.none,
     Dio? dio,
     Dio? refreshDio,
-  })  : _session = session,
-        _language = language,
-        _build = build,
-        _dio = dio ?? Dio(_options()),
-        _refreshDio = refreshDio ?? Dio(_options()) {
+  }) : _session = session,
+       _language = language,
+       _build = build,
+       _dio = dio ?? Dio(_options()),
+       _refreshDio = refreshDio ?? Dio(_options()) {
     _dio.interceptors.add(InterceptorsWrapper(onRequest: _onRequest, onError: _onError));
   }
 
@@ -43,12 +43,12 @@ class ApiClient {
   Stream<void> get updateRequired => _updateRequired.stream;
 
   static BaseOptions _options() => BaseOptions(
-        baseUrl: AppConfig.apiBaseUrl,
-        connectTimeout: AppConfig.connectTimeout,
-        receiveTimeout: AppConfig.receiveTimeout,
-        contentType: Headers.jsonContentType,
-        responseType: ResponseType.json,
-      );
+    baseUrl: AppConfig.apiBaseUrl,
+    connectTimeout: AppConfig.connectTimeout,
+    receiveTimeout: AppConfig.receiveTimeout,
+    contentType: Headers.jsonContentType,
+    responseType: ResponseType.json,
+  );
 
   Future<Map<String, dynamic>> get(String path, {Map<String, dynamic>? query}) =>
       _send(() => _dio.get<dynamic>(path, queryParameters: _clean(query)));
@@ -60,25 +60,34 @@ class ApiClient {
 
   Future<Map<String, dynamic>> put(String path, {Object? body}) => _send(() => _dio.put<dynamic>(path, data: body));
 
-  Future<Map<String, dynamic>> delete(String path, {Object? body}) => _send(() => _dio.delete<dynamic>(path, data: body));
+  Future<Map<String, dynamic>> delete(String path, {Object? body}) =>
+      _send(() => _dio.delete<dynamic>(path, data: body));
 
   Future<Map<String, dynamic>> upload(String path, String filePath, {String field = 'photo'}) async {
     final form = FormData.fromMap({field: await MultipartFile.fromFile(filePath)});
-    return _send(() => _dio.post<dynamic>(path, data: form, options: Options(contentType: 'multipart/form-data')));
+    return _send(
+      () => _dio.post<dynamic>(
+        path,
+        data: form,
+        options: Options(contentType: 'multipart/form-data'),
+      ),
+    );
   }
 
   /// Unauthenticated calls (OTP login, refresh) skip the token and the refresh logic.
   Future<Map<String, dynamic>> publicPost(String path, Map<String, dynamic> body) => _send(
-        () => _plain.post<dynamic>(path,
-            data: body, options: Options(headers: {'Accept-Language': _language(), ..._build.headers})),
-      );
+    () => _plain.post<dynamic>(
+      path,
+      data: body,
+      options: Options(headers: {'Accept-Language': _language(), ..._build.headers}),
+    ),
+  );
 
   /// The client without interceptors, pointed at the current backend address.
   Dio get _plain => _refreshDio..options.baseUrl = AppConfig.apiBaseUrl;
 
-  Map<String, dynamic>? _clean(Map<String, dynamic>? q) => q == null
-      ? null
-      : (Map.of(q)..removeWhere((_, v) => v == null || (v is String && v.isEmpty) || v == false));
+  Map<String, dynamic>? _clean(Map<String, dynamic>? q) =>
+      q == null ? null : (Map.of(q)..removeWhere((_, v) => v == null || (v is String && v.isEmpty) || v == false));
 
   Future<Map<String, dynamic>> _send(Future<Response<dynamic>> Function() call) async {
     try {
@@ -129,12 +138,11 @@ class ApiClient {
     final refresh = await _session.readRefreshToken();
     if (refresh == null) return false;
     try {
-      final res = await _plain.post<dynamic>('/v1/auth/refresh',
-          data: {
-            'refresh_token': refresh,
-            'device_id': await _session.deviceId(),
-          },
-          options: Options(headers: _build.headers));
+      final res = await _plain.post<dynamic>(
+        '/v1/auth/refresh',
+        data: {'refresh_token': refresh, 'device_id': await _session.deviceId()},
+        options: Options(headers: _build.headers),
+      );
       final data = res.data as Map<String, dynamic>;
       await _session.save(accessToken: data['access_token'] as String, refreshToken: data['refresh_token'] as String);
       return true;
@@ -178,8 +186,10 @@ class ApiClient {
         retryAfter: retryAfter,
       );
     }
-    return AppException(res.statusCode != null && res.statusCode! >= 500 ? AppException.server : AppException.unknown,
-        statusCode: res.statusCode);
+    return AppException(
+      res.statusCode != null && res.statusCode! >= 500 ? AppException.server : AppException.unknown,
+      statusCode: res.statusCode,
+    );
   }
 
   void dispose() {

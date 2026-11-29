@@ -33,21 +33,35 @@ class BookingCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(children: [
-                if (when != null) Text(fmt.dayAndTime(when), style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.primary)),
-                const Spacer(),
-                BookingStatusChip(booking.status),
-              ]),
+              Row(
+                children: [
+                  if (when != null)
+                    Text(
+                      fmt.dayAndTime(when),
+                      style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.primary),
+                    ),
+                  const Spacer(),
+                  BookingStatusChip(booking.status),
+                ],
+              ),
               const SizedBox(height: 8),
-              Text('${pickup?.location.name(lang) ?? ''} → ${dropoff?.location.name(lang) ?? ''}', style: theme.textTheme.titleMedium),
+              Text(
+                '${pickup?.location.name(lang) ?? ''} → ${dropoff?.location.name(lang) ?? ''}',
+                style: theme.textTheme.titleMedium,
+              ),
               const SizedBox(height: 10),
               if (trip != null)
-                Row(children: [
-                  UserAvatar(name: trip.driver.fullName, photoUrl: trip.driver.photoUrl, radius: 16),
-                  const SizedBox(width: 8),
-                  Expanded(child: Text(l.userName(trip.driver), style: theme.textTheme.bodyMedium)),
-                  Text('${l.seatsCount(booking.seats)} · ${fmt.price(trip.price)}', style: theme.textTheme.bodyMedium),
-                ]),
+                Row(
+                  children: [
+                    UserAvatar(name: trip.driver.fullName, photoUrl: trip.driver.photoUrl, radius: 16),
+                    const SizedBox(width: 8),
+                    Expanded(child: Text(l.userName(trip.driver), style: theme.textTheme.bodyMedium)),
+                    Text(
+                      '${l.seatsCount(booking.seats)} · ${fmt.price(trip.price)}',
+                      style: theme.textTheme.bodyMedium,
+                    ),
+                  ],
+                ),
             ],
           ),
         ),
