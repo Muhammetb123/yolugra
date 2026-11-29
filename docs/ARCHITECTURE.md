@@ -41,8 +41,9 @@ trip domain, mappers and widgets used by search, details, publication and my_tri
 
 Decisions:
 
-- **No use-case classes.** Repositories already express the use cases one-to-one; a pass-through
-  layer would add files without behaviour. Logic that is real lives in cubits/blocs or the backend.
+- **Use cases only with logic.** Repository interfaces in `domain/` are mandatory. A use-case class
+  (`domain/usecases/`) is written only where there is logic beyond one repository call; a pass-through
+  layer would add files without behaviour. The binding rules are in `CLAUDE.md`.
 - **Hand-written mappers** instead of freezed/json_serializable: one mapper per entity, fewer
   generated files, entities stay plain Dart with Equatable.
 - **BLoC vs Cubit.** `AuthBloc` (app session) and `TripSearchBloc` (search, refresh, pagination,
@@ -58,9 +59,12 @@ Decisions:
   `/users/:userId`) so notifications and future deep links open screens directly.
 - **Notifications.** In-app inbox from the backend, unread badge polled every 45 s while the app
   is in the foreground. Text is rendered on the device from the event type, in the current
-  language. Push (FCM) is not integrated: it needs a Firebase project and platform setup; the
-  backend already stores events and has a `device_tokens` table, so FCM can be added as another
-  delivery channel without changing screens.
+  language; only `news` (staff broadcasts) carries its own title and text from the server. Pushes
+  come through FCM (`PushService`) on two Android channels: `yolugra_default` for bookings and
+  trips, `yolugra_news` for news, which users can mute separately or switch off in Settings.
+- **App updates.** Every request sends `X-App-Platform` and `X-App-Build`. `AppUpdateGate` asks
+  `/v1/app/version` at start and on resume: below the latest build it offers an update once,
+  below the minimum (or on any 426) it blocks the app until updated through Google Play.
 - **Deleted accounts.** The backend keeps past trips and bookings of a deleted account and marks
   the embedded user with `deleted: true`. `UserSummary.deleted` carries it, every screen prints
   the name through `l.userName(user)` (`profile/presentation/widgets/user_labels.dart`), and a
