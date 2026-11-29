@@ -21,7 +21,9 @@ val hasUploadKey = keystoreProperties.getProperty("storeFile") != null
 android {
     namespace = "com.yolugra.yolugra"
     compileSdk = flutter.compileSdkVersion
-    ndkVersion = flutter.ndkVersion
+    // NDK 29 is installed; Flutter 3.47 defaults to 28.2, a 700 MB download on our network.
+    // The app has no native code of its own, so any recent NDK strips the plugins' libraries.
+    ndkVersion = "29.0.14033849"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
