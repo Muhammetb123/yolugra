@@ -51,8 +51,9 @@ class PublicProfilePage extends StatelessWidget {
 Future<void> _setBlocked(BuildContext context, Profile profile, bool blocked) async {
   final l = context.l10n;
   final cubit = context.read<UserBlockCubit>();
-  if (blocked && !await confirm(context, l.blockConfirm(profile.fullName), confirmLabel: l.blockUser, danger: true))
+  if (blocked && !await confirm(context, l.blockConfirm(profile.fullName), confirmLabel: l.blockUser, danger: true)) {
     return;
+  }
   final err = await cubit.setBlocked(blocked);
   if (!context.mounted) return;
   if (err == null) {

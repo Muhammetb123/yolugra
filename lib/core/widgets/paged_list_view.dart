@@ -22,10 +22,12 @@ class PagedListView<T> extends StatelessWidget {
     return BlocBuilder<PagedCubit<T>, PagedState<T>>(
       builder: (context, s) {
         final cubit = context.read<PagedCubit<T>>();
-        if (s.status == LoadStatus.failure && s.items.isEmpty)
+        if (s.status == LoadStatus.failure && s.items.isEmpty) {
           return ErrorView(error: s.error!, onRetry: cubit.refresh);
-        if ((s.status == LoadStatus.loading || s.status == LoadStatus.initial) && s.items.isEmpty)
+        }
+        if ((s.status == LoadStatus.loading || s.status == LoadStatus.initial) && s.items.isEmpty) {
           return const LoadingView();
+        }
         return RefreshIndicator(
           onRefresh: cubit.refresh,
           child: s.items.isEmpty

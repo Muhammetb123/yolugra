@@ -224,8 +224,9 @@ class PublishTripCubit extends Cubit<PublishTripState> {
         if (ids.length != s.stops.length) return PublishIssue.duplicateStop;
       case PublishStep.schedule:
         if (!s.departsAt.isAfter(now ?? DateTime.now())) return PublishIssue.departurePast;
-        if (s.duration < const Duration(minutes: 15) || s.duration > const Duration(hours: 48))
+        if (s.duration < const Duration(minutes: 15) || s.duration > const Duration(hours: 48)) {
           return PublishIssue.durationRange;
+        }
       case PublishStep.vehicle:
         if (s.vehicle == null) return PublishIssue.noVehicle;
         if (s.seats > s.maxSeats) return PublishIssue.seatsOverVehicle;

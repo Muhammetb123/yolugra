@@ -87,8 +87,9 @@ class _Menu extends StatelessWidget {
             final updated = await context.router.push<Trip>(EditTripRoute(tripId: trip.id, trip: trip));
             if (updated != null) await cubit.load();
           case 'cancel':
-            if (await confirm(context, l.manageCancelTripConfirm, confirmLabel: l.manageCancelTrip, danger: true))
+            if (await confirm(context, l.manageCancelTripConfirm, confirmLabel: l.manageCancelTrip, danger: true)) {
               await cubit.cancelTrip();
+            }
         }
       },
       itemBuilder: (_) => [
@@ -168,8 +169,9 @@ class _Body extends StatelessWidget {
             onPressed: state.busyId != null
                 ? null
                 : () async {
-                    if (await confirm(context, l.manageCompleteConfirm, confirmLabel: l.manageCompleteTrip))
+                    if (await confirm(context, l.manageCompleteConfirm, confirmLabel: l.manageCompleteTrip)) {
                       await cubit.completeTrip();
+                    }
                   },
             icon: const Icon(Icons.flag_rounded),
             label: Text(l.manageCompleteTrip),

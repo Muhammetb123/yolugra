@@ -27,8 +27,9 @@ class DeleteAccountView extends StatelessWidget {
   Future<void> _delete(BuildContext context) async {
     final l = context.l10n;
     final cubit = context.read<DeleteAccountCubit>();
-    if (await confirm(context, l.deleteAccountConfirm, confirmLabel: l.commonDelete, danger: true))
+    if (await confirm(context, l.deleteAccountConfirm, confirmLabel: l.commonDelete, danger: true)) {
       await cubit.submit();
+    }
   }
 
   @override
