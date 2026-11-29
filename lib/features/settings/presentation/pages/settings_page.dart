@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../app/localization/l10n.dart';
 import '../../../../core/config/server_address.dart';
+import '../../../../core/widgets/feedback.dart';
 import '../../../../core/widgets/legal_links.dart';
 import '../../../../core/widgets/section_card.dart';
 import '../../../../init/dependency_injection.dart';
@@ -50,6 +51,8 @@ class SettingsPage extends StatelessWidget {
               ]),
             ),
           ),
+          const SizedBox(height: 12),
+          const _NewsSwitch(),
           if (ServerAddress.editable) ...[
             const SizedBox(height: 12),
             Card(
@@ -78,6 +81,60 @@ class SettingsPage extends StatelessWidget {
             ]),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// News and offers from the team. The choice is stored on the account, so it follows
+/// the user to another phone. Booking and trip notifications are not affected.
+class _NewsSwitch extends StatefulWidget {
+  const _NewsSwitch();
+
+  @override
+  State<_NewsSwitch> createState() => _NewsSwitchState();
+}
+
+class _NewsSwitchState extends State<_NewsSwitch> {
+  final _profiles = sl<ProfileRepository>();
+  bool? _on;
+  bool _saving = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _profiles.me().then((p) {
+      if (mounted) setState(() => _on = p.newsPush);
+    }, onError: (_) {});
+  }
+
+  Future<void> _set(bool on) async {
+    final before = _on;
+    setState(() {
+      _on = on;
+      _saving = true;
+    });
+    try {
+      await _profiles.update(newsPush: on);
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _on = before);
+      showError(context, e);
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return Card(
+      child: SwitchListTile(
+        secondary: const Icon(Icons.campaign_outlined),
+        title: Text(l.settingsNews),
+        subtitle: Text(l.settingsNewsHint),
+        value: _on ?? true,
+        onChanged: _on == null || _saving ? null : _set,
       ),
     );
   }

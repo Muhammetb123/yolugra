@@ -14,7 +14,16 @@ import '../domain/app_notification.dart';
 
 /// The inbox row a push mirrors, so tapping the push opens the same screen as the row.
 class PushPayload {
-  const PushPayload({required this.type, this.notificationId, this.tripId, this.bookingId, this.body});
+  const PushPayload({
+    required this.type,
+    this.notificationId,
+    this.tripId,
+    this.bookingId,
+    this.body,
+    this.target = NewsTarget.inbox,
+    this.fromId,
+    this.toId,
+  });
 
   factory PushPayload.fromMessage(RemoteMessage m) => PushPayload.fromData(m.data, body: m.notification?.body);
 
@@ -24,6 +33,9 @@ class PushPayload {
         tripId: data['trip_id'] as String?,
         bookingId: data['booking_id'] as String?,
         body: body,
+        target: fromWire(NewsTarget.values, data['target'], NewsTarget.inbox),
+        fromId: data['from_id'] as String?,
+        toId: data['to_id'] as String?,
       );
 
   final NotificationType type;
@@ -33,6 +45,11 @@ class PushPayload {
 
   /// The visible text, already localized by the backend.
   final String? body;
+
+  /// News only: the screen to open and the route trip search opens with.
+  final NewsTarget target;
+  final String? fromId;
+  final String? toId;
 }
 
 /// Firebase Cloud Messaging for the signed-in user. The backend sends a push for every
@@ -61,6 +78,11 @@ class PushService {
   /// the same channel for background pushes. Matches `notification_channel_id` in
   /// android/app/src/main/res/values/strings.xml.
   static const _androidChannelId = 'yolugra_default';
+
+  /// News from the team, in a channel of its own so it can be muted in Android
+  /// settings without muting bookings. Matches `news_channel_id` in strings.xml and
+  /// NewsChannel in the backend.
+  static const _newsChannelId = 'yolugra_news';
 
   final ApiClient _api;
   final bool available;
@@ -184,21 +206,31 @@ class PushService {
     _received.add(PushPayload.fromMessage(m));
     final n = m.notification;
     if (!_localReady || n == null || ((n.title ?? '').isEmpty && (n.body ?? '').isEmpty)) return;
+    final news = m.data['type'] == 'news';
     unawaited(_local
         .show(
           // Stable per push, so a redelivered message replaces its banner. 31 bits: Android ids are ints.
           id: (m.messageId ?? m.data['notification_id'] ?? DateTime.now().toIso8601String()).hashCode & 0x7fffffff,
           title: n.title,
           body: n.body,
-          notificationDetails: const NotificationDetails(
-            android: AndroidNotificationDetails(
-              _androidChannelId,
-              // Used only if the channel is missing; MainActivity names it per language.
-              'Notifications',
-              importance: Importance.high,
-              priority: Priority.high,
-              color: Color(0xFF0B7A6B), // AppTheme.teal, as default_notification_color
-            ),
+          notificationDetails: NotificationDetails(
+            android: news
+                ? const AndroidNotificationDetails(
+                    _newsChannelId,
+                    // Used only if the channel is missing; MainActivity names it per language.
+                    'News',
+                    importance: Importance.defaultImportance,
+                    priority: Priority.defaultPriority,
+                    color: Color(0xFF0B7A6B),
+                  )
+                : const AndroidNotificationDetails(
+                    _androidChannelId,
+                    // Used only if the channel is missing; MainActivity names it per language.
+                    'Notifications',
+                    importance: Importance.high,
+                    priority: Priority.high,
+                    color: Color(0xFF0B7A6B), // AppTheme.teal, as default_notification_color
+                  ),
           ),
           payload: jsonEncode({...m.data, 'body': n.body}),
         )

@@ -2,19 +2,26 @@ import 'dart:async';
 
 import 'package:dio/dio.dart';
 
+import '../config/app_build.dart';
 import '../config/app_config.dart';
 import '../errors/app_exception.dart';
 import '../storage/session_storage.dart';
 
 typedef LanguageProvider = String Function();
 
-/// The single HTTP gateway to the Go backend. It adds the access token and the app
-/// language, refreshes an expired access token once, and turns every failure into an
-/// [AppException] with the backend's stable error code.
+/// The single HTTP gateway to the Go backend. It adds the access token, the app
+/// language and the app build, refreshes an expired access token once, and turns every
+/// failure into an [AppException] with the backend's stable error code.
 class ApiClient {
-  ApiClient({required SessionStorage session, required LanguageProvider language, Dio? dio, Dio? refreshDio})
-      : _session = session,
+  ApiClient({
+    required SessionStorage session,
+    required LanguageProvider language,
+    AppBuild build = AppBuild.none,
+    Dio? dio,
+    Dio? refreshDio,
+  })  : _session = session,
         _language = language,
+        _build = build,
         _dio = dio ?? Dio(_options()),
         _refreshDio = refreshDio ?? Dio(_options()) {
     _dio.interceptors.add(InterceptorsWrapper(onRequest: _onRequest, onError: _onError));
@@ -22,13 +29,18 @@ class ApiClient {
 
   final SessionStorage _session;
   final LanguageProvider _language;
+  final AppBuild _build;
   final Dio _dio;
   final Dio _refreshDio;
   final _expired = StreamController<void>.broadcast();
+  final _updateRequired = StreamController<void>.broadcast();
   Future<bool>? _refreshing;
 
   /// Fires when the session cannot be refreshed any more and the user must sign in.
   Stream<void> get sessionExpired => _expired.stream;
+
+  /// Fires when the backend refuses this build (426 UPDATE_REQUIRED): it must update.
+  Stream<void> get updateRequired => _updateRequired.stream;
 
   static BaseOptions _options() => BaseOptions(
         baseUrl: AppConfig.apiBaseUrl,
@@ -57,7 +69,8 @@ class ApiClient {
 
   /// Unauthenticated calls (OTP login, refresh) skip the token and the refresh logic.
   Future<Map<String, dynamic>> publicPost(String path, Map<String, dynamic> body) => _send(
-        () => _plain.post<dynamic>(path, data: body, options: Options(headers: {'Accept-Language': _language()})),
+        () => _plain.post<dynamic>(path,
+            data: body, options: Options(headers: {'Accept-Language': _language(), ..._build.headers})),
       );
 
   /// The client without interceptors, pointed at the current backend address.
@@ -74,7 +87,9 @@ class ApiClient {
       if (data is Map<String, dynamic>) return data;
       return const {};
     } on DioException catch (e) {
-      throw mapError(e);
+      final error = mapError(e);
+      if (error.statusCode == 426) _updateRequired.add(null);
+      throw error;
     }
   }
 
@@ -82,6 +97,7 @@ class ApiClient {
     // Read per request: a debug build can switch the backend address at runtime.
     options.baseUrl = AppConfig.apiBaseUrl;
     options.headers['Accept-Language'] = _language();
+    options.headers.addAll(_build.headers);
     final token = _session.accessToken;
     if (token != null) options.headers['Authorization'] = 'Bearer $token';
     handler.next(options);
@@ -113,10 +129,12 @@ class ApiClient {
     final refresh = await _session.readRefreshToken();
     if (refresh == null) return false;
     try {
-      final res = await _plain.post<dynamic>('/v1/auth/refresh', data: {
-        'refresh_token': refresh,
-        'device_id': await _session.deviceId(),
-      });
+      final res = await _plain.post<dynamic>('/v1/auth/refresh',
+          data: {
+            'refresh_token': refresh,
+            'device_id': await _session.deviceId(),
+          },
+          options: Options(headers: _build.headers));
       final data = res.data as Map<String, dynamic>;
       await _session.save(accessToken: data['access_token'] as String, refreshToken: data['refresh_token'] as String);
       return true;
@@ -164,5 +182,8 @@ class ApiClient {
         statusCode: res.statusCode);
   }
 
-  void dispose() => _expired.close();
+  void dispose() {
+    _expired.close();
+    _updateRequired.close();
+  }
 }

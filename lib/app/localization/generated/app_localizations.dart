@@ -2314,6 +2314,60 @@ abstract class AppLocalizations {
   /// **'Ýolugra connects drivers and passengers travelling between the cities of Turkmenistan. Payments are arranged directly between travellers.'**
   String get settingsAboutText;
 
+  /// No description provided for @settingsNews.
+  ///
+  /// In en, this message translates to:
+  /// **'News and offers'**
+  String get settingsNews;
+
+  /// No description provided for @settingsNewsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Occasional news from Ýolugra. Booking and trip notifications always arrive.'**
+  String get settingsNewsHint;
+
+  /// No description provided for @updateRequiredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update required'**
+  String get updateRequiredTitle;
+
+  /// No description provided for @updateRequiredText.
+  ///
+  /// In en, this message translates to:
+  /// **'This version of Ýolugra is no longer supported. Update the app to continue.'**
+  String get updateRequiredText;
+
+  /// No description provided for @updateAvailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A new version is available'**
+  String get updateAvailableTitle;
+
+  /// No description provided for @updateAvailableText.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Ýolugra to get the latest features and fixes.'**
+  String get updateAvailableText;
+
+  /// No description provided for @updateNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get updateNow;
+
+  /// No description provided for @updateLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get updateLater;
+
+  /// No description provided for @updateRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get updateRetry;
+
   /// No description provided for @languageTk.
   ///
   /// In en, this message translates to:

@@ -9,6 +9,7 @@ String errorText(AppLocalizations l, Object error) {
     AppException.network => l.errorNetwork,
     AppException.timeout => l.errorTimeout,
     'VALIDATION_ERROR' => l.errorValidation,
+    'UPDATE_REQUIRED' => l.updateRequiredText,
     'NOT_FOUND' => l.errorNotFound,
     'FORBIDDEN' => l.errorForbidden,
     'UNAUTHORIZED' => l.errorUnauthorized,

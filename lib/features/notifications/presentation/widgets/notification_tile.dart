@@ -5,8 +5,10 @@ import '../../../../core/utils/formatters.dart';
 import '../../../profile/presentation/widgets/user_labels.dart';
 import '../../domain/app_notification.dart';
 
-/// The localized sentence for a notification, built on the device from its type.
+/// The localized sentence for a notification, built on the device from its type. News
+/// brings its own title, already in the user's language.
 String notificationText(AppLocalizations l, String lang, AppNotification n) {
+  if (n.type == NotificationType.news) return n.title ?? l.notificationsTitle;
   final route = n.from != null && n.to != null ? '${n.from!.name(lang)} → ${n.to!.name(lang)}' : '';
   final actor = n.actor;
   final name = actor == null || (!actor.deleted && actor.fullName.isEmpty) ? l.noteSomeone : l.userName(actor);
@@ -22,7 +24,7 @@ String notificationText(AppLocalizations l, String lang, AppNotification n) {
     NotificationType.tripReminder => l.noteTripReminder(route),
     NotificationType.tripCompleted => l.noteTripCompleted(route),
     NotificationType.reviewReceived => l.noteReviewReceived(name),
-    NotificationType.unknown => l.notificationsTitle,
+    NotificationType.news || NotificationType.unknown => l.notificationsTitle,
   };
 }
 
@@ -35,6 +37,7 @@ IconData notificationIcon(NotificationType t) => switch (t) {
       NotificationType.tripReminder => Icons.alarm_rounded,
       NotificationType.tripCompleted => Icons.flag_rounded,
       NotificationType.reviewReceived => Icons.star_rounded,
+      NotificationType.news => Icons.campaign_rounded,
       NotificationType.unknown => Icons.notifications_rounded,
     };
 
@@ -59,7 +62,10 @@ class NotificationTile extends StatelessWidget {
         ),
         title: Text(notificationText(context.l10n, context.languageCode, n),
             style: theme.textTheme.bodyMedium?.copyWith(fontWeight: n.read ? FontWeight.w400 : FontWeight.w700)),
-        subtitle: Text(fmt.dayAndTime(n.createdAt)),
+        subtitle: Text(n.type == NotificationType.news && (n.body ?? '').isNotEmpty
+            ? '${n.body}\n${fmt.dayAndTime(n.createdAt)}'
+            : fmt.dayAndTime(n.createdAt)),
+        isThreeLine: n.type == NotificationType.news && (n.body ?? '').isNotEmpty,
       ),
     );
   }

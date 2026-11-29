@@ -3,4 +3,7 @@
     <!-- Must match AndroidChannel in the backend's internal/push package. -->
     <string name="notification_channel_id" translatable="false">yolugra_default</string>
     <string name="notification_channel_name">Habarlar</string>
+    <!-- Must match NewsChannel in the backend's internal/push package. -->
+    <string name="news_channel_id" translatable="false">yolugra_news</string>
+    <string name="news_channel_name">Täzelikler we teklipler</string>
 </resources>

@@ -1222,6 +1222,36 @@ class AppLocalizationsTk extends AppLocalizations {
       'Ýolugra Türkmenistanyň şäherleriniň arasynda syýahat edýän sürüjileri we ýolagçylary birleşdirýär. Töleg göni ýoldaşlaryň arasynda ylalaşylýar.';
 
   @override
+  String get settingsNews => 'Täzelikler we teklipler';
+
+  @override
+  String get settingsNewsHint =>
+      'Wagtal-wagtal Ýolugra täzelikleri. Bron we syýahat habarlary hemişe gelýär.';
+
+  @override
+  String get updateRequiredTitle => 'Programmany täzelemeli';
+
+  @override
+  String get updateRequiredText =>
+      'Ýolugra-nyň bu wersiýasy indi goldanylmaýar. Dowam etmek üçin programmany täzeläň.';
+
+  @override
+  String get updateAvailableTitle => 'Täze wersiýa elýeterli';
+
+  @override
+  String get updateAvailableText =>
+      'Täze mümkinçilikleri we düzedişleri almak üçin Ýolugra-ny täzeläň.';
+
+  @override
+  String get updateNow => 'Täzele';
+
+  @override
+  String get updateLater => 'Soňra';
+
+  @override
+  String get updateRetry => 'Täzeden barla';
+
+  @override
   String get languageTk => 'Türkmençe';
 
   @override

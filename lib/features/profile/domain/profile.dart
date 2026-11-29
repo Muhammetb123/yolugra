@@ -47,6 +47,7 @@ class Profile extends Equatable {
     this.tripsAsDriver = 0,
     this.tripsAsPassenger = 0,
     this.profileComplete = false,
+    this.newsPush = true,
   });
 
   final String id;
@@ -63,16 +64,19 @@ class Profile extends Equatable {
   final DateTime memberSince;
   final bool profileComplete;
 
+  /// The owner receives news from the team. Booking and trip notifications always arrive.
+  final bool newsPush;
+
   String get fullName => '$firstName $lastName'.trim();
 
   @override
   List<Object?> get props => [id, phone, firstName, lastName, bio, photoUrl, locale, ratingAvg, ratingCount,
-        tripsAsDriver, tripsAsPassenger, memberSince, profileComplete];
+        tripsAsDriver, tripsAsPassenger, memberSince, profileComplete, newsPush];
 }
 
 abstract interface class ProfileRepository {
   Future<Profile> me();
-  Future<Profile> update({String? firstName, String? lastName, String? bio, String? locale});
+  Future<Profile> update({String? firstName, String? lastName, String? bio, String? locale, bool? newsPush});
   Future<Profile> uploadPhoto(String filePath);
   Future<Profile> removePhoto();
   Future<Profile> user(String id);

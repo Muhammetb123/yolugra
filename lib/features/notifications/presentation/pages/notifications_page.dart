@@ -35,6 +35,12 @@ class _View extends StatelessWidget {
   /// Opens the screen that the notification is about.
   void _open(BuildContext context, AppNotification n) {
     context.read<NotificationsCubit>().markRead(n);
+    if (n.type == NotificationType.news) {
+      // News that leads to this list has nothing more to open.
+      if (n.target == NewsTarget.inbox) return;
+      openNotificationTarget(context.router, n.type, newsTarget: n.target, from: n.from, to: n.to);
+      return;
+    }
     // A row without a target stays on this screen instead of opening it again.
     if (n.tripId == null && n.bookingId == null && n.type != NotificationType.reviewReceived) return;
     openNotificationTarget(context.router, n.type, tripId: n.tripId, bookingId: n.bookingId);

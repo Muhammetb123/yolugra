@@ -1252,6 +1252,36 @@ class AppLocalizationsEn extends AppLocalizations {
       'Ýolugra connects drivers and passengers travelling between the cities of Turkmenistan. Payments are arranged directly between travellers.';
 
   @override
+  String get settingsNews => 'News and offers';
+
+  @override
+  String get settingsNewsHint =>
+      'Occasional news from Ýolugra. Booking and trip notifications always arrive.';
+
+  @override
+  String get updateRequiredTitle => 'Update required';
+
+  @override
+  String get updateRequiredText =>
+      'This version of Ýolugra is no longer supported. Update the app to continue.';
+
+  @override
+  String get updateAvailableTitle => 'A new version is available';
+
+  @override
+  String get updateAvailableText =>
+      'Update Ýolugra to get the latest features and fixes.';
+
+  @override
+  String get updateNow => 'Update';
+
+  @override
+  String get updateLater => 'Later';
+
+  @override
+  String get updateRetry => 'Check again';
+
+  @override
   String get languageTk => 'Türkmençe';
 
   @override

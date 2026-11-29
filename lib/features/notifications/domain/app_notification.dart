@@ -16,8 +16,15 @@ enum NotificationType {
   tripReminder,
   tripCompleted,
   reviewReceived,
+
+  /// A staff broadcast: its title and text come from the server, already in the
+  /// user's language.
+  news,
   unknown,
 }
+
+/// The screen a news notification opens.
+enum NewsTarget { inbox, search, publish }
 
 /// An inbox entry. The text is rendered on the device in the selected language from
 /// the type and references; the server never sends phone numbers or codes here.
@@ -33,6 +40,9 @@ class AppNotification extends Equatable {
     this.from,
     this.to,
     this.departsAt,
+    this.title,
+    this.body,
+    this.target = NewsTarget.inbox,
   });
 
   final String id;
@@ -46,12 +56,18 @@ class AppNotification extends Equatable {
   final Location? to;
   final DateTime? departsAt;
 
+  /// News only. For news, [from] and [to] are the route trip search opens with.
+  final String? title;
+  final String? body;
+  final NewsTarget target;
+
   AppNotification markRead() => AppNotification(
       id: id, type: type, read: true, createdAt: createdAt, tripId: tripId, bookingId: bookingId,
-      actor: actor, from: from, to: to, departsAt: departsAt);
+      actor: actor, from: from, to: to, departsAt: departsAt, title: title, body: body, target: target);
 
   @override
-  List<Object?> get props => [id, type, read, createdAt, tripId, bookingId, actor, from, to, departsAt];
+  List<Object?> get props =>
+      [id, type, read, createdAt, tripId, bookingId, actor, from, to, departsAt, title, body, target];
 }
 
 abstract interface class NotificationsRepository {

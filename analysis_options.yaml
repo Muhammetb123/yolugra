@@ -4,6 +4,13 @@ analyzer:
   exclude:
     - lib/**/*.gr.dart
     - lib/app/localization/generated/**
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
 
 linter:
   rules:

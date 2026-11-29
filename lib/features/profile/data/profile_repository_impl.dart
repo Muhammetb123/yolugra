@@ -28,6 +28,7 @@ Profile profileFromJson(Map<String, dynamic> j) => Profile(
       tripsAsPassenger: j['trips_as_passenger'] as int? ?? 0,
       memberSince: parseTime(j['member_since']) ?? DateTime.now(),
       profileComplete: j['profile_complete'] as bool? ?? false,
+      newsPush: j['news_push'] as bool? ?? true,
     );
 
 class ProfileRepositoryImpl implements ProfileRepository {
@@ -40,12 +41,13 @@ class ProfileRepositoryImpl implements ProfileRepository {
   Future<Profile> me() async => profileFromJson(await _api.get('/v1/me'));
 
   @override
-  Future<Profile> update({String? firstName, String? lastName, String? bio, String? locale}) async =>
+  Future<Profile> update({String? firstName, String? lastName, String? bio, String? locale, bool? newsPush}) async =>
       profileFromJson(await _api.patch('/v1/me', body: {
         'first_name': ?firstName,
         'last_name': ?lastName,
         'bio': ?bio,
         'locale': ?locale,
+        'news_push': ?newsPush,
       }));
 
   @override

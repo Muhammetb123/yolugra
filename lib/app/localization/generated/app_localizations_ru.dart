@@ -1261,6 +1261,36 @@ class AppLocalizationsRu extends AppLocalizations {
       'Ýolugra соединяет водителей и пассажиров, которые едут между городами Туркменистана. Оплата — напрямую между попутчиками.';
 
   @override
+  String get settingsNews => 'Новости и предложения';
+
+  @override
+  String get settingsNewsHint =>
+      'Иногда — новости Ýolugra. Уведомления о бронированиях и поездках приходят всегда.';
+
+  @override
+  String get updateRequiredTitle => 'Нужно обновить приложение';
+
+  @override
+  String get updateRequiredText =>
+      'Эта версия Ýolugra больше не поддерживается. Обновите приложение, чтобы продолжить.';
+
+  @override
+  String get updateAvailableTitle => 'Доступна новая версия';
+
+  @override
+  String get updateAvailableText =>
+      'Обновите Ýolugra, чтобы получить новые возможности и исправления.';
+
+  @override
+  String get updateNow => 'Обновить';
+
+  @override
+  String get updateLater => 'Позже';
+
+  @override
+  String get updateRetry => 'Проверить снова';
+
+  @override
   String get languageTk => 'Türkmençe';
 
   @override

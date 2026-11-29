@@ -15,6 +15,9 @@ AppNotification notificationFromJson(Map<String, dynamic> j) => AppNotification(
       from: j['from'] == null ? null : locationFromJson(j['from'] as Map<String, dynamic>),
       to: j['to'] == null ? null : locationFromJson(j['to'] as Map<String, dynamic>),
       departsAt: parseTime(j['departs_at']),
+      title: j['title'] as String?,
+      body: j['body'] as String?,
+      target: fromWire(NewsTarget.values, j['target'], NewsTarget.inbox),
     );
 
 class NotificationsRepositoryImpl implements NotificationsRepository {

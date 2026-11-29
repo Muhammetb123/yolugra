@@ -3,7 +3,10 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../features/app_update/presentation/bloc/app_update_cubit.dart';
+import '../features/app_update/presentation/widgets/app_update_gate.dart';
 import '../features/authentication/presentation/bloc/auth_bloc.dart';
+import '../features/locations/domain/location.dart';
 import '../features/locations/presentation/bloc/locations_cubit.dart';
 import '../features/notifications/data/push_service.dart';
 import '../features/notifications/domain/app_notification.dart';
@@ -26,6 +29,7 @@ class YolugraApp extends StatelessWidget {
         BlocProvider.value(value: sl<SettingsCubit>()),
         BlocProvider.value(value: sl<LocationsCubit>()),
         BlocProvider.value(value: sl<UnreadCubit>()),
+        BlocProvider.value(value: sl<AppUpdateCubit>()),
       ],
       child: BlocBuilder<SettingsCubit, Locale>(
         builder: (context, locale) => MaterialApp.router(
@@ -37,7 +41,10 @@ class YolugraApp extends StatelessWidget {
           theme: AppTheme.light(),
           darkTheme: AppTheme.dark(),
           routerConfig: sl<AppRouter>().config(),
-          builder: (context, child) => _SessionNavigator(child: child ?? const SizedBox()),
+          builder: (context, child) => AppUpdateGate(
+            navigatorKey: sl<AppRouter>().navigatorKey,
+            child: _SessionNavigator(child: child ?? const SizedBox()),
+          ),
         ),
       ),
     );
@@ -86,13 +93,29 @@ class _SessionNavigatorState extends State<_SessionNavigator> with WidgetsBindin
     context.read<UnreadCubit>().refresh();
   }
 
-  void _openPush(PushPayload p) {
+  Future<void> _openPush(PushPayload p) async {
     if (!mounted || !_inApp) return;
-    openNotificationTarget(sl<AppRouter>(), p.type, tripId: p.tripId, bookingId: p.bookingId);
+    if (p.type == NotificationType.news) {
+      // The push names places by id; the cached list turns them into locations.
+      Location? from, to;
+      if (p.fromId != null || p.toId != null) {
+        try {
+          final all = await sl<LocationsRepository>().all();
+          from = all.where((l) => l.id == p.fromId).firstOrNull;
+          to = all.where((l) => l.id == p.toId).firstOrNull;
+        } catch (_) {
+          // Without the list the search opens empty.
+        }
+      }
+      if (!mounted) return;
+      openNotificationTarget(sl<AppRouter>(), p.type, newsTarget: p.target, from: from, to: to);
+    } else {
+      openNotificationTarget(sl<AppRouter>(), p.type, tripId: p.tripId, bookingId: p.bookingId);
+    }
     final id = p.notificationId;
     if (id == null) return;
     final unread = context.read<UnreadCubit>();
-    sl<NotificationsRepository>().markRead(ids: [id]).then((_) => unread.refresh(), onError: (_) {});
+    unawaited(sl<NotificationsRepository>().markRead(ids: [id]).then((_) => unread.refresh(), onError: (_) {}));
   }
 
   @override
