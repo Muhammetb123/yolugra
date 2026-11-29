@@ -8,20 +8,22 @@ import '../../../../init/dependency_injection.dart';
 
 /// Lets a test build point at another backend. Resolves to true when the address changed.
 Future<bool> showServerAddressDialog(BuildContext context) async {
-  final changed = await showDialog<bool>(context: context, builder: (_) => const _ServerAddressDialog());
+  final changed = await showDialog<bool>(context: context, builder: (_) => _ServerAddressDialog(address: sl<ServerAddress>()));
   if ((changed ?? false) && context.mounted) showMessage(context, context.l10n.serverSaved);
   return changed ?? false;
 }
 
 class _ServerAddressDialog extends StatefulWidget {
-  const _ServerAddressDialog();
+  const _ServerAddressDialog({required this.address});
+
+  final ServerAddress address;
 
   @override
   State<_ServerAddressDialog> createState() => _ServerAddressDialogState();
 }
 
 class _ServerAddressDialogState extends State<_ServerAddressDialog> {
-  final _address = sl<ServerAddress>();
+  late final _address = widget.address;
   late final _text = TextEditingController(text: _address.current);
   bool _checking = false;
   bool? _reachable;
