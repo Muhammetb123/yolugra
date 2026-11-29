@@ -150,23 +150,18 @@ grep -rnE "^import 'package:flutter/(material|widgets)\.dart'" lib/features/*/pr
 find lib -name '*.dart' ! -name '*.g.dart' ! -name '*.gr.dart' ! -path '*/generated/*' | xargs wc -l | awk '$1>300 && $2!="total"'
 ```
 
-### Known violations (2026-11-29 audit)
+### Known violations (updated 2026-11-30)
 
-Fix as separate tasks; do not copy these patterns. The layer imports are clean (no `data/` import in
-presentation, no Flutter or JSON in domain).
+Fix as separate tasks; do not copy these patterns. Fixed so far: no repository calls from pages or
+widgets, `sl` only in `create:` and in the show functions of dialogs and sheets, no Flutter in
+cubits, `trips/domain/trip.dart` split. The layer imports are clean.
 
-- **Repositories called from pages and widgets, outside a cubit:** `profile/presentation/pages/profile_page.dart`
-  (`me()` on refresh), `settings/presentation/pages/settings_page.dart` (locale update; the news switch
-  `_NewsSwitch` reads and writes the profile itself), `my_trips/presentation/pages/my_trips_page.dart` (check
-  the loaders built at lines ~45 and ~82), `profile/presentation/pages/public_profile_page.dart` (a cubit
-  created outside `create:`).
-- **`sl` in widgets:** `settings/presentation/widgets/server_address_dialog.dart`,
-  `trip_details/presentation/widgets/booking_sheet.dart`.
-- **Flutter in a cubit:** `trip_publication/presentation/bloc/publish_trip_cubit.dart` imports
-  `material.dart`.
-- **Oversized:** `trips/domain/trip.dart` (363 lines; split entities, enums and search query),
-  `app/localization/tk_localizations.dart` (341).
-- **Screens with several private widgets** worth moving to `widgets/`: `my_trips/.../trip_manage_page.dart` (4),
-  `trip_details_page.dart`, `public_profile_page.dart`, `my_trips_page.dart` (3 each).
+- **`build` over 80 lines:** `trip_manage_page.dart` (86), `edit_trip_page.dart` (84),
+  `vehicle_form_page.dart` (90), `trips/presentation/widgets/trip_card.dart` (88),
+  `booking_sheet.dart` (81), `filters_sheet.dart` (85).
+- **Functions over 40 lines:** `app/theme/app_theme.dart` `_build` (74), `push_service.dart` `enable` (44),
+  `trips_repository_impl.dart` `tripFromJson` (44).
+- **Over 300 lines:** `app/localization/tk_localizations.dart` (341): Turkmen date and Material
+  strings, data rather than logic; split per delegate when touched.
 - **Presentation-only features** `home`, `my_trips`, `trip_details`, `trip_publication`, `trip_search` use the
   `trips` and `bookings` domains; that is allowed by the rules above.
