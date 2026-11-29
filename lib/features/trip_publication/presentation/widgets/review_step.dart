@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../app/localization/l10n.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/section_card.dart';
+import '../../../trips/domain/trip.dart';
 import '../../../trips/presentation/widgets/trip_labels.dart';
 import '../bloc/publish_trip_cubit.dart';
 
@@ -14,9 +15,7 @@ class ReviewStep extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final lang = context.languageCode;
     final fmt = Formatters.of(context);
-    final theme = Theme.of(context);
     final s = context.watch<PublishTripCubit>().state;
     final cubit = context.read<PublishTripCubit>();
     Widget edit(PublishStep step) =>
@@ -28,23 +27,7 @@ class ReviewStep extends StatelessWidget {
         SectionCard(
           title: l.publishStepRoute,
           trailing: edit(PublishStep.route),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              for (final st in s.stops)
-                InfoRow(
-                  icon: st == s.stops.first
-                      ? Icons.trip_origin_rounded
-                      : st == s.stops.last
-                      ? Icons.place_rounded
-                      : Icons.more_vert_rounded,
-                  text: [
-                    st.location?.name(lang) ?? '—',
-                    if (st.meetingPoint.trim().isNotEmpty) st.meetingPoint.trim(),
-                  ].join(' · '),
-                ),
-            ],
-          ),
+          child: _RouteSummary(stops: s.stops),
         ),
         const SizedBox(height: 12),
         SectionCard(
@@ -85,19 +68,62 @@ class ReviewStep extends StatelessWidget {
         SectionCard(
           title: l.publishStepPrice,
           trailing: edit(PublishStep.price),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(fmt.price(s.price), style: theme.textTheme.titleLarge),
-              if (s.priceNegotiable) Text(l.tripNegotiable),
-              if (s.description.trim().isNotEmpty) ...[const SizedBox(height: 8), Text(s.description.trim())],
-              if (s.conditions.trim().isNotEmpty) ...[
-                const SizedBox(height: 8),
-                Text(s.conditions.trim(), style: theme.textTheme.bodySmall),
-              ],
-            ],
-          ),
+          child: _PriceSummary(state: s),
         ),
+      ],
+    );
+  }
+}
+
+/// Every stop with its meeting point.
+class _RouteSummary extends StatelessWidget {
+  const _RouteSummary({required this.stops});
+
+  final List<StopDraft> stops;
+
+  @override
+  Widget build(BuildContext context) {
+    final lang = context.languageCode;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final st in stops)
+          InfoRow(
+            icon: st == stops.first
+                ? Icons.trip_origin_rounded
+                : st == stops.last
+                ? Icons.place_rounded
+                : Icons.more_vert_rounded,
+            text: [
+              st.location?.name(lang) ?? '—',
+              if (st.meetingPoint.trim().isNotEmpty) st.meetingPoint.trim(),
+            ].join(' · '),
+          ),
+      ],
+    );
+  }
+}
+
+/// The price, whether it is negotiable, the description and the conditions.
+class _PriceSummary extends StatelessWidget {
+  const _PriceSummary({required this.state});
+
+  final PublishTripState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final s = state;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(Formatters.of(context).price(s.price), style: theme.textTheme.titleLarge),
+        if (s.priceNegotiable) Text(context.l10n.tripNegotiable),
+        if (s.description.trim().isNotEmpty) ...[const SizedBox(height: 8), Text(s.description.trim())],
+        if (s.conditions.trim().isNotEmpty) ...[
+          const SizedBox(height: 8),
+          Text(s.conditions.trim(), style: theme.textTheme.bodySmall),
+        ],
       ],
     );
   }

@@ -13,11 +13,12 @@ import '../../../../init/dependency_injection.dart';
 import '../../../authentication/presentation/bloc/auth_bloc.dart';
 import '../../../trip_details/presentation/widgets/trip_detail_sections.dart';
 import '../../../trips/domain/trip.dart';
-import '../../../trips/presentation/widgets/route_timeline.dart';
 import '../../../trips/presentation/widgets/trip_labels.dart';
 import '../../domain/booking.dart';
 import '../bloc/booking_details_cubit.dart';
+import '../widgets/booking_segment_section.dart';
 import '../widgets/call_button.dart';
+import '../widgets/secondary_button_danger.dart';
 
 @RoutePage()
 class BookingDetailsPage extends StatelessWidget {
@@ -90,21 +91,7 @@ class _Body extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 12),
-        if (trip != null)
-          SectionCard(
-            title: l.bookingYourSegment,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                RouteTimeline(stops: trip.stops, highlight: (booking.pickupOrder, booking.dropoffOrder)),
-                InfoRow(icon: Icons.event_seat_rounded, text: '${l.bookingRequestedSeats}: ${booking.seats}'),
-                if (trip.price != null)
-                  InfoRow(icon: Icons.payments_outlined, text: l.bookTotal(fmt.price(trip.price! * booking.seats))),
-                if (booking.luggage != LuggageSize.unspecified)
-                  InfoRow(icon: Icons.luggage_rounded, text: l.luggage(booking.luggage)),
-              ],
-            ),
-          ),
+        if (trip != null) BookingSegmentSection(booking: booking, trip: trip),
         const SizedBox(height: 12),
         SectionCard(
           title: l.bookingContact,
@@ -115,37 +102,10 @@ class _Body extends StatelessWidget {
                 )
               : InfoRow(icon: Icons.lock_outline_rounded, text: l.bookingContactHidden, muted: true),
         ),
-        if (trip != null) ...[
-          const SizedBox(height: 12),
-          DriverSection(
-            driver: trip.driver,
-            onTap: () => context.router.push(PublicProfileRoute(userId: trip.driver.id, tripId: trip.id)),
-          ),
-          if (trip.vehicle != null) ...[
-            const SizedBox(height: 12),
-            VehicleSection(vehicle: trip.vehicle!, plateVisible: booking.status.contactVisible),
-          ],
-          const SizedBox(height: 12),
-          OutlinedButton.icon(
-            onPressed: () => context.router.push(
-              TripDetailsRoute(tripId: trip.id, pickup: booking.pickupOrder, dropoff: booking.dropoffOrder),
-            ),
-            icon: const Icon(Icons.info_outline_rounded),
-            label: Text(l.tripTitle),
-          ),
-        ],
+        if (trip != null) _TripLinks(booking: booking, trip: trip),
         if (canReview && trip != null) ...[
           const SizedBox(height: 12),
-          FilledButton.icon(
-            onPressed: () async {
-              await context.router.push(
-                LeaveReviewRoute(bookingId: booking.id, name: trip.driver.fullName, aboutDriver: iAmPassenger),
-              );
-              if (context.mounted) await context.read<BookingDetailsCubit>().load();
-            },
-            icon: const Icon(Icons.star_rounded),
-            label: Text(l.bookingRate),
-          ),
+          _ReviewButton(booking: booking, trip: trip, aboutDriver: iAmPassenger),
         ],
         if (booking.reviewed) ...[
           const SizedBox(height: 12),
@@ -171,25 +131,55 @@ class _Body extends StatelessWidget {
   }
 }
 
-class SecondaryButtonDanger extends StatelessWidget {
-  const SecondaryButtonDanger({super.key, required this.label, required this.onPressed, this.loading = false});
+/// The driver, the vehicle and a link to the whole trip.
+class _TripLinks extends StatelessWidget {
+  const _TripLinks({required this.booking, required this.trip});
 
-  final String label;
-  final VoidCallback onPressed;
-  final bool loading;
+  final Booking booking;
+  final Trip trip;
 
   @override
-  Widget build(BuildContext context) {
-    final error = Theme.of(context).colorScheme.error;
-    return OutlinedButton(
-      style: OutlinedButton.styleFrom(
-        foregroundColor: error,
-        side: BorderSide(color: error.withValues(alpha: 0.5)),
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      const SizedBox(height: 12),
+      DriverSection(
+        driver: trip.driver,
+        onTap: () => context.router.push(PublicProfileRoute(userId: trip.driver.id, tripId: trip.id)),
       ),
-      onPressed: loading ? null : onPressed,
-      child: loading
-          ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
-          : Text(label),
-    );
-  }
+      if (trip.vehicle != null) ...[
+        const SizedBox(height: 12),
+        VehicleSection(vehicle: trip.vehicle!, plateVisible: booking.status.contactVisible),
+      ],
+      const SizedBox(height: 12),
+      OutlinedButton.icon(
+        onPressed: () => context.router.push(
+          TripDetailsRoute(tripId: trip.id, pickup: booking.pickupOrder, dropoff: booking.dropoffOrder),
+        ),
+        icon: const Icon(Icons.info_outline_rounded),
+        label: Text(context.l10n.tripTitle),
+      ),
+    ],
+  );
+}
+
+/// Opens the review form, then reloads the booking to show it as reviewed.
+class _ReviewButton extends StatelessWidget {
+  const _ReviewButton({required this.booking, required this.trip, required this.aboutDriver});
+
+  final Booking booking;
+  final Trip trip;
+  final bool aboutDriver;
+
+  @override
+  Widget build(BuildContext context) => FilledButton.icon(
+    onPressed: () async {
+      await context.router.push(
+        LeaveReviewRoute(bookingId: booking.id, name: trip.driver.fullName, aboutDriver: aboutDriver),
+      );
+      if (context.mounted) await context.read<BookingDetailsCubit>().load();
+    },
+    icon: const Icon(Icons.star_rounded),
+    label: Text(context.l10n.bookingRate),
+  );
 }

@@ -51,6 +51,9 @@ abstract final class AppTheme {
   static const radius = 16.0;
   static const gap = 16.0;
 
+  /// Height of the full-width filled and outlined buttons.
+  static const buttonHeight = 54.0;
+
   static ThemeData light() => _build(
     ColorScheme.fromSeed(
       seedColor: AppColors.teal,
@@ -94,21 +97,8 @@ abstract final class AppTheme {
         margin: EdgeInsets.zero,
         shape: shape.copyWith(side: BorderSide(color: scheme.outlineVariant)),
       ),
-      filledButtonTheme: FilledButtonThemeData(
-        style: FilledButton.styleFrom(
-          minimumSize: const Size.fromHeight(54),
-          shape: shape,
-          textStyle: text.titleMedium,
-        ),
-      ),
-      outlinedButtonTheme: OutlinedButtonThemeData(
-        style: OutlinedButton.styleFrom(
-          minimumSize: const Size.fromHeight(54),
-          shape: shape,
-          side: BorderSide(color: scheme.outlineVariant),
-          textStyle: text.titleMedium,
-        ),
-      ),
+      filledButtonTheme: _filledButton(shape, text),
+      outlinedButtonTheme: _outlinedButton(scheme, shape, text),
       textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(textStyle: text.labelLarge)),
       inputDecorationTheme: _inputs(scheme),
       chipTheme: base.chipTheme.copyWith(
@@ -125,6 +115,24 @@ abstract final class AppTheme {
       extensions: [_statusColors(scheme)],
     );
   }
+
+  static FilledButtonThemeData _filledButton(OutlinedBorder shape, TextTheme text) => FilledButtonThemeData(
+    style: FilledButton.styleFrom(
+      minimumSize: const Size.fromHeight(buttonHeight),
+      shape: shape,
+      textStyle: text.titleMedium,
+    ),
+  );
+
+  static OutlinedButtonThemeData _outlinedButton(ColorScheme scheme, OutlinedBorder shape, TextTheme text) =>
+      OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size.fromHeight(buttonHeight),
+          shape: shape,
+          side: BorderSide(color: scheme.outlineVariant),
+          textStyle: text.titleMedium,
+        ),
+      );
 
   static AppBarTheme _appBar(ColorScheme scheme, TextTheme text, Color background) => AppBarTheme(
     backgroundColor: background,

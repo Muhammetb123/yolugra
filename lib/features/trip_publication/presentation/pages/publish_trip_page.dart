@@ -36,38 +36,44 @@ String issueText(AppLocalizations l, PublishIssue issue, {int? seats}) => switch
   PublishIssue.priceRange => l.validationPrice,
 };
 
+String _stepTitle(AppLocalizations l, PublishStep step) => switch (step) {
+  PublishStep.route => l.publishStepRoute,
+  PublishStep.schedule => l.publishStepSchedule,
+  PublishStep.vehicle => l.publishStepVehicle,
+  PublishStep.comfort => l.publishStepComfort,
+  PublishStep.price => l.publishStepPrice,
+  PublishStep.review => l.publishStepReview,
+};
+
 class _PublishView extends StatelessWidget {
   const _PublishView();
+
+  /// Shows issues and failures, sends an overlap back to the schedule, and opens the trip
+  /// once it is published.
+  static void _onState(BuildContext context, PublishTripState s) {
+    final l = context.l10n;
+    if (s.issue != null) showMessage(context, issueText(l, s.issue!, seats: s.maxSeats));
+    if (s.submitStatus == LoadStatus.failure && s.error != null) {
+      showError(context, s.error!);
+      // An overlap needs a different date or time.
+      if (s.error is AppException && (s.error as AppException).code == 'TRIP_OVERLAP') {
+        context.read<PublishTripCubit>().goTo(PublishStep.schedule);
+      }
+    }
+    if (s.submitStatus == LoadStatus.success && s.published != null) {
+      showMessage(context, l.publishSuccess);
+      final id = s.published!.id;
+      context.read<PublishTripCubit>().reset();
+      context.router.push(TripManageRoute(tripId: id));
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final titles = {
-      PublishStep.route: l.publishStepRoute,
-      PublishStep.schedule: l.publishStepSchedule,
-      PublishStep.vehicle: l.publishStepVehicle,
-      PublishStep.comfort: l.publishStepComfort,
-      PublishStep.price: l.publishStepPrice,
-      PublishStep.review: l.publishStepReview,
-    };
     return BlocConsumer<PublishTripCubit, PublishTripState>(
       listenWhen: (a, b) => a.issue != b.issue || a.submitStatus != b.submitStatus,
-      listener: (context, s) {
-        if (s.issue != null) showMessage(context, issueText(l, s.issue!, seats: s.maxSeats));
-        if (s.submitStatus == LoadStatus.failure && s.error != null) {
-          showError(context, s.error!);
-          // An overlap needs a different date or time.
-          if (s.error is AppException && (s.error as AppException).code == 'TRIP_OVERLAP') {
-            context.read<PublishTripCubit>().goTo(PublishStep.schedule);
-          }
-        }
-        if (s.submitStatus == LoadStatus.success && s.published != null) {
-          showMessage(context, l.publishSuccess);
-          final id = s.published!.id;
-          context.read<PublishTripCubit>().reset();
-          context.router.push(TripManageRoute(tripId: id));
-        }
-      },
+      listener: _onState,
       builder: (context, s) {
         final cubit = context.read<PublishTripCubit>();
         final index = PublishStep.values.indexOf(s.step);
@@ -83,7 +89,7 @@ class _PublishView extends StatelessWidget {
               title: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(titles[s.step]!),
+                  Text(_stepTitle(l, s.step)),
                   Text(
                     l.publishStepOf(index + 1, PublishStep.values.length),
                     style: Theme.of(context).textTheme.bodySmall,

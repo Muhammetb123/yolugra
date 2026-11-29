@@ -34,13 +34,14 @@ class BookingRequestTile extends StatelessWidget {
   final VoidCallback? onRate;
   final VoidCallback? onOpenPassenger;
 
+  bool get _hasActions => onAccept != null || onReject != null || onCancel != null || onRate != null;
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final lang = context.languageCode;
     final theme = Theme.of(context);
     final fmt = Formatters.of(context);
-    final p = booking.passenger;
     final from = trip.stops.elementAtOrNull(booking.pickupOrder)?.location.name(lang) ?? '';
     final to = trip.stops.elementAtOrNull(booking.dropoffOrder)?.location.name(lang) ?? '';
     return Card(
@@ -49,25 +50,7 @@ class BookingRequestTile extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            InkWell(
-              onTap: onOpenPassenger,
-              child: Row(
-                children: [
-                  UserAvatar(name: p.fullName, photoUrl: p.photoUrl),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(l.userName(p), style: theme.textTheme.titleMedium),
-                        if (!p.deleted) RatingBadge(average: p.ratingAvg, count: p.ratingCount, compact: true),
-                      ],
-                    ),
-                  ),
-                  BookingStatusChip(booking.status),
-                ],
-              ),
-            ),
+            _PassengerHeader(booking: booking, onTap: onOpenPassenger),
             const SizedBox(height: 12),
             Row(
               children: [
@@ -83,15 +66,7 @@ class BookingRequestTile extends StatelessWidget {
             ],
             if (booking.message?.isNotEmpty ?? false) ...[
               const SizedBox(height: 8),
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: theme.colorScheme.surfaceContainerHighest,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Text('“${booking.message}”'),
-              ),
+              _MessageBox(message: booking.message!),
             ],
             const SizedBox(height: 6),
             Text(
@@ -104,50 +79,110 @@ class BookingRequestTile extends StatelessWidget {
             ],
             if (busy)
               const Padding(padding: EdgeInsets.only(top: 12), child: LinearProgressIndicator())
-            else if (onAccept != null || onReject != null || onCancel != null || onRate != null) ...[
+            else if (_hasActions) ...[
               const SizedBox(height: 12),
-              Row(
-                children: [
-                  if (onReject != null)
-                    Expanded(
-                      child: OutlinedButton(
-                        style: OutlinedButton.styleFrom(minimumSize: const Size(0, 44)),
-                        onPressed: onReject,
-                        child: Text(l.manageReject),
-                      ),
-                    ),
-                  if (onReject != null && onAccept != null) const SizedBox(width: 12),
-                  if (onAccept != null)
-                    Expanded(
-                      child: FilledButton(
-                        style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
-                        onPressed: onAccept,
-                        child: Text(l.manageAccept),
-                      ),
-                    ),
-                  if (onCancel != null)
-                    Expanded(
-                      child: TextButton(
-                        style: TextButton.styleFrom(foregroundColor: theme.colorScheme.error),
-                        onPressed: onCancel,
-                        child: Text(l.manageCancelBooking),
-                      ),
-                    ),
-                  if (onRate != null)
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        style: OutlinedButton.styleFrom(minimumSize: const Size(0, 44)),
-                        onPressed: onRate,
-                        icon: const Icon(Icons.star_outline_rounded),
-                        label: Text(l.manageRatePassenger),
-                      ),
-                    ),
-                ],
-              ),
+              _RequestActions(tile: this),
             ],
           ],
         ),
       ),
+    );
+  }
+}
+
+/// The passenger's avatar, name, rating and the booking status; a tap opens the profile.
+class _PassengerHeader extends StatelessWidget {
+  const _PassengerHeader({required this.booking, this.onTap});
+
+  final Booking booking;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = booking.passenger;
+    return InkWell(
+      onTap: onTap,
+      child: Row(
+        children: [
+          UserAvatar(name: p.fullName, photoUrl: p.photoUrl),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(context.l10n.userName(p), style: Theme.of(context).textTheme.titleMedium),
+                if (!p.deleted) RatingBadge(average: p.ratingAvg, count: p.ratingCount, compact: true),
+              ],
+            ),
+          ),
+          BookingStatusChip(booking.status),
+        ],
+      ),
+    );
+  }
+}
+
+/// The passenger's message to the driver, quoted.
+class _MessageBox extends StatelessWidget {
+  const _MessageBox({required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: double.infinity,
+    padding: const EdgeInsets.all(10),
+    decoration: BoxDecoration(
+      color: Theme.of(context).colorScheme.surfaceContainerHighest,
+      borderRadius: BorderRadius.circular(12),
+    ),
+    child: Text('“$message”'),
+  );
+}
+
+/// The buttons the tile was given callbacks for: reject and accept, cancel, rate.
+class _RequestActions extends StatelessWidget {
+  const _RequestActions({required this.tile});
+
+  final BookingRequestTile tile;
+
+  static const _buttonSize = Size(0, 44);
+  static final _outlined = OutlinedButton.styleFrom(minimumSize: _buttonSize);
+  static final _filled = FilledButton.styleFrom(minimumSize: _buttonSize);
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final t = tile;
+    return Row(
+      children: [
+        if (t.onReject != null)
+          Expanded(
+            child: OutlinedButton(style: _outlined, onPressed: t.onReject, child: Text(l.manageReject)),
+          ),
+        if (t.onReject != null && t.onAccept != null) const SizedBox(width: 12),
+        if (t.onAccept != null)
+          Expanded(
+            child: FilledButton(style: _filled, onPressed: t.onAccept, child: Text(l.manageAccept)),
+          ),
+        if (t.onCancel != null)
+          Expanded(
+            child: TextButton(
+              style: TextButton.styleFrom(foregroundColor: Theme.of(context).colorScheme.error),
+              onPressed: t.onCancel,
+              child: Text(l.manageCancelBooking),
+            ),
+          ),
+        if (t.onRate != null)
+          Expanded(
+            child: OutlinedButton.icon(
+              style: _outlined,
+              onPressed: t.onRate,
+              icon: const Icon(Icons.star_outline_rounded),
+              label: Text(l.manageRatePassenger),
+            ),
+          ),
+      ],
     );
   }
 }

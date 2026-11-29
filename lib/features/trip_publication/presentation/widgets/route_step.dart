@@ -8,6 +8,10 @@ import '../../../trips/domain/trip.dart';
 import '../../../trips/presentation/widgets/trip_labels.dart';
 import '../bloc/publish_trip_cubit.dart';
 
+// Limits the backend enforces for a route.
+const _stopsMax = 8;
+const _meetingPointMax = 200;
+
 /// Step 1: departure, intermediate stops (reorderable) and destination.
 class RouteStep extends StatelessWidget {
   const RouteStep({super.key});
@@ -26,7 +30,7 @@ class RouteStep extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 8),
               child: OutlinedButton.icon(
-                onPressed: stops.length < 8 ? cubit.addStop : null,
+                onPressed: stops.length < _stopsMax ? cubit.addStop : null,
                 icon: const Icon(Icons.add_location_alt_outlined),
                 label: Text(l.publishAddStop),
               ),
@@ -68,75 +72,22 @@ class _StopEditorState extends State<_StopEditor> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final theme = Theme.of(context);
-    final lang = context.languageCode;
     final cubit = context.read<PublishTripCubit>();
     final i = widget.index;
-    final first = i == 0;
-    final last = i == widget.count - 1;
-    final title = first
-        ? l.publishDeparture
-        : last
-        ? l.publishDestination
-        : l.publishStop(i);
+    final intermediate = i != 0 && i != widget.count - 1;
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                Icon(
-                  first
-                      ? Icons.trip_origin_rounded
-                      : last
-                      ? Icons.place_rounded
-                      : Icons.more_vert_rounded,
-                  color: theme.colorScheme.primary,
-                ),
-                const SizedBox(width: 8),
-                Expanded(child: Text(title, style: theme.textTheme.titleSmall)),
-                if (!first && !last) ...[
-                  IconButton(
-                    tooltip: l.publishMoveUp,
-                    onPressed: i > 1 ? () => cubit.moveStop(i, -1) : null,
-                    icon: const Icon(Icons.arrow_upward_rounded),
-                  ),
-                  IconButton(
-                    tooltip: l.publishMoveDown,
-                    onPressed: i < widget.count - 2 ? () => cubit.moveStop(i, 1) : null,
-                    icon: const Icon(Icons.arrow_downward_rounded),
-                  ),
-                  IconButton(
-                    tooltip: l.publishRemoveStop,
-                    onPressed: () => cubit.removeStop(i),
-                    icon: const Icon(Icons.delete_outline_rounded),
-                  ),
-                ],
-              ],
-            ),
+            _StopHeader(index: i, count: widget.count),
             const SizedBox(height: 8),
-            InkWell(
-              borderRadius: BorderRadius.circular(12),
-              onTap: () async {
-                final loc = await pickLocation(context);
-                if (loc != null) cubit.setStopLocation(i, loc);
-              },
-              child: InputDecorator(
-                decoration: const InputDecoration(prefixIcon: Icon(Icons.location_city_rounded)),
-                child: Text(
-                  widget.stop.location?.name(lang) ?? l.publishChooseCity,
-                  style: widget.stop.location == null
-                      ? TextStyle(color: theme.colorScheme.onSurfaceVariant)
-                      : theme.textTheme.titleMedium,
-                ),
-              ),
-            ),
+            _CityField(index: i, stop: widget.stop),
             const SizedBox(height: 10),
             TextField(
               controller: _meeting,
-              maxLength: 200,
+              maxLength: _meetingPointMax,
               onChanged: (v) => cubit.setMeetingPoint(i, v),
               decoration: InputDecoration(
                 labelText: '${l.publishMeetingPoint} (${l.commonOptional.toLowerCase()})',
@@ -144,27 +95,123 @@ class _StopEditorState extends State<_StopEditor> {
                 counterText: '',
               ),
             ),
-            if (!first && !last) ...[
+            if (intermediate) ...[
               const SizedBox(height: 10),
-              Text(l.publishStopType, style: theme.textTheme.labelMedium),
-              const SizedBox(height: 6),
-              Wrap(
-                spacing: 8,
-                children: [
-                  for (final t in StopType.values)
-                    ChoiceChip(
-                      label: Text(l.stopType(t)),
-                      selected: widget.stop.type == t,
-                      onSelected: (_) => cubit.setStopType(i, t),
-                    ),
-                ],
-              ),
+              _StopTypeChoice(index: i, value: widget.stop.type),
               const SizedBox(height: 6),
               _StopTime(index: i, value: widget.stop.plannedAt),
             ],
           ],
         ),
       ),
+    );
+  }
+}
+
+/// The stop's role and icon; an intermediate stop also gets move and remove buttons.
+class _StopHeader extends StatelessWidget {
+  const _StopHeader({required this.index, required this.count});
+
+  final int index;
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final cubit = context.read<PublishTripCubit>();
+    final first = index == 0;
+    final last = index == count - 1;
+    final (title, icon) = first
+        ? (l.publishDeparture, Icons.trip_origin_rounded)
+        : last
+        ? (l.publishDestination, Icons.place_rounded)
+        : (l.publishStop(index), Icons.more_vert_rounded);
+    return Row(
+      children: [
+        Icon(icon, color: theme.colorScheme.primary),
+        const SizedBox(width: 8),
+        Expanded(child: Text(title, style: theme.textTheme.titleSmall)),
+        if (!first && !last) ...[
+          IconButton(
+            tooltip: l.publishMoveUp,
+            onPressed: index > 1 ? () => cubit.moveStop(index, -1) : null,
+            icon: const Icon(Icons.arrow_upward_rounded),
+          ),
+          IconButton(
+            tooltip: l.publishMoveDown,
+            onPressed: index < count - 2 ? () => cubit.moveStop(index, 1) : null,
+            icon: const Icon(Icons.arrow_downward_rounded),
+          ),
+          IconButton(
+            tooltip: l.publishRemoveStop,
+            onPressed: () => cubit.removeStop(index),
+            icon: const Icon(Icons.delete_outline_rounded),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+/// The stop's city; a tap opens the location picker.
+class _CityField extends StatelessWidget {
+  const _CityField({required this.index, required this.stop});
+
+  final int index;
+  final StopDraft stop;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final cubit = context.read<PublishTripCubit>();
+    return InkWell(
+      borderRadius: BorderRadius.circular(12),
+      onTap: () async {
+        final loc = await pickLocation(context);
+        if (loc != null) cubit.setStopLocation(index, loc);
+      },
+      child: InputDecorator(
+        decoration: const InputDecoration(prefixIcon: Icon(Icons.location_city_rounded)),
+        child: Text(
+          stop.location?.name(context.languageCode) ?? context.l10n.publishChooseCity,
+          style: stop.location == null
+              ? TextStyle(color: theme.colorScheme.onSurfaceVariant)
+              : theme.textTheme.titleMedium,
+        ),
+      ),
+    );
+  }
+}
+
+/// Whether passengers get on, off or both at an intermediate stop.
+class _StopTypeChoice extends StatelessWidget {
+  const _StopTypeChoice({required this.index, required this.value});
+
+  final int index;
+  final StopType value;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final cubit = context.read<PublishTripCubit>();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(l.publishStopType, style: Theme.of(context).textTheme.labelMedium),
+        const SizedBox(height: 6),
+        Wrap(
+          spacing: 8,
+          children: [
+            for (final t in StopType.values)
+              ChoiceChip(
+                label: Text(l.stopType(t)),
+                selected: value == t,
+                onSelected: (_) => cubit.setStopType(index, t),
+              ),
+          ],
+        ),
+      ],
     );
   }
 }

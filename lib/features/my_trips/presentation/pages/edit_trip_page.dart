@@ -1,11 +1,9 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../app/localization/l10n.dart';
 import '../../../../core/bloc/paged_cubit.dart';
-import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/app_buttons.dart';
 import '../../../../core/widgets/feedback.dart';
 import '../../../../core/widgets/section_card.dart';
@@ -13,6 +11,8 @@ import '../../../../init/dependency_injection.dart';
 import '../../../trips/domain/trip.dart';
 import '../../../trips/presentation/widgets/amenities_editor.dart';
 import '../bloc/trip_manage_cubit.dart';
+import '../widgets/edit_price_section.dart';
+import '../widgets/edit_schedule_section.dart';
 
 /// Edits what a driver may change after publishing. The route is fixed (bookings refer
 /// to its stops); the schedule can move only while nobody has asked for a seat.
@@ -32,8 +32,6 @@ class EditTripPage extends StatelessWidget {
 
 // Limits the backend enforces for a trip.
 const _seatsMax = 8;
-const _descriptionMax = 1000;
-const _conditionsMax = 500;
 const _meetingPointMax = 200;
 
 /// How far ahead a trip may depart, in days after today.
@@ -110,7 +108,6 @@ class _EditViewState extends State<_EditView> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final fmt = Formatters.of(context);
     final maxSeats = t.vehicle?.passengerSeats ?? _seatsMax;
     return BlocConsumer<EditTripCubit, EditTripState>(
       listener: (context, s) {
@@ -126,24 +123,7 @@ class _EditViewState extends State<_EditView> {
         body: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            SectionCard(
-              title: l.publishStepSchedule,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    enabled: !_scheduleLocked,
-                    leading: const Icon(Icons.event_rounded),
-                    title: Text('${fmt.fullDate(_departs)}, ${fmt.time(_departs)}'),
-                    trailing: const Icon(Icons.edit_calendar_rounded),
-                    onTap: _pickDeparture,
-                  ),
-                  if (_scheduleLocked)
-                    InfoRow(icon: Icons.lock_outline_rounded, text: l.editTripScheduleLocked, muted: true),
-                ],
-              ),
-            ),
+            EditScheduleSection(departs: _departs, locked: _scheduleLocked, onPick: _pickDeparture),
             const SizedBox(height: 12),
             SectionCard(
               title: l.tripMeetingPoint,
@@ -161,42 +141,12 @@ class _EditViewState extends State<_EditView> {
               ),
             ),
             const SizedBox(height: 12),
-            SectionCard(
-              title: l.publishStepPrice,
-              child: Column(
-                children: [
-                  TextField(
-                    controller: _price,
-                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                    inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))],
-                    decoration: InputDecoration(
-                      labelText: l.publishPrice,
-                      helperText: l.publishPriceHint,
-                      suffixText: 'TMT',
-                    ),
-                  ),
-                  SwitchListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(l.publishNegotiable),
-                    value: _negotiable,
-                    onChanged: (v) => setState(() => _negotiable = v),
-                  ),
-                  TextField(
-                    controller: _description,
-                    maxLength: _descriptionMax,
-                    maxLines: 4,
-                    minLines: 2,
-                    decoration: InputDecoration(labelText: l.publishDescription),
-                  ),
-                  TextField(
-                    controller: _conditions,
-                    maxLength: _conditionsMax,
-                    maxLines: 3,
-                    minLines: 1,
-                    decoration: InputDecoration(labelText: l.publishConditions),
-                  ),
-                ],
-              ),
+            EditPriceSection(
+              price: _price,
+              negotiable: _negotiable,
+              onNegotiableChanged: (v) => setState(() => _negotiable = v),
+              description: _description,
+              conditions: _conditions,
             ),
             const SizedBox(height: 12),
             SectionCard(
