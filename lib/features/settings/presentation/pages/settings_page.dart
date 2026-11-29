@@ -10,6 +10,7 @@ import '../../../../core/widgets/section_card.dart';
 import '../../../../init/dependency_injection.dart';
 import '../../../authentication/presentation/bloc/auth_bloc.dart';
 import '../../../profile/domain/profile.dart';
+import '../bloc/news_setting_cubit.dart';
 import '../bloc/settings_cubit.dart';
 import '../widgets/language_switcher.dart';
 import '../widgets/server_address_dialog.dart';
@@ -52,7 +53,7 @@ class SettingsPage extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12),
-          const _NewsSwitch(),
+          BlocProvider(create: (_) => NewsSettingCubit(sl<ProfileRepository>())..load(), child: const _NewsSwitch()),
           if (ServerAddress.editable) ...[
             const SizedBox(height: 12),
             Card(
@@ -86,55 +87,24 @@ class SettingsPage extends StatelessWidget {
   }
 }
 
-/// News and offers from the team. The choice is stored on the account, so it follows
-/// the user to another phone. Booking and trip notifications are not affected.
-class _NewsSwitch extends StatefulWidget {
+/// News and offers from the team, as a switch.
+class _NewsSwitch extends StatelessWidget {
   const _NewsSwitch();
-
-  @override
-  State<_NewsSwitch> createState() => _NewsSwitchState();
-}
-
-class _NewsSwitchState extends State<_NewsSwitch> {
-  final _profiles = sl<ProfileRepository>();
-  bool? _on;
-  bool _saving = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _profiles.me().then((p) {
-      if (mounted) setState(() => _on = p.newsPush);
-    }, onError: (_) {});
-  }
-
-  Future<void> _set(bool on) async {
-    final before = _on;
-    setState(() {
-      _on = on;
-      _saving = true;
-    });
-    try {
-      await _profiles.update(newsPush: on);
-    } catch (e) {
-      if (!mounted) return;
-      setState(() => _on = before);
-      showError(context, e);
-    } finally {
-      if (mounted) setState(() => _saving = false);
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    return Card(
-      child: SwitchListTile(
-        secondary: const Icon(Icons.campaign_outlined),
-        title: Text(l.settingsNews),
-        subtitle: Text(l.settingsNewsHint),
-        value: _on ?? true,
-        onChanged: _on == null || _saving ? null : _set,
+    return BlocConsumer<NewsSettingCubit, NewsSettingState>(
+      listenWhen: (a, b) => b.error != null && a.error != b.error,
+      listener: (context, s) => showError(context, s.error!),
+      builder: (context, s) => Card(
+        child: SwitchListTile(
+          secondary: const Icon(Icons.campaign_outlined),
+          title: Text(l.settingsNews),
+          subtitle: Text(l.settingsNewsHint),
+          value: s.on ?? true,
+          onChanged: s.on == null || s.saving ? null : context.read<NewsSettingCubit>().set,
+        ),
       ),
     );
   }
