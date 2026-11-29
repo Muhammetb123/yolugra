@@ -124,22 +124,7 @@ class PushService {
     // A push that cold-started the app is handled once, before the permission prompt.
     if (!_initialChecked) {
       _initialChecked = true;
-      try {
-        final initial = await fm.getInitialMessage();
-        if (initial != null) _opened.add(PushPayload.fromMessage(initial));
-      } catch (e) {
-        debugPrint('Initial push unavailable: $e');
-      }
-      // A banner the app showed itself, tapped after the app was closed.
-      if (_localReady) {
-        try {
-          final launch = await _local.getNotificationAppLaunchDetails();
-          final response = launch?.notificationResponse;
-          if (launch?.didNotificationLaunchApp == true && response != null) _onLocalTap(response);
-        } catch (e) {
-          debugPrint('Local notification launch details unavailable: $e');
-        }
-      }
+      await _openLaunchPush(fm);
     }
 
     try {
@@ -154,6 +139,24 @@ class PushService {
     } catch (e) {
       // No Google Play services, no network: the next start retries.
       debugPrint('Push registration failed: $e');
+    }
+  }
+
+  /// Opens the push, or the banner the app showed itself, that launched the app.
+  Future<void> _openLaunchPush(FirebaseMessaging fm) async {
+    try {
+      final initial = await fm.getInitialMessage();
+      if (initial != null) _opened.add(PushPayload.fromMessage(initial));
+    } catch (e) {
+      debugPrint('Initial push unavailable: $e');
+    }
+    if (!_localReady) return;
+    try {
+      final launch = await _local.getNotificationAppLaunchDetails();
+      final response = launch?.notificationResponse;
+      if (launch?.didNotificationLaunchApp == true && response != null) _onLocalTap(response);
+    } catch (e) {
+      debugPrint('Local notification launch details unavailable: $e');
     }
   }
 

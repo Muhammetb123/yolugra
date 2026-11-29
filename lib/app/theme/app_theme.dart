@@ -84,15 +84,9 @@ abstract final class AppTheme {
   static ThemeData _build(ColorScheme scheme, {required Color scaffold}) {
     final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(radius));
     final base = ThemeData(useMaterial3: true, colorScheme: scheme, scaffoldBackgroundColor: scaffold);
-    final text = base.textTheme.apply(bodyColor: scheme.onSurface, displayColor: scheme.onSurface);
+    final text = _text(base.textTheme.apply(bodyColor: scheme.onSurface, displayColor: scheme.onSurface));
     return base.copyWith(
-      textTheme: text.copyWith(
-        headlineMedium: text.headlineMedium?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.5),
-        headlineSmall: text.headlineSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.3),
-        titleLarge: text.titleLarge?.copyWith(fontWeight: FontWeight.w700),
-        titleMedium: text.titleMedium?.copyWith(fontWeight: FontWeight.w700),
-        labelLarge: text.labelLarge?.copyWith(fontWeight: FontWeight.w700),
-      ),
+      textTheme: text,
       appBarTheme: AppBarTheme(
         backgroundColor: scaffold,
         foregroundColor: scheme.onSurface,
@@ -108,11 +102,7 @@ abstract final class AppTheme {
         shape: shape.copyWith(side: BorderSide(color: scheme.outlineVariant)),
       ),
       filledButtonTheme: FilledButtonThemeData(
-        style: FilledButton.styleFrom(
-          minimumSize: const Size.fromHeight(54),
-          shape: shape,
-          textStyle: text.titleMedium,
-        ),
+        style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(54), shape: shape, textStyle: text.titleMedium),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
@@ -123,14 +113,7 @@ abstract final class AppTheme {
         ),
       ),
       textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(textStyle: text.labelLarge)),
-      inputDecorationTheme: InputDecorationTheme(
-        filled: true,
-        fillColor: scheme.surface,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(radius), borderSide: BorderSide(color: scheme.outlineVariant)),
-        enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(radius), borderSide: BorderSide(color: scheme.outlineVariant)),
-        focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(radius), borderSide: BorderSide(color: scheme.primary, width: 2)),
-      ),
+      inputDecorationTheme: _inputs(scheme),
       chipTheme: base.chipTheme.copyWith(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         side: BorderSide(color: scheme.outlineVariant),
@@ -146,14 +129,37 @@ abstract final class AppTheme {
       ),
       snackBarTheme: SnackBarThemeData(behavior: SnackBarBehavior.floating, shape: shape),
       dividerTheme: DividerThemeData(color: scheme.outlineVariant, space: 1),
-      extensions: [
-        StatusColors(
-          pending: AppColors.saffron,
-          positive: AppColors.success,
-          negative: AppColors.danger,
-          neutral: scheme.onSurfaceVariant,
-        ),
-      ],
+      extensions: [_statusColors(scheme)],
     );
   }
+
+  static TextTheme _text(TextTheme t) => t.copyWith(
+        headlineMedium: t.headlineMedium?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.5),
+        headlineSmall: t.headlineSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.3),
+        titleLarge: t.titleLarge?.copyWith(fontWeight: FontWeight.w700),
+        titleMedium: t.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+        labelLarge: t.labelLarge?.copyWith(fontWeight: FontWeight.w700),
+      );
+
+  static InputDecorationTheme _inputs(ColorScheme scheme) {
+    OutlineInputBorder border(Color color, [double width = 1]) => OutlineInputBorder(
+          borderRadius: BorderRadius.circular(radius),
+          borderSide: BorderSide(color: color, width: width),
+        );
+    return InputDecorationTheme(
+      filled: true,
+      fillColor: scheme.surface,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+      border: border(scheme.outlineVariant),
+      enabledBorder: border(scheme.outlineVariant),
+      focusedBorder: border(scheme.primary, 2),
+    );
+  }
+
+  static StatusColors _statusColors(ColorScheme scheme) => StatusColors(
+        pending: AppColors.saffron,
+        positive: AppColors.success,
+        negative: AppColors.danger,
+        neutral: scheme.onSurfaceVariant,
+      );
 }

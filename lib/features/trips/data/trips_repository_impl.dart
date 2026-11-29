@@ -31,21 +31,39 @@ Map<String, String> amenitiesToJson(Amenities a) => {
       'conversation': wire(a.conversation),
     };
 
+TripStop _stopFromJson(Map<String, dynamic> s) => TripStop(
+      order: s['order'] as int,
+      location: locationFromJson(s['location'] as Map<String, dynamic>),
+      meetingPoint: s['meeting_point'] as String?,
+      plannedAt: parseTime(s['planned_at']),
+      type: fromWire(StopType.values, s['stop_type'], StopType.both),
+    );
+
+SegmentMatch? _matchFromJson(Map<String, dynamic>? m) => m == null
+    ? null
+    : SegmentMatch(
+        pickupOrder: m['pickup_order'] as int,
+        dropoffOrder: m['dropoff_order'] as int,
+        freeSeats: m['free_seats'] as int,
+      );
+
+TripViewer? _viewerFromJson(Map<String, dynamic>? v) => v == null
+    ? null
+    : TripViewer(
+        isDriver: v['is_driver'] as bool? ?? false,
+        bookingId: v['booking_id'] as String?,
+        bookingStatus: v['booking_status'] == null
+            ? null
+            : fromWire(BookingStatus.values, v['booking_status'], BookingStatus.pending),
+      );
+
 Trip tripFromJson(Map<String, dynamic> j) {
-  final viewer = j['viewer'] as Map<String, dynamic>?;
-  final match = j['match'] as Map<String, dynamic>?;
   return Trip(
     id: j['id'] as String,
     status: fromWire(TripStatus.values, j['status'], TripStatus.active),
     driver: userSummaryFromJson(j['driver'] as Map<String, dynamic>),
     vehicle: j['vehicle'] == null ? null : vehicleFromJson(j['vehicle'] as Map<String, dynamic>),
-    stops: (j['stops'] as List).cast<Map<String, dynamic>>().map((s) => TripStop(
-          order: s['order'] as int,
-          location: locationFromJson(s['location'] as Map<String, dynamic>),
-          meetingPoint: s['meeting_point'] as String?,
-          plannedAt: parseTime(s['planned_at']),
-          type: fromWire(StopType.values, s['stop_type'], StopType.both),
-        )).toList(),
+    stops: (j['stops'] as List).cast<Map<String, dynamic>>().map(_stopFromJson).toList(),
     departsAt: DateTime.parse(j['departs_at'] as String),
     arrivesAt: DateTime.parse(j['arrives_at'] as String),
     seatsTotal: j['seats_total'] as int,
@@ -56,22 +74,8 @@ Trip tripFromJson(Map<String, dynamic> j) {
     description: j['description'] as String?,
     conditions: j['conditions'] as String?,
     amenities: amenitiesFromJson(j['amenities'] as Map<String, dynamic>?),
-    match: match == null
-        ? null
-        : SegmentMatch(
-            pickupOrder: match['pickup_order'] as int,
-            dropoffOrder: match['dropoff_order'] as int,
-            freeSeats: match['free_seats'] as int,
-          ),
-    viewer: viewer == null
-        ? null
-        : TripViewer(
-            isDriver: viewer['is_driver'] as bool? ?? false,
-            bookingId: viewer['booking_id'] as String?,
-            bookingStatus: viewer['booking_status'] == null
-                ? null
-                : fromWire(BookingStatus.values, viewer['booking_status'], BookingStatus.pending),
-          ),
+    match: _matchFromJson(j['match'] as Map<String, dynamic>?),
+    viewer: _viewerFromJson(j['viewer'] as Map<String, dynamic>?),
     pendingRequests: j['pending_requests'] as int?,
     approvedSeats: j['approved_seats'] as int?,
   );
