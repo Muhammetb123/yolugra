@@ -152,9 +152,7 @@ find lib -name '*.dart' ! -name '*.g.dart' ! -name '*.gr.dart' ! -path '*/genera
 
 ### Known violations (updated 2026-11-30)
 
-The layer, `sl`, size and function-length checks above pass, with one exception:
+The layer, `sl`, size and function-length checks above pass.
 
-- **Over 300 lines:** `app/localization/tk_localizations.dart` (341): Turkmen date and Material strings,
-  data rather than logic; split per delegate when touched.
 - **Presentation-only features** `home`, `my_trips`, `trip_details`, `trip_publication`, `trip_search` use the
   `trips` and `bookings` domains; that is allowed by the rules above.
