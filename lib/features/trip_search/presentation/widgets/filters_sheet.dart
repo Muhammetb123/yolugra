@@ -57,25 +57,27 @@ class _FiltersSheetState extends State<_FiltersSheet> {
                   }), child: Text(l.filterReset)),
                 ]),
                 heading(l.searchSort),
-                Wrap(spacing: 8, runSpacing: 8, children: [
-                  for (final (s, label) in [
+                _Choices<SearchSort>(
+                  options: [
                     (SearchSort.departure, l.sortDeparture),
                     (SearchSort.priceAsc, l.sortPriceAsc),
                     (SearchSort.priceDesc, l.sortPriceDesc),
                     (SearchSort.rating, l.sortRating),
-                  ])
-                    ChoiceChip(label: Text(label), selected: _q.sort == s, onSelected: (_) => setState(() => _q = _q.copyWith(sort: s))),
-                ]),
+                  ],
+                  selected: _q.sort,
+                  onSelected: (s) => setState(() => _q = _q.copyWith(sort: s)),
+                ),
                 heading(l.filterDepartureTime),
-                Wrap(spacing: 8, runSpacing: 8, children: [
-                  for (final (w, label) in [
+                _Choices<TimeWindow>(
+                  options: [
                     (TimeWindow.any, l.filterTimeAny),
                     (TimeWindow.morning, l.filterTimeMorning),
                     (TimeWindow.afternoon, l.filterTimeAfternoon),
                     (TimeWindow.evening, l.filterTimeEvening),
-                  ])
-                    ChoiceChip(label: Text(label), selected: _q.timeWindow == w, onSelected: (_) => setState(() => _q = _q.copyWith(timeWindow: w))),
-                ]),
+                  ],
+                  selected: _q.timeWindow,
+                  onSelected: (w) => setState(() => _q = _q.copyWith(timeWindow: w)),
+                ),
                 heading(l.filterPriceMax),
                 TextField(
                   controller: _price,
@@ -84,24 +86,16 @@ class _FiltersSheetState extends State<_FiltersSheet> {
                   onChanged: (v) => _q = _q.copyWith(priceMax: () => double.tryParse(v)),
                 ),
                 heading(l.filterComfort),
-                SwitchListTile(contentPadding: EdgeInsets.zero, title: Text(l.amenityAirConditioning), value: _q.airConditioning,
-                    onChanged: (v) => setState(() => _q = _q.copyWith(airConditioning: v))),
-                SwitchListTile(contentPadding: EdgeInsets.zero, title: Text(l.petsAllowed), value: _q.petsAllowed,
-                    onChanged: (v) => setState(() => _q = _q.copyWith(petsAllowed: v))),
-                SwitchListTile(contentPadding: EdgeInsets.zero, title: Text(l.smokingProhibited), value: _q.noSmoking,
-                    onChanged: (v) => setState(() => _q = _q.copyWith(noSmoking: v))),
-                SwitchListTile(contentPadding: EdgeInsets.zero, title: Text(l.childSeatYes), value: _q.childSeat,
-                    onChanged: (v) => setState(() => _q = _q.copyWith(childSeat: v))),
-                SwitchListTile(contentPadding: EdgeInsets.zero, title: Text(l.filterMinRating), value: _q.topRated,
-                    onChanged: (v) => setState(() => _q = _q.copyWith(topRated: v))),
+                _ComfortSwitches(query: _q, onChanged: (q) => setState(() => _q = q)),
                 heading(l.filterLuggage),
-                Wrap(spacing: 8, runSpacing: 8, children: [
-                  ChoiceChip(label: Text(l.filterAny), selected: _q.minLuggage == null,
-                      onSelected: (_) => setState(() => _q = _q.copyWith(minLuggage: () => null))),
-                  for (final s in [LuggageSize.small, LuggageSize.medium, LuggageSize.large])
-                    ChoiceChip(label: Text(l.luggage(s)), selected: _q.minLuggage == s,
-                        onSelected: (_) => setState(() => _q = _q.copyWith(minLuggage: () => s))),
-                ]),
+                _Choices<LuggageSize?>(
+                  options: [
+                    (null, l.filterAny),
+                    for (final s in [LuggageSize.small, LuggageSize.medium, LuggageSize.large]) (s, l.luggage(s)),
+                  ],
+                  selected: _q.minLuggage,
+                  onSelected: (s) => setState(() => _q = _q.copyWith(minLuggage: () => s)),
+                ),
                 const SizedBox(height: 24),
               ],
             ),
@@ -116,5 +110,50 @@ class _FiltersSheetState extends State<_FiltersSheet> {
         ],
       ),
     );
+  }
+}
+
+/// One choice among labelled options, as chips.
+class _Choices<T> extends StatelessWidget {
+  const _Choices({required this.options, required this.selected, required this.onSelected});
+
+  final List<(T, String)> options;
+  final T selected;
+  final ValueChanged<T> onSelected;
+
+  @override
+  Widget build(BuildContext context) => Wrap(spacing: 8, runSpacing: 8, children: [
+        for (final (value, label) in options)
+          ChoiceChip(label: Text(label), selected: selected == value, onSelected: (_) => onSelected(value)),
+      ]);
+}
+
+/// The comfort filters, each a switch.
+class _ComfortSwitches extends StatelessWidget {
+  const _ComfortSwitches({required this.query, required this.onChanged});
+
+  final SearchQuery query;
+  final ValueChanged<SearchQuery> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final q = query;
+    final switches = <(String, bool, SearchQuery Function(bool))>[
+      (l.amenityAirConditioning, q.airConditioning, (v) => q.copyWith(airConditioning: v)),
+      (l.petsAllowed, q.petsAllowed, (v) => q.copyWith(petsAllowed: v)),
+      (l.smokingProhibited, q.noSmoking, (v) => q.copyWith(noSmoking: v)),
+      (l.childSeatYes, q.childSeat, (v) => q.copyWith(childSeat: v)),
+      (l.filterMinRating, q.topRated, (v) => q.copyWith(topRated: v)),
+    ];
+    return Column(children: [
+      for (final (title, value, apply) in switches)
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(title),
+          value: value,
+          onChanged: (v) => onChanged(apply(v)),
+        ),
+    ]);
   }
 }
