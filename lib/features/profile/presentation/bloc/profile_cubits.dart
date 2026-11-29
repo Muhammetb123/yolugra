@@ -35,6 +35,16 @@ class ProfileFormCubit extends Cubit<ProfileFormState> {
     }
   }
 
+  /// The account as the backend has it now (counts and rating change as trips complete),
+  /// or null when it cannot be loaded; the cached profile then stays on screen.
+  Future<Profile?> fresh() async {
+    try {
+      return await _repo.me();
+    } catch (_) {
+      return null;
+    }
+  }
+
   Future<Profile?> setPhoto(String path) => _photo(() => _repo.uploadPhoto(path));
 
   Future<Profile?> removePhoto() => _photo(_repo.removePhoto);

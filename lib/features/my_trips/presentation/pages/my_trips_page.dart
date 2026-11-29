@@ -42,9 +42,11 @@ class _DriverTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final repo = sl<TripsRepository>();
     return BlocProvider<PagedCubit<Trip>>(
-      create: (_) => PagedCubit<Trip>((p) => repo.mine(scope, page: p))..refresh(),
+      create: (_) {
+        final repo = sl<TripsRepository>();
+        return PagedCubit<Trip>((p) => repo.mine(scope, page: p))..refresh();
+      },
       child: PagedListView<Trip>(
         empty: EmptyState(
           icon: Icons.directions_car_outlined,
@@ -79,9 +81,11 @@ class _PassengerTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final repo = sl<BookingsRepository>();
     return BlocProvider<PagedCubit<Booking>>(
-      create: (_) => PagedCubit<Booking>((p) => repo.mine(scope, page: p))..refresh(),
+      create: (_) {
+        final repo = sl<BookingsRepository>();
+        return PagedCubit<Booking>((p) => repo.mine(scope, page: p))..refresh();
+      },
       child: PagedListView<Booking>(
         empty: EmptyState(
           icon: Icons.event_seat_outlined,

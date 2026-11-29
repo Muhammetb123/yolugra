@@ -38,12 +38,8 @@ class _ProfileViewState extends State<_ProfileView> {
 
   /// Counts and rating change as trips complete, so the tab reloads the profile.
   Future<void> _refresh() async {
-    try {
-      final p = await sl<ProfileRepository>().me();
-      if (mounted) context.read<AuthBloc>().add(AuthProfileChanged(p));
-    } catch (_) {
-      // The cached profile stays on screen.
-    }
+    final p = await context.read<ProfileFormCubit>().fresh();
+    if (p != null && mounted) context.read<AuthBloc>().add(AuthProfileChanged(p));
   }
 
   Future<void> _photo(Profile profile) async {
