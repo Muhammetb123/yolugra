@@ -20,7 +20,7 @@ flutter build appbundle --release --dart-define=API_BASE_URL=https://api.yolugra
 
 The build number (after `+` in `pubspec.yaml`) is the Android versionCode and the number the backend's update
 policy compares (`X-App-Build`); raise it for every store upload. Without `API_BASE_URL` the app points at
-`127.0.0.1:8081`.
+`https://api.yolugra.tech`.
 
 Gradle downloads from `plugins.gradle.org`, Maven Central and Google Maven. On a network where they resolve to
 `127.0.0.1` or time out, the build fails while resolving plugins; fix the VPN first and stop old daemons

@@ -1,17 +1,9 @@
 /// Build-time configuration. The defaults are the production server and site; a local
 /// backend needs `flutter run --dart-define=API_BASE_URL=http://127.0.0.1:8081` (with
-/// `adb reverse tcp:8081 tcp:8081`) or the server address dialog of a debug build.
+/// `adb reverse tcp:8081 tcp:8081`).
 abstract final class AppConfig {
-  static const buildApiBaseUrl = String.fromEnvironment('API_BASE_URL', defaultValue: 'https://api.yolugra.tech');
-
-  static String _apiBaseUrl = buildApiBaseUrl;
-
-  /// The backend address in use. It equals [buildApiBaseUrl] unless a debug or profile
-  /// build was pointed elsewhere on the device (see ServerAddress).
-  static String get apiBaseUrl => _apiBaseUrl;
-
-  /// Only ServerAddress calls this.
-  static void useApiBaseUrl(String url) => _apiBaseUrl = url;
+  /// The backend address, fixed at build time.
+  static const apiBaseUrl = String.fromEnvironment('API_BASE_URL', defaultValue: 'https://api.yolugra.tech');
 
   /// The public site with the privacy policy and the terms of use, without a trailing
   /// slash. `--dart-define=WEBSITE_URL=` (empty) hides the links to it.

@@ -1488,33 +1488,4 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get filterAny => 'Любой';
-
-  @override
-  String get serverTitle => 'Адрес сервера';
-
-  @override
-  String get serverHint => 'Например, 192.168.1.10:8081';
-
-  @override
-  String get serverNote => 'Только в тестовых сборках. Укажите адрес компьютера в той же Wi-Fi сети.';
-
-  @override
-  String get serverCheck => 'Проверить связь';
-
-  @override
-  String get serverReachable => 'Сервер отвечает';
-
-  @override
-  String serverUnreachable(String url) {
-    return 'Нет ответа от $url. Проверьте адрес, Wi-Fi и брандмауэр компьютера.';
-  }
-
-  @override
-  String get serverInvalid => 'Введите адрес вида 192.168.1.10:8081';
-
-  @override
-  String get serverReset => 'По умолчанию';
-
-  @override
-  String get serverSaved => 'Адрес сервера сохранён';
 }

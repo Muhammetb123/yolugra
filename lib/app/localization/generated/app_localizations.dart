@@ -2780,60 +2780,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Any'**
   String get filterAny;
-
-  /// No description provided for @serverTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Server address'**
-  String get serverTitle;
-
-  /// No description provided for @serverHint.
-  ///
-  /// In en, this message translates to:
-  /// **'For example 192.168.1.10:8081'**
-  String get serverHint;
-
-  /// No description provided for @serverNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Test builds only. Enter the computer’s address in the same Wi-Fi network.'**
-  String get serverNote;
-
-  /// No description provided for @serverCheck.
-  ///
-  /// In en, this message translates to:
-  /// **'Check connection'**
-  String get serverCheck;
-
-  /// No description provided for @serverReachable.
-  ///
-  /// In en, this message translates to:
-  /// **'The server answers'**
-  String get serverReachable;
-
-  /// No description provided for @serverUnreachable.
-  ///
-  /// In en, this message translates to:
-  /// **'No answer from {url}. Check the address, the Wi-Fi network and the computer’s firewall.'**
-  String serverUnreachable(String url);
-
-  /// No description provided for @serverInvalid.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter an address like 192.168.1.10:8081'**
-  String get serverInvalid;
-
-  /// No description provided for @serverReset.
-  ///
-  /// In en, this message translates to:
-  /// **'Default'**
-  String get serverReset;
-
-  /// No description provided for @serverSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'Server address saved'**
-  String get serverSaved;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

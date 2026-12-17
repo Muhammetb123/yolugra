@@ -447,14 +447,5 @@
   "legalPrivacy": "Gizlinlik syýasaty",
   "authLegalNote": "Dowam etmek bilen siz ulanyş şertlerini we gizlinlik syýasatyny kabul edýärsiňiz.",
   "linkOpenError": "Baglanyşygy açyp bolmady",
-  "filterAny": "Islendik",
-  "serverTitle": "Serweriň salgysy",
-  "serverHint": "Mysal üçin 192.168.1.10:8081",
-  "serverNote": "Diňe synag gurnamalarynda. Şol bir Wi-Fi ulgamyndaky kompýuteriň salgysyny giriziň.",
-  "serverCheck": "Baglanyşygy barla",
-  "serverReachable": "Serwer jogap berýär",
-  "serverUnreachable": "{url} jogap bermeýär. Salgyny, Wi-Fi ulgamyny we kompýuteriň goragyny (firewall) barlaň.",
-  "serverInvalid": "192.168.1.10:8081 görnüşinde salgy giriziň",
-  "serverReset": "Başlangyç",
-  "serverSaved": "Serweriň salgysy ýatda saklandy"
+  "filterAny": "Islendik"
 }

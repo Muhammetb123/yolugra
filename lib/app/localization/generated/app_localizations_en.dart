@@ -1463,33 +1463,4 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get filterAny => 'Any';
-
-  @override
-  String get serverTitle => 'Server address';
-
-  @override
-  String get serverHint => 'For example 192.168.1.10:8081';
-
-  @override
-  String get serverNote => 'Test builds only. Enter the computer’s address in the same Wi-Fi network.';
-
-  @override
-  String get serverCheck => 'Check connection';
-
-  @override
-  String get serverReachable => 'The server answers';
-
-  @override
-  String serverUnreachable(String url) {
-    return 'No answer from $url. Check the address, the Wi-Fi network and the computer’s firewall.';
-  }
-
-  @override
-  String get serverInvalid => 'Enter an address like 192.168.1.10:8081';
-
-  @override
-  String get serverReset => 'Default';
-
-  @override
-  String get serverSaved => 'Server address saved';
 }

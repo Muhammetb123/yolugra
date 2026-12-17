@@ -1448,33 +1448,4 @@ class AppLocalizationsTk extends AppLocalizations {
 
   @override
   String get filterAny => 'Islendik';
-
-  @override
-  String get serverTitle => 'Serweriň salgysy';
-
-  @override
-  String get serverHint => 'Mysal üçin 192.168.1.10:8081';
-
-  @override
-  String get serverNote => 'Diňe synag gurnamalarynda. Şol bir Wi-Fi ulgamyndaky kompýuteriň salgysyny giriziň.';
-
-  @override
-  String get serverCheck => 'Baglanyşygy barla';
-
-  @override
-  String get serverReachable => 'Serwer jogap berýär';
-
-  @override
-  String serverUnreachable(String url) {
-    return '$url jogap bermeýär. Salgyny, Wi-Fi ulgamyny we kompýuteriň goragyny (firewall) barlaň.';
-  }
-
-  @override
-  String get serverInvalid => '192.168.1.10:8081 görnüşinde salgy giriziň';
-
-  @override
-  String get serverReset => 'Başlangyç';
-
-  @override
-  String get serverSaved => 'Serweriň salgysy ýatda saklandy';
 }

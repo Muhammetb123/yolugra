@@ -8,7 +8,6 @@ import '../app/router/app_router.dart';
 import '../app/router/auth_guard.dart';
 import '../core/config/app_build.dart';
 import '../core/config/app_config.dart';
-import '../core/config/server_address.dart';
 import '../core/network/api_client.dart';
 import '../core/storage/session_storage.dart';
 import '../features/app_update/data/app_update_repository_impl.dart';
@@ -50,8 +49,6 @@ Future<void> configureDependencies({bool pushAvailable = false}) async {
   final build = await AppBuild.load();
 
   sl
-    // First: it sets the backend address every later request uses.
-    ..registerSingleton<ServerAddress>(ServerAddress(prefs))
     ..registerSingleton<SettingsRepository>(SettingsRepositoryImpl(prefs))
     ..registerSingleton<SettingsCubit>(SettingsCubit(sl(), device: PlatformDispatcher.instance.locale))
     ..registerSingleton<SessionStorage>(SessionStorage(const FlutterSecureStorage()))

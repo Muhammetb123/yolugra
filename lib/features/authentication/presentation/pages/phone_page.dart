@@ -6,14 +6,12 @@ import '../../../../app/localization/l10n.dart';
 import '../../../../app/router/app_router.dart';
 import '../../../../core/bloc/paged_cubit.dart';
 import '../../../../core/config/app_config.dart';
-import '../../../../core/config/server_address.dart';
 import '../../../../core/errors/app_exception.dart';
 import '../../../../core/errors/error_text.dart';
 import '../../../../core/widgets/app_buttons.dart';
 import '../../../../core/widgets/legal_links.dart';
 import '../../../../init/dependency_injection.dart';
 import '../../../settings/presentation/widgets/language_switcher.dart';
-import '../../../settings/presentation/widgets/server_address_dialog.dart';
 import '../bloc/login_cubits.dart';
 import '../widgets/auth_widgets.dart';
 
@@ -48,18 +46,7 @@ class _PhoneViewState extends State<_PhoneView> {
     final l = context.l10n;
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(
-        actions: [
-          if (ServerAddress.editable)
-            IconButton(
-              tooltip: l.serverTitle,
-              onPressed: () => showServerAddressDialog(context),
-              icon: const Icon(Icons.dns_outlined),
-            ),
-          const LanguageSwitcher(),
-          const SizedBox(width: 8),
-        ],
-      ),
+      appBar: AppBar(actions: [const LanguageSwitcher(), const SizedBox(width: 8)]),
       body: BlocConsumer<PhoneCubit, PhoneState>(
         listener: (context, state) {
           if (state.status == LoadStatus.success && state.phone != null) {

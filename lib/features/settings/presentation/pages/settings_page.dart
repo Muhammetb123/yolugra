@@ -3,17 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../app/localization/l10n.dart';
-import '../../../../core/config/server_address.dart';
 import '../../../../core/widgets/feedback.dart';
 import '../../../../core/widgets/legal_links.dart';
 import '../../../../core/widgets/section_card.dart';
 import '../../../../init/dependency_injection.dart';
-import '../../../authentication/presentation/bloc/auth_bloc.dart';
 import '../../../profile/domain/profile.dart';
 import '../bloc/news_setting_cubit.dart';
 import '../bloc/settings_cubit.dart';
 import '../widgets/language_switcher.dart';
-import '../widgets/server_address_dialog.dart';
 
 @RoutePage()
 class SettingsPage extends StatelessWidget {
@@ -56,23 +53,6 @@ class SettingsPage extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           BlocProvider(create: (_) => NewsSettingCubit(sl<ProfileRepository>())..load(), child: const _NewsSwitch()),
-          if (ServerAddress.editable) ...[
-            const SizedBox(height: 12),
-            Card(
-              child: ListTile(
-                leading: const Icon(Icons.dns_outlined),
-                title: Text(l.serverTitle),
-                subtitle: Text(sl<ServerAddress>().current),
-                trailing: const Icon(Icons.edit_outlined),
-                onTap: () async {
-                  // The session belongs to the previous server, so a new address signs out.
-                  if (await showServerAddressDialog(context) && context.mounted) {
-                    context.read<AuthBloc>().add(const AuthLogoutRequested());
-                  }
-                },
-              ),
-            ),
-          ],
           const SizedBox(height: 12),
           SectionCard(
             title: l.settingsAbout,

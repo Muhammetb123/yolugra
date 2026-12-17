@@ -724,21 +724,5 @@
   "legalPrivacy": "Privacy policy",
   "authLegalNote": "By continuing you accept the terms of use and the privacy policy.",
   "linkOpenError": "Could not open the link",
-  "filterAny": "Any",
-  "serverTitle": "Server address",
-  "serverHint": "For example 192.168.1.10:8081",
-  "serverNote": "Test builds only. Enter the computer’s address in the same Wi-Fi network.",
-  "serverCheck": "Check connection",
-  "serverReachable": "The server answers",
-  "serverUnreachable": "No answer from {url}. Check the address, the Wi-Fi network and the computer’s firewall.",
-  "serverInvalid": "Enter an address like 192.168.1.10:8081",
-  "serverReset": "Default",
-  "serverSaved": "Server address saved",
-  "@serverUnreachable": {
-    "placeholders": {
-      "url": {
-        "type": "String"
-      }
-    }
-  }
+  "filterAny": "Any"
 }
