@@ -79,11 +79,16 @@ final class AuthRestoreFailed extends AuthState {
   List<Object?> get props => [error];
 }
 
+/// How long the splash stays at least, so its road photo is seen even when the session restores at once.
+const minimumSplashTime = Duration(milliseconds: 1500);
+
 /// The app-wide session state. Screens read the signed-in profile from here.
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   /// [beforeLogout] runs while the session is still valid, for clean-up calls that need it.
-  AuthBloc(this._repo, {Future<void> Function()? beforeLogout})
+  /// [minimumStartTime] is the least time [AuthStarted] takes before it settles; the splash shows meanwhile.
+  AuthBloc(this._repo, {Future<void> Function()? beforeLogout, Duration minimumStartTime = Duration.zero})
     : _beforeLogout = beforeLogout,
+      _minimumStartTime = minimumStartTime,
       super(const AuthUnknown()) {
     on<AuthStarted>(_onStarted);
     on<AuthSignedIn>((e, emit) => emit(AuthAuthenticated(e.profile)));
@@ -101,6 +106,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
   final AuthRepository _repo;
   final Future<void> Function()? _beforeLogout;
+  final Duration _minimumStartTime;
   late final StreamSubscription<void> _expired;
 
   Profile? get profile => switch (state) {
@@ -110,10 +116,14 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
   Future<void> _onStarted(AuthStarted e, Emitter<AuthState> emit) async {
     emit(const AuthUnknown());
+    // Started before the restore, so the two overlap and a slow network adds no extra wait.
+    final splashShown = Future<void>.delayed(_minimumStartTime);
     try {
       final profile = await _repo.restore();
+      await splashShown;
       emit(profile == null ? const AuthUnauthenticated() : AuthAuthenticated(profile));
     } catch (err) {
+      await splashShown;
       emit(AuthRestoreFailed(err));
     }
   }

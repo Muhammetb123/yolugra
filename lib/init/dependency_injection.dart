@@ -71,7 +71,9 @@ Future<void> configureDependencies({bool pushAvailable = false}) async {
     ..registerLazySingleton<ModerationRepository>(() => ModerationRepositoryImpl(sl()))
     ..registerSingleton<PushService>(PushService(sl(), available: pushAvailable))
     // The device leaves push delivery while the session can still authorize that call.
-    ..registerSingleton<AuthBloc>(AuthBloc(sl(), beforeLogout: () => sl<PushService>().disable()))
+    ..registerSingleton<AuthBloc>(
+      AuthBloc(sl(), beforeLogout: () => sl<PushService>().disable(), minimumStartTime: minimumSplashTime),
+    )
     ..registerSingleton<LocationsCubit>(LocationsCubit(sl()))
     ..registerSingleton<UnreadCubit>(UnreadCubit(sl(), interval: AppConfig.notificationPollInterval))
     ..registerSingleton<AppRouter>(AppRouter(authGuard: AuthGuard(sl())));

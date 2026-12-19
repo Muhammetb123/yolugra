@@ -87,6 +87,16 @@ void main() {
       expect: () => [const AuthUnknown(), const AuthUnauthenticated()],
     );
 
+    test('keeps the splash for the minimum time even when the session restores at once', () async {
+      when(() => repo.restore()).thenAnswer((_) async => profile);
+      final bloc = AuthBloc(repo, minimumStartTime: const Duration(milliseconds: 300))..add(const AuthStarted());
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+      expect(bloc.state, const AuthUnknown());
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+      expect(bloc.state, AuthAuthenticated(profile));
+      await bloc.close();
+    });
+
     blocTest<AuthBloc, AuthState>(
       'a new user must complete the profile',
       build: () => AuthBloc(repo),
