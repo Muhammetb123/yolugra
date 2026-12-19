@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../app/localization/l10n.dart';
@@ -7,6 +8,10 @@ import '../../../../app/router/app_router.dart';
 import '../../../../core/errors/error_text.dart';
 import '../bloc/auth_bloc.dart';
 import '../widgets/auth_widgets.dart';
+import '../widgets/splash_background.dart';
+
+/// Keeps white text readable where a photo has a bright sky.
+const _textShadow = [Shadow(color: Color(0x80000000), blurRadius: 8)];
 
 /// Shown while the stored session is checked. Navigation away is driven by AuthBloc.
 @RoutePage()
@@ -41,35 +46,77 @@ class _SplashPageState extends State<SplashPage> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    return Scaffold(
-      body: Center(
-        child: BlocBuilder<AuthBloc, AuthState>(
-          builder: (context, state) => Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const AppLogo(size: 88),
-              const SizedBox(height: 20),
-              Text(l.appName, style: Theme.of(context).textTheme.headlineMedium),
-              const SizedBox(height: 4),
-              Text(l.appTagline, style: Theme.of(context).textTheme.bodyMedium),
-              const SizedBox(height: 32),
-              if (state is AuthRestoreFailed) ...[
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 32),
-                  child: Text(errorText(l, state.error), textAlign: TextAlign.center),
+    final text = Theme.of(context).textTheme;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Scaffold(
+        backgroundColor: Colors.black,
+        body: Stack(
+          fit: StackFit.expand,
+          children: [
+            const SplashBackground(),
+            SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(32, 72, 32, 40),
+                child: Column(
+                  children: [
+                    const AppLogo(size: 96),
+                    const SizedBox(height: 20),
+                    Text(
+                      l.appName,
+                      style: text.headlineLarge?.copyWith(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w700,
+                        shadows: _textShadow,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      l.appTagline,
+                      style: text.titleMedium?.copyWith(color: Colors.white, shadows: _textShadow),
+                      textAlign: TextAlign.center,
+                    ),
+                    const Spacer(),
+                    const _SplashStatus(),
+                  ],
                 ),
-                const SizedBox(height: 12),
-                TextButton.icon(
-                  onPressed: () => context.read<AuthBloc>().add(const AuthStarted()),
-                  icon: const Icon(Icons.refresh_rounded),
-                  label: Text(l.commonRetry),
-                ),
-              ] else
-                const CircularProgressIndicator(),
-            ],
-          ),
+              ),
+            ),
+          ],
         ),
       ),
+    );
+  }
+}
+
+/// A spinner while the session is checked, or the error with a retry button.
+class _SplashStatus extends StatelessWidget {
+  const _SplashStatus();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return BlocBuilder<AuthBloc, AuthState>(
+      builder: (context, state) {
+        if (state is! AuthRestoreFailed) return const CircularProgressIndicator(color: Colors.white);
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              errorText(l, state.error),
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Colors.white),
+            ),
+            const SizedBox(height: 12),
+            TextButton.icon(
+              style: TextButton.styleFrom(foregroundColor: Colors.white),
+              onPressed: () => context.read<AuthBloc>().add(const AuthStarted()),
+              icon: const Icon(Icons.refresh_rounded),
+              label: Text(l.commonRetry),
+            ),
+          ],
+        );
+      },
     );
   }
 }
