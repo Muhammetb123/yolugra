@@ -21,6 +21,14 @@ class Formatters {
 
   String monthYear(DateTime t) => DateFormat.yMMMM(lang).format(t.toLocal());
 
+  /// Short weekday with a capital letter: "Пн", "Mon".
+  String weekdayShort(DateTime t) => _capitalized(DateFormat.E(lang).format(t.toLocal()));
+
+  /// Short stand-alone month: "янв", "Jan".
+  String monthShort(DateTime t) => DateFormat.LLL(lang).format(t.toLocal());
+
+  static String _capitalized(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
+
   /// "Today", "Tomorrow" or a short date.
   String relativeDay(DateTime t, {DateTime? now}) {
     final local = t.toLocal();

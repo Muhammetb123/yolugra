@@ -6,6 +6,7 @@ import '../../../../app/localization/l10n.dart';
 import '../../../../core/bloc/paged_cubit.dart';
 import '../../../../core/widgets/app_buttons.dart';
 import '../../../../core/widgets/feedback.dart';
+import '../../../../core/widgets/counter_field.dart';
 import '../../../../core/widgets/section_card.dart';
 import '../../../../init/dependency_injection.dart';
 import '../../../trips/domain/trip.dart';

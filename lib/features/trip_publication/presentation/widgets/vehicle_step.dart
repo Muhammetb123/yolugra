@@ -5,7 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../app/localization/l10n.dart';
 import '../../../../app/router/app_router.dart';
 import '../../../../core/bloc/paged_cubit.dart';
-import '../../../../core/widgets/feedback.dart';
+import '../../../../core/widgets/counter_field.dart';
 import '../../../../core/widgets/section_card.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../vehicle/domain/vehicle.dart';

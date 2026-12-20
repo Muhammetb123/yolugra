@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../app/localization/l10n.dart';
 import '../../../../core/utils/formatters.dart';
-import '../../../../core/widgets/feedback.dart';
+import '../../../../core/widgets/counter_field.dart';
 import '../../../locations/domain/location.dart';
 import '../../../locations/presentation/widgets/location_picker.dart';
 import '../../../trips/domain/trip.dart';

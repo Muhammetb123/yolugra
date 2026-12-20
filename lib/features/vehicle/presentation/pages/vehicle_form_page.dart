@@ -7,6 +7,7 @@ import '../../../../app/localization/l10n.dart';
 import '../../../../core/bloc/paged_cubit.dart';
 import '../../../../core/widgets/app_buttons.dart';
 import '../../../../core/widgets/feedback.dart';
+import '../../../../core/widgets/counter_field.dart';
 import '../../../../init/dependency_injection.dart';
 import '../../domain/vehicle.dart';
 import '../bloc/vehicle_cubits.dart';
