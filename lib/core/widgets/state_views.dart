@@ -11,9 +11,12 @@ class LoadingView extends StatelessWidget {
 }
 
 class EmptyState extends StatelessWidget {
-  const EmptyState({super.key, required this.icon, required this.title, this.subtitle, this.action});
+  const EmptyState({super.key, required this.icon, required this.title, this.subtitle, this.action, this.illustration});
 
   final IconData icon;
+
+  /// A picture shown instead of [icon] in its circle.
+  final Widget? illustration;
   final String title;
   final String? subtitle;
   final Widget? action;
@@ -27,11 +30,12 @@ class EmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(color: theme.colorScheme.primaryContainer, shape: BoxShape.circle),
-              child: Icon(icon, size: 36, color: theme.colorScheme.primary),
-            ),
+            illustration ??
+                Container(
+                  padding: const EdgeInsets.all(20),
+                  decoration: BoxDecoration(color: theme.colorScheme.primaryContainer, shape: BoxShape.circle),
+                  child: Icon(icon, size: 36, color: theme.colorScheme.primary),
+                ),
             const SizedBox(height: 20),
             Text(title, style: theme.textTheme.titleMedium, textAlign: TextAlign.center),
             if (subtitle != null) ...[
