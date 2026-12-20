@@ -1,14 +1,18 @@
 import 'package:flutter/material.dart';
 
 import '../../../../app/localization/l10n.dart';
+import '../../../../app/theme/app_theme.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/rating.dart';
+import '../../../../core/widgets/ticket_card.dart';
 import '../../../../core/widgets/user_avatar.dart';
 import '../../../profile/presentation/widgets/user_labels.dart';
 import '../../domain/trip.dart';
+import 'ticket_journey.dart';
 import 'trip_labels.dart';
 
-/// A trip in a list: time, matched route part, price, seats, driver and car.
+/// A trip in a list, as a ticket: the day, times and matched route part joined by the road, and the price
+/// (or the trip's status for its driver); below the tear line the driver, car and free seats.
 class TripCard extends StatelessWidget {
   const TripCard({super.key, required this.trip, required this.onTap, this.showStatus = false, this.footer});
 
@@ -30,83 +34,40 @@ class TripCard extends StatelessWidget {
     final arrive = dropoff.plannedAt ?? trip.arrivesAt;
     final free = trip.match?.freeSeats ?? trip.freeSeats(from, to);
     final amenities = l.amenityLines(trip.amenities).take(3);
+    final duration = fmt.duration(arrive.difference(depart));
 
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Text(
-                    fmt.relativeDay(depart),
-                    style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.primary),
-                  ),
-                  const Spacer(),
-                  if (showStatus)
-                    TripStatusChip(trip.status)
-                  else
-                    Text(fmt.price(trip.price), style: theme.textTheme.titleLarge),
-                ],
-              ),
-              const SizedBox(height: 10),
-              _Leg(time: fmt.time(depart), place: pickup.location.name(lang), strong: true),
-              Padding(
-                padding: const EdgeInsets.only(left: 58),
-                child: Text(
-                  trip.stops.length > 2 && to - from > 1
-                      ? '· · ·  ${fmt.duration(arrive.difference(depart))}'
-                      : fmt.duration(arrive.difference(depart)),
-                  style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+    return TicketCard(
+      onTap: onTap,
+      top: TicketJourney(
+        day: fmt.relativeDay(depart),
+        departTime: fmt.time(depart),
+        arriveTime: '≈${fmt.time(arrive)}',
+        from: pickup.location.name(lang),
+        to: dropoff.location.name(lang),
+        duration: trip.stops.length > 2 && to - from > 1 ? '· · ·  $duration' : duration,
+        trailing: showStatus
+            ? TripStatusChip(trip.status)
+            : Text(
+                fmt.price(trip.price),
+                style: theme.textTheme.titleLarge?.copyWith(
+                  color: theme.colorScheme.primary,
+                  fontWeight: FontWeight.w800,
                 ),
               ),
-              _Leg(time: '≈${fmt.time(arrive)}', place: dropoff.location.name(lang)),
-              const SizedBox(height: 12),
-              const Divider(),
-              const SizedBox(height: 12),
-              _DriverRow(trip: trip, free: free),
-              if (amenities.isNotEmpty) ...[const SizedBox(height: 10), _AmenityLine(items: amenities.toList())],
-              if (footer != null) ...[const SizedBox(height: 12), footer!],
-            ],
-          ),
-        ),
+      ),
+      bottom: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _DriverRow(trip: trip, free: free),
+          if (amenities.isNotEmpty) ...[const SizedBox(height: 10), _AmenityLine(items: amenities.toList())],
+          if (footer != null) ...[const SizedBox(height: 12), footer!],
+        ],
       ),
     );
   }
 }
 
-class _Leg extends StatelessWidget {
-  const _Leg({required this.time, required this.place, this.strong = false});
-
-  final String time;
-  final String place;
-  final bool strong;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Row(
-      children: [
-        SizedBox(width: 58, child: Text(time, style: theme.textTheme.titleMedium)),
-        Expanded(
-          child: Text(
-            place,
-            style: strong
-                ? theme.textTheme.titleMedium
-                : theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
-            overflow: TextOverflow.ellipsis,
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-/// The driver with rating, and the free seats with the car.
+/// The driver with rating and car, and the free seats.
 class _DriverRow extends StatelessWidget {
   const _DriverRow({required this.trip, required this.free});
 
@@ -118,6 +79,7 @@ class _DriverRow extends StatelessWidget {
     final theme = Theme.of(context);
     final l = context.l10n;
     final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
+    final vehicle = trip.vehicle;
     return Row(
       children: [
         UserAvatar(name: trip.driver.fullName, photoUrl: trip.driver.photoUrl, radius: 20),
@@ -129,22 +91,40 @@ class _DriverRow extends StatelessWidget {
               Text(l.userName(trip.driver), style: theme.textTheme.titleSmall, overflow: TextOverflow.ellipsis),
               if (!trip.driver.deleted)
                 RatingBadge(average: trip.driver.ratingAvg, count: trip.driver.ratingCount, compact: true),
+              if (vehicle != null)
+                Text('${vehicle.title} · ${vehicle.color}', style: muted, overflow: TextOverflow.ellipsis),
             ],
           ),
         ),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            Text(
-              l.seatsLeft(free),
-              style: theme.textTheme.labelLarge?.copyWith(
-                color: free > 0 ? theme.colorScheme.primary : theme.colorScheme.error,
-              ),
-            ),
-            if (trip.vehicle != null) Text('${trip.vehicle!.title} · ${trip.vehicle!.color}', style: muted),
-          ],
-        ),
+        const SizedBox(width: 8),
+        _SeatsPill(free: free),
       ],
+    );
+  }
+}
+
+/// Free seats: amber when one is left, red when none, soft blue otherwise.
+class _SeatsPill extends StatelessWidget {
+  const _SeatsPill({required this.free});
+
+  final int free;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final scheme = Theme.of(context).colorScheme;
+    final (background, foreground, text) = switch (free) {
+      0 => (scheme.errorContainer, scheme.onErrorContainer, l.seatsLeft(0)),
+      1 => (AppColors.amber, AppColors.ink, l.seatsLeft(1)),
+      _ => (scheme.primaryContainer, scheme.onPrimaryContainer, l.seatsCount(free)),
+    };
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      decoration: BoxDecoration(color: background, borderRadius: BorderRadius.circular(14)),
+      child: Text(
+        text,
+        style: Theme.of(context).textTheme.labelMedium?.copyWith(color: foreground, fontWeight: FontWeight.w700),
+      ),
     );
   }
 }

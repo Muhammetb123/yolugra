@@ -390,6 +390,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sortRating => 'Best rated drivers';
 
   @override
+  String get sortShortDeparture => 'Earliest';
+
+  @override
+  String get sortShortPriceAsc => 'Cheapest';
+
+  @override
+  String get sortShortRating => 'Top rated';
+
+  @override
   String get filterPriceMax => 'Maximum price per seat';
 
   @override

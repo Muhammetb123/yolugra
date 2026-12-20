@@ -41,9 +41,9 @@ void main() {
 
   testWidgets('the trip card speaks each app language', (tester) async {
     final expected = {
-      const Locale('tk'): ('Aşgabat', '150 manat', '4 boş orun'),
-      const Locale('ru'): ('Ашхабад', '150 ман.', 'Осталось 4 места'),
-      const Locale('en'): ('Ashgabat', '150 TMT', '4 seats left'),
+      const Locale('tk'): ('Aşgabat', '150 manat', '4 orun'),
+      const Locale('ru'): ('Ашхабад', '150 ман.', '4 места'),
+      const Locale('en'): ('Ashgabat', '150 TMT', '4 seats'),
     };
     for (final MapEntry(key: locale, value: (city, price, seats)) in expected.entries) {
       await tester.pumpWidget(
@@ -56,6 +56,22 @@ void main() {
       expect(find.text(city), findsOneWidget, reason: '$locale');
       expect(find.text(price), findsOneWidget, reason: '$locale');
       expect(find.text(seats), findsOneWidget, reason: '$locale');
+    }
+  });
+
+  testWidgets('the trip card warns when one seat is left and when none are', (tester) async {
+    for (final (free, text) in [(1, 'Осталось 1 место'), (0, 'Нет свободных мест')]) {
+      await tester.pumpWidget(
+        app(
+          TripCard(
+            trip: sampleTrip(free: [free, free]),
+            onTap: () {},
+          ),
+          locale: const Locale('ru'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text(text), findsOneWidget);
     }
   });
 

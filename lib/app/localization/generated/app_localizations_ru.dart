@@ -391,6 +391,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get sortRating => 'Лучший рейтинг водителя';
 
   @override
+  String get sortShortDeparture => 'Раньше';
+
+  @override
+  String get sortShortPriceAsc => 'Дешевле';
+
+  @override
+  String get sortShortRating => 'Рейтинг';
+
+  @override
   String get filterPriceMax => 'Максимальная цена за место';
 
   @override

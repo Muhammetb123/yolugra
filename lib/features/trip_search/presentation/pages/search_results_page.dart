@@ -4,8 +4,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../app/localization/l10n.dart';
 import '../../../../app/router/app_router.dart';
+import '../../../../app/theme/app_theme.dart';
 import '../../../../core/bloc/paged_cubit.dart';
 import '../../../../core/utils/formatters.dart';
+import '../../../../core/widgets/brand_header.dart';
+import '../../../../core/widgets/header_icon_button.dart';
+import '../../../../core/widgets/segmented_tabs.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../../init/dependency_injection.dart';
 import '../../../trips/domain/trip.dart';
@@ -35,60 +39,110 @@ class _ResultsView extends StatelessWidget {
     final l = context.l10n;
     return BlocBuilder<TripSearchBloc, TripSearchState>(
       builder: (context, state) {
-        final q = state.query;
         final bloc = context.read<TripSearchBloc>();
-        final subtitle = [
-          q.date == null ? l.homeAnyDate : Formatters.of(context).relativeDay(q.date!),
-          l.passengersCount(q.seats),
-        ].join(' · ');
         return Scaffold(
-          appBar: AppBar(
-            title: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(routeTitle(context, q.from, q.to), overflow: TextOverflow.ellipsis),
-                Text(subtitle, style: Theme.of(context).textTheme.bodySmall),
-              ],
-            ),
-            actions: [
-              Badge(
-                isLabelVisible: q.activeFilters > 0,
-                label: Text('${q.activeFilters}'),
-                child: IconButton(
-                  tooltip: l.searchFilters,
-                  icon: const Icon(Icons.tune_rounded),
-                  onPressed: () async {
-                    final next = await showFiltersSheet(context, q);
-                    if (next != null) bloc.add(TripSearchRequested(next));
+          body: Column(
+            children: [
+              _ResultsHeader(query: state.query),
+              Expanded(
+                child: RefreshIndicator(
+                  onRefresh: () async => bloc.add(const TripSearchRefreshed()),
+                  child: switch (state.status) {
+                    LoadStatus.initial || LoadStatus.loading => const LoadingView(),
+                    LoadStatus.failure => ErrorView(
+                      error: state.error!,
+                      onRetry: () => bloc.add(const TripSearchRefreshed()),
+                    ),
+                    LoadStatus.success when state.trips.isEmpty => ListView(
+                      children: [
+                        const SizedBox(height: 80),
+                        EmptyState(
+                          icon: Icons.search_off_rounded,
+                          title: l.searchEmptyTitle,
+                          subtitle: l.searchEmptySubtitle,
+                        ),
+                      ],
+                    ),
+                    LoadStatus.success => _ResultsList(state: state),
                   },
                 ),
               ),
-              const SizedBox(width: 8),
             ],
-          ),
-          body: RefreshIndicator(
-            onRefresh: () async => bloc.add(const TripSearchRefreshed()),
-            child: switch (state.status) {
-              LoadStatus.initial || LoadStatus.loading => const LoadingView(),
-              LoadStatus.failure => ErrorView(
-                error: state.error!,
-                onRetry: () => bloc.add(const TripSearchRefreshed()),
-              ),
-              LoadStatus.success when state.trips.isEmpty => ListView(
-                children: [
-                  const SizedBox(height: 80),
-                  EmptyState(
-                    icon: Icons.search_off_rounded,
-                    title: l.searchEmptyTitle,
-                    subtitle: l.searchEmptySubtitle,
-                  ),
-                ],
-              ),
-              LoadStatus.success => _ResultsList(state: state),
-            },
           ),
         );
       },
+    );
+  }
+}
+
+/// The sorts offered as one-tap segments; the rest stay in the filters sheet.
+const _quickSorts = [SearchSort.departure, SearchSort.priceAsc, SearchSort.rating];
+
+/// The route and the day on the blue header, with back, filters and the sort segments.
+class _ResultsHeader extends StatelessWidget {
+  const _ResultsHeader({required this.query});
+
+  final SearchQuery query;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final bloc = context.read<TripSearchBloc>();
+    final subtitle = [
+      query.date == null ? l.homeAnyDate : Formatters.of(context).relativeDay(query.date!),
+      l.passengersCount(query.seats),
+    ].join(' · ');
+    return BrandHeader(
+      child: Builder(
+        builder: (context) => Column(
+          children: [
+            Row(
+              children: [
+                HeaderIconButton(
+                  tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                  icon: const Icon(Icons.arrow_back_rounded),
+                  onPressed: () => context.router.maybePop(),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        routeTitle(context, query.from, query.to),
+                        style: Theme.of(context).textTheme.titleMedium,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      Text(subtitle, style: Theme.of(context).textTheme.bodySmall),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 12),
+                HeaderIconButton(
+                  tooltip: l.searchFilters,
+                  icon: Badge(
+                    isLabelVisible: query.activeFilters > 0,
+                    backgroundColor: AppColors.amber,
+                    textColor: AppColors.ink,
+                    label: Text('${query.activeFilters}'),
+                    child: const Icon(Icons.tune_rounded),
+                  ),
+                  onPressed: () async {
+                    final next = await showFiltersSheet(context, query);
+                    if (next != null) bloc.add(TripSearchRequested(next));
+                  },
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            SegmentedTabs(
+              labels: [l.sortShortDeparture, l.sortShortPriceAsc, l.sortShortRating],
+              selected: _quickSorts.indexOf(query.sort),
+              onSelected: (i) => bloc.add(TripSearchRequested(query.copyWith(sort: _quickSorts[i]))),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

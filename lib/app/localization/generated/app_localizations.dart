@@ -831,6 +831,24 @@ abstract class AppLocalizations {
   /// **'Best rated drivers'**
   String get sortRating;
 
+  /// Short label of the departure sort, one segment of three on the results header.
+  ///
+  /// In en, this message translates to:
+  /// **'Earliest'**
+  String get sortShortDeparture;
+
+  /// No description provided for @sortShortPriceAsc.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheapest'**
+  String get sortShortPriceAsc;
+
+  /// No description provided for @sortShortRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Top rated'**
+  String get sortShortRating;
+
   /// No description provided for @filterPriceMax.
   ///
   /// In en, this message translates to:

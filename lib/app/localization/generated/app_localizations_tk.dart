@@ -391,6 +391,15 @@ class AppLocalizationsTk extends AppLocalizations {
   String get sortRating => 'Iň gowy bahaly sürüjiler';
 
   @override
+  String get sortShortDeparture => 'Irräk';
+
+  @override
+  String get sortShortPriceAsc => 'Arzanrak';
+
+  @override
+  String get sortShortRating => 'Reýting';
+
+  @override
   String get filterPriceMax => 'Bir orun üçin iň ýokary baha';
 
   @override
