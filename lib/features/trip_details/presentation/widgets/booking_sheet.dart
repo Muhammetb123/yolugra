@@ -4,14 +4,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../app/localization/l10n.dart';
 import '../../../../core/bloc/paged_cubit.dart';
 import '../../../../core/utils/formatters.dart';
-import '../../../../core/widgets/app_buttons.dart';
 import '../../../../core/errors/error_text.dart';
-import '../../../../core/widgets/counter_field.dart';
+import '../../../../core/widgets/price_button.dart';
 import '../../../../init/dependency_injection.dart';
 import '../../../bookings/domain/booking.dart';
 import '../../../trips/domain/trip.dart';
 import '../../../trips/presentation/widgets/trip_labels.dart';
 import '../bloc/trip_details_cubits.dart';
+import 'seat_picker.dart';
 
 /// The seat request form. Resolves to the created booking.
 Future<Booking?> showBookingSheet(BuildContext context, Trip trip, {int? seats, int? pickup, int? dropoff}) =>
@@ -60,14 +60,8 @@ class _BookingSheet extends StatelessWidget {
                   color: free > 0 ? theme.colorScheme.primary : theme.colorScheme.error,
                 ),
               ),
-              const SizedBox(height: 8),
-              CounterField(
-                label: l.bookSeats,
-                value: s.seats,
-                min: 1,
-                max: free < 1 ? 1 : free,
-                onChanged: cubit.setSeats,
-              ),
+              const SizedBox(height: 10),
+              SeatPicker(free: free, selected: s.seats, onSelected: cubit.setSeats),
               const SizedBox(height: 16),
               _LuggageChoice(selected: s.luggage),
               const SizedBox(height: 16),
@@ -81,11 +75,6 @@ class _BookingSheet extends StatelessWidget {
                   hintText: l.bookMessageHint,
                 ),
               ),
-              if (trip.price != null)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: Text(l.bookTotal(fmt.price(trip.price! * s.seats)), style: theme.textTheme.titleMedium),
-                ),
               if (s.status == LoadStatus.failure && s.error != null)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 12),
@@ -93,8 +82,9 @@ class _BookingSheet extends StatelessWidget {
                 ),
               Text(l.bookNote, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
               const SizedBox(height: 16),
-              PrimaryButton(
+              PriceButton(
                 label: l.bookSubmit,
+                price: trip.price == null ? null : fmt.price(trip.price! * s.seats),
                 loading: s.status == LoadStatus.loading,
                 onPressed: free >= s.seats && s.validSegment ? cubit.submit : null,
               ),

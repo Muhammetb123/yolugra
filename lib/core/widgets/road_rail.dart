@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/theme/app_theme.dart';
+import 'road_pin.dart';
 
 /// The route drawn as a road, the motif of the Ýolugra mark: a blue strip with white centre dashes, a ring
 /// where it starts and an amber pin where it ends. Vertical between a departure and an arrival stacked above
@@ -16,7 +17,6 @@ class RoadRail extends StatelessWidget {
   /// Whether a ring marks the start; a horizontal road between two labelled places leaves it out.
   final bool showStart;
 
-  static const _pinSize = Size(18, 22);
   static const _ringSize = 14.0;
 
   @override
@@ -27,15 +27,15 @@ class RoadRail extends StatelessWidget {
         child: axis == Axis.vertical ? SizedBox(width: thickness) : SizedBox(height: thickness),
       ),
     );
-    final pin = CustomPaint(size: _pinSize, painter: _PinPainter());
+    const pin = RoadPin();
     final children = [if (showStart) const _Ring(size: _ringSize), road, pin];
     return axis == Axis.vertical
         ? SizedBox(
-            width: _pinSize.width,
+            width: RoadPin.size.width,
             child: Column(children: children),
           )
         : SizedBox(
-            height: _pinSize.height,
+            height: RoadPin.size.height,
             child: Row(children: children),
           );
   }
@@ -90,25 +90,4 @@ class _RoadPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_RoadPainter old) => old.axis != axis || old.color != color;
-}
-
-/// The amber location pin with a white hole, tip at the bottom centre.
-class _PinPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final w = size.width;
-    final h = size.height;
-    final r = w / 2;
-    final path = Path()
-      ..moveTo(w / 2, h)
-      ..cubicTo(w * 0.2, h * 0.72, 0, h * 0.55, 0, r)
-      ..arcToPoint(Offset(w, r), radius: Radius.circular(r))
-      ..cubicTo(w, h * 0.55, w * 0.8, h * 0.72, w / 2, h)
-      ..close();
-    canvas.drawPath(path, Paint()..color = AppColors.amber);
-    canvas.drawCircle(Offset(w / 2, r), r * 0.36, Paint()..color = Colors.white);
-  }
-
-  @override
-  bool shouldRepaint(_PinPainter old) => false;
 }

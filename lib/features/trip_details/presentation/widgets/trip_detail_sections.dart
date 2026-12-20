@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../../app/localization/l10n.dart';
 import '../../../../core/config/app_config.dart';
-import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/rating.dart';
 import '../../../../core/widgets/section_card.dart';
 import '../../../../core/widgets/user_avatar.dart';
@@ -12,53 +11,6 @@ import '../../../trips/domain/trip.dart';
 import '../../../trips/presentation/widgets/trip_labels.dart';
 import '../../../vehicle/domain/vehicle.dart';
 import '../../../vehicle/presentation/widgets/vehicle_labels.dart';
-
-class PriceSection extends StatelessWidget {
-  const PriceSection({super.key, required this.trip, required this.segment});
-
-  final Trip trip;
-  final (int, int) segment;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l10n;
-    final theme = Theme.of(context);
-    final free = trip.freeSeats(segment.$1, segment.$2);
-    return SectionCard(
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(Formatters.of(context).price(trip.price), style: theme.textTheme.headlineSmall),
-                Text(
-                  trip.priceNegotiable ? '${l.tripPerSeat} · ${l.tripNegotiable}' : l.tripPerSeat,
-                  style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-                ),
-              ],
-            ),
-          ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Text(
-                l.seatsLeft(free),
-                style: theme.textTheme.titleMedium?.copyWith(
-                  color: free > 0 ? theme.colorScheme.primary : theme.colorScheme.error,
-                ),
-              ),
-              Text(
-                l.myTripsSeatsBooked(trip.seatsTotal - free, trip.seatsTotal),
-                style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
 
 /// The driver with rating and trip count; a tap opens the profile. A deleted account
 /// has neither, so it shows only the placeholder name and does not react to taps.

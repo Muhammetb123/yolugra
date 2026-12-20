@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../../../app/localization/l10n.dart';
+import '../../../../app/theme/app_theme.dart';
 import '../../../../core/utils/formatters.dart';
+import '../../../../core/widgets/road_pin.dart';
 import '../../domain/trip.dart';
 
 /// The route as a vertical timeline. Stops outside [highlight] are dimmed, so a
@@ -83,6 +85,8 @@ class RouteTimeline extends StatelessWidget {
   bool _segmentActive(int order) => highlight == null || (order >= highlight!.$1 && order < highlight!.$2);
 }
 
+/// One stop's piece of the road: a ring where the route starts, a small ring at a stop on the way, the
+/// amber pin at the end, and the road down to the next stop. The passenger's part is blue, the rest muted.
 class _Rail extends StatelessWidget {
   const _Rail({required this.first, required this.last, required this.active, required this.activeBelow});
 
@@ -91,26 +95,46 @@ class _Rail extends StatelessWidget {
   final bool active;
   final bool activeBelow;
 
+  static const _ringSize = 14.0;
+  static const _stopSize = 10.0;
+  static const _roadWidth = 6.0;
+
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final on = scheme.primary;
-    final off = scheme.outlineVariant;
+    final muted = scheme.outlineVariant;
+    final Widget marker;
+    if (last) {
+      marker = RoadPin(color: active ? AppColors.amber : muted);
+    } else {
+      final size = first ? _ringSize : _stopSize;
+      marker = Container(
+        margin: const EdgeInsets.only(top: 4),
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: scheme.surface,
+          border: Border.all(color: active ? AppColors.brand : muted, width: first ? 4 : 3),
+        ),
+      );
+    }
     return SizedBox(
-      width: 16,
+      width: RoadPin.size.width,
       child: Column(
         children: [
-          Container(
-            margin: const EdgeInsets.only(top: 4),
-            width: 14,
-            height: 14,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: first || last ? (active ? on : off) : scheme.surface,
-              border: Border.all(color: active ? on : off, width: 3),
+          marker,
+          if (!last)
+            Expanded(
+              child: Container(
+                width: _roadWidth,
+                margin: const EdgeInsets.symmetric(vertical: 2),
+                decoration: BoxDecoration(
+                  color: activeBelow ? AppColors.brand : muted,
+                  borderRadius: BorderRadius.circular(_roadWidth / 2),
+                ),
+              ),
             ),
-          ),
-          if (!last) Expanded(child: Container(width: 3, color: activeBelow ? on : off)),
         ],
       ),
     );

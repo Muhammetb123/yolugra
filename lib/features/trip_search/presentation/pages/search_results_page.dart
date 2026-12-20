@@ -8,6 +8,7 @@ import '../../../../app/theme/app_theme.dart';
 import '../../../../core/bloc/paged_cubit.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/brand_header.dart';
+import '../../../../core/widgets/brand_title_bar.dart';
 import '../../../../core/widgets/header_icon_button.dart';
 import '../../../../core/widgets/segmented_tabs.dart';
 import '../../../../core/widgets/state_views.dart';
@@ -96,28 +97,10 @@ class _ResultsHeader extends StatelessWidget {
       child: Builder(
         builder: (context) => Column(
           children: [
-            Row(
-              children: [
-                HeaderIconButton(
-                  tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-                  icon: const Icon(Icons.arrow_back_rounded),
-                  onPressed: () => context.router.maybePop(),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        routeTitle(context, query.from, query.to),
-                        style: Theme.of(context).textTheme.titleMedium,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      Text(subtitle, style: Theme.of(context).textTheme.bodySmall),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 12),
+            BrandTitleBar(
+              title: routeTitle(context, query.from, query.to),
+              subtitle: subtitle,
+              actions: [
                 HeaderIconButton(
                   tooltip: l.searchFilters,
                   icon: Badge(
