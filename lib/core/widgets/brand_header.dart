@@ -13,7 +13,6 @@ class BrandHeader extends StatelessWidget {
   final double overlap;
   final bool showRoad;
 
-  static const _radius = 32.0;
   static const _padding = EdgeInsets.fromLTRB(16, 12, 16, 18);
   static const _roadSize = Size(260, 200);
 
@@ -33,7 +32,7 @@ class BrandHeader extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         decoration: const BoxDecoration(
           color: AppColors.brand,
-          borderRadius: BorderRadius.vertical(bottom: Radius.circular(_radius)),
+          borderRadius: BorderRadius.vertical(bottom: Radius.circular(AppTheme.headerRadius)),
         ),
         child: Stack(
           children: [

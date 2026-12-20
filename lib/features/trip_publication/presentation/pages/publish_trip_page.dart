@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../app/localization/l10n.dart';
+import '../../../../app/theme/app_theme.dart';
 import '../../../../app/router/app_router.dart';
 import '../../../../core/bloc/paged_cubit.dart';
 import '../../../../core/errors/app_exception.dart';
@@ -16,6 +17,9 @@ import '../widgets/review_step.dart';
 import '../widgets/route_step.dart';
 import '../widgets/schedule_step.dart';
 import '../widgets/vehicle_step.dart';
+
+/// The unfilled part of the step progress on the blue app bar.
+const _trackAlpha = 0.24;
 
 @RoutePage()
 class PublishTripPage extends StatelessWidget {
@@ -92,13 +96,21 @@ class _PublishView extends StatelessWidget {
                   Text(_stepTitle(l, s.step)),
                   Text(
                     l.publishStepOf(index + 1, PublishStep.values.length),
-                    style: Theme.of(context).textTheme.bodySmall,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.skyTint),
                   ),
                 ],
               ),
               bottom: PreferredSize(
-                preferredSize: const Size.fromHeight(4),
-                child: LinearProgressIndicator(value: (index + 1) / PublishStep.values.length),
+                preferredSize: const Size.fromHeight(16),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                  child: LinearProgressIndicator(
+                    value: (index + 1) / PublishStep.values.length,
+                    color: AppColors.amber,
+                    backgroundColor: Colors.white.withValues(alpha: _trackAlpha),
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
               ),
             ),
             body: AnimatedSwitcher(

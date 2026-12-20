@@ -13,6 +13,7 @@ import '../../../../core/widgets/legal_links.dart';
 import '../../../../init/dependency_injection.dart';
 import '../../../settings/presentation/widgets/language_switcher.dart';
 import '../bloc/login_cubits.dart';
+import '../widgets/auth_layout.dart';
 import '../widgets/auth_widgets.dart';
 
 @RoutePage()
@@ -45,65 +46,48 @@ class _PhoneViewState extends State<_PhoneView> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final theme = Theme.of(context);
-    return Scaffold(
-      appBar: AppBar(actions: [const LanguageSwitcher(), const SizedBox(width: 8)]),
-      body: BlocConsumer<PhoneCubit, PhoneState>(
-        listener: (context, state) {
-          if (state.status == LoadStatus.success && state.phone != null) {
-            context.router.push(OtpRoute(phone: state.phone!, devCode: state.devCode));
-            context.read<PhoneCubit>().reset();
-          }
-        },
-        builder: (context, state) {
-          final error = state.status == LoadStatus.failure ? state.error : null;
-          final fieldError = error is AppException && error.code == 'INVALID_PHONE' ? l.validationPhone : null;
-          return SafeArea(
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+    final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
+    return BlocConsumer<PhoneCubit, PhoneState>(
+      listener: (context, state) {
+        if (state.status == LoadStatus.success && state.phone != null) {
+          context.router.push(OtpRoute(phone: state.phone!, devCode: state.devCode));
+          context.read<PhoneCubit>().reset();
+        }
+      },
+      builder: (context, state) {
+        final error = state.status == LoadStatus.failure ? state.error : null;
+        final fieldError = error is AppException && error.code == 'INVALID_PHONE' ? l.validationPhone : null;
+        return AuthLayout(
+          top: const Row(children: [AppLogo(size: 56), Spacer(), LanguageSwitcher()]),
+          title: l.authWelcomeTitle,
+          subtitle: l.authWelcomeSubtitle,
+          footer: [
+            if (AppConfig.websiteUrl.isNotEmpty) ...[
+              const SizedBox(height: 20),
+              Text(l.authLegalNote, style: muted),
+              const LegalLinks(compact: true),
+            ],
+          ],
+          children: [
+            PhoneField(controller: _phone, errorText: fieldError, onSubmitted: (_) => _submit()),
+            if (error != null && fieldError == null) ...[
+              const SizedBox(height: 12),
+              Text(errorText(l, error), style: TextStyle(color: theme.colorScheme.error)),
+            ],
+            const SizedBox(height: 20),
+            PrimaryButton(label: l.authSendCode, loading: state.status == LoadStatus.loading, onPressed: _submit),
+            const SizedBox(height: 16),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Align(alignment: AlignmentDirectional.centerStart, child: AppLogo()),
-                const SizedBox(height: 28),
-                Text(l.authWelcomeTitle, style: theme.textTheme.headlineMedium),
-                const SizedBox(height: 12),
-                Text(
-                  l.authWelcomeSubtitle,
-                  style: theme.textTheme.bodyLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-                ),
-                const SizedBox(height: 32),
-                PhoneField(controller: _phone, errorText: fieldError, onSubmitted: (_) => _submit()),
-                if (error != null && fieldError == null) ...[
-                  const SizedBox(height: 12),
-                  Text(errorText(l, error), style: TextStyle(color: theme.colorScheme.error)),
-                ],
-                const SizedBox(height: 20),
-                PrimaryButton(label: l.authSendCode, loading: state.status == LoadStatus.loading, onPressed: _submit),
-                const SizedBox(height: 16),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Icon(Icons.lock_outline_rounded, size: 18, color: theme.colorScheme.onSurfaceVariant),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        l.authSmsNote,
-                        style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-                      ),
-                    ),
-                  ],
-                ),
-                if (AppConfig.websiteUrl.isNotEmpty) ...[
-                  const SizedBox(height: 20),
-                  Text(
-                    l.authLegalNote,
-                    style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-                  ),
-                  const LegalLinks(compact: true),
-                ],
+                Icon(Icons.lock_outline_rounded, size: 18, color: theme.colorScheme.onSurfaceVariant),
+                const SizedBox(width: 8),
+                Expanded(child: Text(l.authSmsNote, style: muted)),
               ],
             ),
-          );
-        },
-      ),
+          ],
+        );
+      },
     );
   }
 }

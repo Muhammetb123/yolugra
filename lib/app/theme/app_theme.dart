@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 /// Ýolugra palette: a confident road blue with an amber accent, on cool light neutrals.
 /// Colors are defined once here and reached through the theme. #081C4A is deliberately not used.
@@ -65,6 +66,9 @@ class StatusColors extends ThemeExtension<StatusColors> {
 
 abstract final class AppTheme {
   static const radius = 18.0;
+
+  /// The bottom corners of the blue header and of the app bar.
+  static const headerRadius = 32.0;
   static const gap = 16.0;
 
   /// Corner radius of cards and sheets' content blocks.
@@ -113,7 +117,7 @@ abstract final class AppTheme {
     final text = _text(base.textTheme.apply(bodyColor: scheme.onSurface, displayColor: scheme.onSurface));
     return base.copyWith(
       textTheme: text,
-      appBarTheme: _appBar(scheme, text, scaffold),
+      appBarTheme: _appBar(text),
       cardTheme: CardThemeData(
         color: scheme.surface,
         elevation: 0,
@@ -157,13 +161,17 @@ abstract final class AppTheme {
         ),
       );
 
-  static AppBarTheme _appBar(ColorScheme scheme, TextTheme text, Color background) => AppBarTheme(
-    backgroundColor: background,
-    foregroundColor: scheme.onSurface,
+  /// Inner screens wear the brand blue like the main screens' header: white title and icons, rounded at the
+  /// bottom, light status bar icons.
+  static AppBarTheme _appBar(TextTheme text) => AppBarTheme(
+    backgroundColor: AppColors.brand,
+    foregroundColor: Colors.white,
     elevation: 0,
     scrolledUnderElevation: 0,
     centerTitle: false,
-    titleTextStyle: text.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+    systemOverlayStyle: SystemUiOverlayStyle.light,
+    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(bottom: Radius.circular(headerRadius))),
+    titleTextStyle: text.titleLarge?.copyWith(fontWeight: FontWeight.w800, color: Colors.white),
   );
 
   static NavigationBarThemeData _navigationBar(ColorScheme scheme, TextTheme text) => NavigationBarThemeData(

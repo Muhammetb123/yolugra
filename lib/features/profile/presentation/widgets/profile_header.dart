@@ -50,12 +50,20 @@ class ProfileHeader extends StatelessWidget {
           Text(profile.bio!, textAlign: TextAlign.center),
         ],
         const SizedBox(height: 16),
-        Row(
-          children: [
-            _Stat(value: '${profile.tripsAsDriver}', label: l.profileTripsAsDriver),
-            _Stat(value: '${profile.tripsAsPassenger}', label: l.profileTripsAsPassenger),
-            _Stat(value: profile.ratingCount == 0 ? '—' : Formatters.rating(profile.ratingAvg), label: l.profileRating),
-          ],
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
+            child: Row(
+              children: [
+                _Stat(value: '${profile.tripsAsDriver}', label: l.profileTripsAsDriver),
+                _Stat(value: '${profile.tripsAsPassenger}', label: l.profileTripsAsPassenger),
+                _Stat(
+                  value: profile.ratingCount == 0 ? '—' : Formatters.rating(profile.ratingAvg),
+                  label: l.profileRating,
+                ),
+              ],
+            ),
+          ),
         ),
       ],
     );
@@ -73,8 +81,15 @@ class _Stat extends StatelessWidget {
     return Expanded(
       child: Column(
         children: [
-          Text(value, style: theme.textTheme.titleLarge),
-          Text(label, style: theme.textTheme.bodySmall, textAlign: TextAlign.center),
+          Text(
+            value,
+            style: theme.textTheme.titleLarge?.copyWith(color: theme.colorScheme.primary, fontWeight: FontWeight.w800),
+          ),
+          Text(
+            label,
+            style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+            textAlign: TextAlign.center,
+          ),
         ],
       ),
     );
