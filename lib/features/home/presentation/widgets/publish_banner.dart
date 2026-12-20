@@ -1,51 +1,49 @@
 import 'package:flutter/material.dart';
 
 import '../../../../app/localization/l10n.dart';
+import '../../../../app/theme/app_theme.dart';
 
-/// Invitation to publish a trip, in the accent color.
+/// Invitation to publish a trip, on the warm background. Shown to newcomers only (see HomeState).
 class PublishBanner extends StatelessWidget {
   const PublishBanner({super.key, required this.onPressed});
   final VoidCallback onPressed;
+
+  static const _iconSize = 44.0;
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
+    final onPeach = theme.textTheme.apply(bodyColor: AppColors.ink, displayColor: AppColors.ink);
     return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
-        gradient: LinearGradient(colors: [scheme.primary, Color.lerp(scheme.primary, Colors.black, 0.25)!]),
-      ),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(color: AppColors.peach, borderRadius: BorderRadius.circular(AppTheme.cardRadius)),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          Container(
+            width: _iconSize,
+            height: _iconSize,
+            decoration: const BoxDecoration(color: AppColors.amber, shape: BoxShape.circle),
+            child: const Icon(Icons.directions_car_rounded, color: AppColors.ink),
+          ),
+          const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(l.homePublishTitle, style: theme.textTheme.titleLarge?.copyWith(color: scheme.onPrimary)),
-                const SizedBox(height: 6),
-                Text(
-                  l.homePublishSubtitle,
-                  style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onPrimary.withValues(alpha: 0.85)),
-                ),
-                const SizedBox(height: 14),
-                FilledButton.icon(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: scheme.secondary,
-                    foregroundColor: scheme.onSecondary,
-                    minimumSize: const Size(0, 44),
-                  ),
+                Text(l.homePublishTitle, style: onPeach.titleMedium),
+                const SizedBox(height: 2),
+                Text(l.homePublishSubtitle, style: onPeach.bodyMedium),
+                const SizedBox(height: 12),
+                FilledButton(
+                  style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
                   onPressed: onPressed,
-                  icon: const Icon(Icons.add_rounded),
-                  label: Text(l.homePublishButton),
+                  child: Text(l.homePublishButton),
                 ),
               ],
             ),
           ),
-          const SizedBox(width: 12),
-          Icon(Icons.airline_seat_recline_extra_rounded, size: 56, color: scheme.onPrimary.withValues(alpha: 0.3)),
         ],
       ),
     );

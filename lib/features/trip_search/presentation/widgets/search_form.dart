@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../../../../app/localization/l10n.dart';
-import '../../../../core/utils/formatters.dart';
+import '../../../../app/theme/app_theme.dart';
 import '../../../../core/widgets/counter_field.dart';
+import '../../../../core/widgets/day_strip.dart';
+import '../../../../core/widgets/road_rail.dart';
 import '../../../locations/domain/location.dart';
 import '../../../locations/presentation/widgets/location_picker.dart';
 import '../../../trips/domain/trip.dart';
@@ -13,7 +15,8 @@ const _searchAheadDays = 90;
 /// The most seats one search asks for.
 const _seatsMax = 8;
 
-/// From, to, date and passengers. Calls [onSearch] with the query.
+/// From and to joined by a road, the day, the passengers and the search button, on a raised card.
+/// Calls [onSearch] with the query.
 class SearchForm extends StatefulWidget {
   const SearchForm({super.key, this.initial = const SearchQuery(), required this.onSearch});
 
@@ -26,6 +29,9 @@ class SearchForm extends StatefulWidget {
 
 class _SearchFormState extends State<SearchForm> {
   late SearchQuery _q = widget.initial;
+
+  static const _radius = 24.0;
+  static const _shadowAlpha = 0.08;
 
   Future<void> _pick(bool from) async {
     final loc = await pickLocation(context, allowWelayat: true);
@@ -44,67 +50,66 @@ class _SearchFormState extends State<SearchForm> {
     if (d != null) setState(() => _q = _q.copyWith(date: () => d));
   }
 
+  void _swap() => setState(() {
+    final from = _q.from;
+    _q = _q.copyWith(from: () => _q.to, to: () => from);
+  });
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final lang = context.languageCode;
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(8),
-        child: Column(
-          children: [
-            _RouteFields(
-              from: _q.from?.name(lang),
-              to: _q.to?.name(lang),
-              onPickFrom: () => _pick(true),
-              onPickTo: () => _pick(false),
-              onSwap: () => setState(() {
-                final from = _q.from;
-                _q = _q.copyWith(from: () => _q.to, to: () => from);
-              }),
-            ),
-            const Divider(indent: 48),
-            Row(
-              children: [
-                Expanded(
-                  child: _Field(
-                    icon: Icons.event_rounded,
-                    label: l.homeDate,
-                    value: _q.date == null ? null : Formatters.of(context).relativeDay(_q.date!),
-                    placeholder: l.homeAnyDate,
-                    onTap: _pickDate,
-                    trailing: _q.date == null
-                        ? null
-                        : IconButton(
-                            icon: const Icon(Icons.close_rounded),
-                            onPressed: () => setState(() => _q = _q.copyWith(date: () => null)),
-                          ),
-                  ),
-                ),
-              ],
-            ),
-            const Divider(indent: 48),
-            _SeatsRow(
-              seats: _q.seats,
-              onChanged: (v) => setState(() => _q = _q.copyWith(seats: v)),
-            ),
-            const SizedBox(height: 8),
-            Padding(
-              padding: const EdgeInsets.all(4),
-              child: FilledButton.icon(
-                onPressed: () => widget.onSearch(_q),
-                icon: const Icon(Icons.search_rounded),
-                label: Text(l.homeSearch),
-              ),
-            ),
-          ],
-        ),
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.surface,
+        borderRadius: BorderRadius.circular(_radius),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.brand.withValues(alpha: _shadowAlpha),
+            blurRadius: 24,
+            offset: const Offset(0, 8),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _RouteFields(
+            from: _q.from?.name(lang),
+            to: _q.to?.name(lang),
+            onPickFrom: () => _pick(true),
+            onPickTo: () => _pick(false),
+            onSwap: _swap,
+          ),
+          const SizedBox(height: 14),
+          DayStrip(
+            selected: _q.date,
+            onSelected: (d) => setState(() => _q = _q.copyWith(date: () => d)),
+            onPickOther: _pickDate,
+          ),
+          const SizedBox(height: 12),
+          CounterField(
+            icon: Icons.group_outlined,
+            label: l.homePassengers,
+            value: _q.seats,
+            min: 1,
+            max: _seatsMax,
+            onChanged: (v) => setState(() => _q = _q.copyWith(seats: v)),
+          ),
+          const SizedBox(height: 14),
+          FilledButton.icon(
+            onPressed: () => widget.onSearch(_q),
+            icon: const Icon(Icons.search_rounded),
+            label: Text(l.homeSearch),
+          ),
+        ],
       ),
     );
   }
 }
 
-/// The from and to fields with a button that swaps them.
+/// The from and to fields joined by a road, with a button that swaps them.
 class _RouteFields extends StatelessWidget {
   const _RouteFields({
     required this.from,
@@ -123,115 +128,70 @@ class _RouteFields extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    return Stack(
-      alignment: Alignment.centerRight,
-      children: [
-        Column(
-          children: [
-            _Field(
-              icon: Icons.trip_origin_rounded,
-              label: l.homeFrom,
-              value: from,
-              placeholder: l.searchAnywhere,
-              onTap: onPickFrom,
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Padding(padding: EdgeInsets.fromLTRB(0, 18, 14, 10), child: RoadRail()),
+          Expanded(
+            child: Column(
+              children: [
+                _PlaceButton(label: l.homeFrom, value: from, onTap: onPickFrom),
+                const Divider(),
+                _PlaceButton(label: l.homeTo, value: to, onTap: onPickTo),
+              ],
             ),
-            const Divider(indent: 48),
-            _Field(
-              icon: Icons.place_rounded,
-              label: l.homeTo,
-              value: to,
-              placeholder: l.searchAnywhere,
-              onTap: onPickTo,
-            ),
-          ],
-        ),
-        Padding(
-          padding: const EdgeInsets.only(right: 8),
-          child: IconButton.filledTonal(
-            tooltip: l.homeSwap,
-            onPressed: onSwap,
-            icon: const Icon(Icons.swap_vert_rounded),
           ),
-        ),
-      ],
+          Center(
+            child: IconButton.filledTonal(
+              tooltip: l.homeSwap,
+              style: IconButton.styleFrom(
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                foregroundColor: AppColors.brand,
+              ),
+              onPressed: onSwap,
+              icon: const Icon(Icons.swap_vert_rounded),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
 
-/// How many passengers the search is for.
-class _SeatsRow extends StatelessWidget {
-  const _SeatsRow({required this.seats, required this.onChanged});
+/// A place label over its value, or a muted placeholder when no place is chosen.
+class _PlaceButton extends StatelessWidget {
+  const _PlaceButton({required this.label, required this.value, required this.onTap});
 
-  final int seats;
-  final ValueChanged<int> onChanged;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(12, 4, 4, 4),
-    child: Row(
-      children: [
-        Icon(Icons.person_rounded, color: Theme.of(context).colorScheme.primary),
-        const SizedBox(width: 12),
-        Expanded(
-          child: CounterField(
-            label: context.l10n.passengersCount(seats),
-            value: seats,
-            min: 1,
-            max: _seatsMax,
-            onChanged: onChanged,
-          ),
-        ),
-      ],
-    ),
-  );
-}
-
-class _Field extends StatelessWidget {
-  const _Field({
-    required this.icon,
-    required this.label,
-    required this.value,
-    required this.placeholder,
-    required this.onTap,
-    this.trailing,
-  });
-
-  final IconData icon;
   final String label;
   final String? value;
-  final String placeholder;
   final VoidCallback onTap;
-  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final muted = theme.colorScheme.onSurfaceVariant;
     return InkWell(
       borderRadius: BorderRadius.circular(12),
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        child: Row(
-          children: [
-            Icon(icon, color: theme.colorScheme.primary),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(label, style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-                  Text(
-                    value ?? placeholder,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      color: value == null ? theme.colorScheme.onSurfaceVariant : null,
-                    ),
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ],
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: SizedBox(
+          width: double.infinity,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(label, style: theme.textTheme.labelMedium?.copyWith(color: muted)),
+              Text(
+                value ?? context.l10n.searchAnywhere,
+                style: theme.textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: value == null ? muted : null,
+                ),
+                overflow: TextOverflow.ellipsis,
               ),
-            ),
-            if (trailing != null) trailing! else const SizedBox(width: 48),
-          ],
+            ],
+          ),
         ),
       ),
     );

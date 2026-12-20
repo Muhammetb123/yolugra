@@ -4,9 +4,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../app/localization/l10n.dart';
 import '../../../../app/router/app_router.dart';
+import '../../../../app/theme/app_theme.dart';
 import '../bloc/notifications_cubits.dart';
 
-/// The bell with an unread badge.
+/// The bell with an unread badge, amber with dark text.
 class NotificationsButton extends StatelessWidget {
   const NotificationsButton({super.key});
 
@@ -20,6 +21,8 @@ class NotificationsButton extends StatelessWidget {
         if (context.mounted) await context.read<UnreadCubit>().refresh();
       },
       icon: Badge(
+        backgroundColor: AppColors.amber,
+        textColor: AppColors.ink,
         isLabelVisible: unread > 0,
         label: Text(unread > 99 ? '99+' : '$unread'),
         child: const Icon(Icons.notifications_none_rounded),

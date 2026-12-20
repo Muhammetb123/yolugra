@@ -82,8 +82,9 @@ abstract final class AppTheme {
       onPrimaryContainer: AppColors.brandDark,
       secondary: AppColors.amber,
       onSecondary: AppColors.ink,
-      secondaryContainer: AppColors.peach,
-      onSecondaryContainer: AppColors.ink,
+      // Tonal buttons (swap, plus) take this: the soft blue tint, not the warm banner color.
+      secondaryContainer: AppColors.skyTint,
+      onSecondaryContainer: AppColors.brand,
       surface: Colors.white,
       onSurface: AppColors.ink,
       onSurfaceVariant: AppColors.inkMuted,

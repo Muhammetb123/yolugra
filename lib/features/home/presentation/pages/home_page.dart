@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../app/localization/l10n.dart';
 import '../../../../app/router/app_router.dart';
 import '../../../../core/bloc/paged_cubit.dart';
+import '../../../../core/widgets/brand_header.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../../init/dependency_injection.dart';
 import '../../../authentication/presentation/bloc/auth_bloc.dart';
@@ -14,6 +15,9 @@ import '../../../trip_search/presentation/widgets/search_form.dart';
 import '../../../trips/presentation/widgets/trip_card.dart';
 import '../bloc/home_cubit.dart';
 import '../widgets/publish_banner.dart';
+
+/// How far the search card reaches up over the blue header.
+const _overlap = 64.0;
 
 @RoutePage()
 class HomePage extends StatelessWidget {
@@ -29,64 +33,138 @@ class _HomeView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l = context.l10n;
-    final theme = Theme.of(context);
-    final name = context.select((AuthBloc b) => b.profile?.firstName ?? '');
     return Scaffold(
-      appBar: AppBar(title: Text(l.homeGreeting(name)), actions: const [NotificationsButton(), SizedBox(width: 8)]),
       body: RefreshIndicator(
         onRefresh: () => context.read<HomeCubit>().load(),
-        child: BlocBuilder<HomeCubit, HomeState>(
-          builder: (context, state) => ListView(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
-            children: [
-              Text(l.homeTitle, style: theme.textTheme.headlineSmall),
-              const SizedBox(height: 12),
-              SearchForm(onSearch: (q) => context.router.push(SearchResultsRoute(query: q))),
-              if (state.upcomingBookings.isNotEmpty || state.upcomingDrives.isNotEmpty) ...[
-                _Heading(l.homeUpcoming, onMore: () => context.router.navigate(const MyTripsRoute())),
-                for (final b in state.upcomingBookings)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    child: BookingCard(
-                      booking: b,
-                      onTap: () => context.router.push(BookingDetailsRoute(bookingId: b.id)),
-                    ),
-                  ),
-                for (final t in state.upcomingDrives)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    child: TripCard(
-                      trip: t,
-                      showStatus: true,
-                      onTap: () => context.router.push(TripManageRoute(tripId: t.id)),
-                    ),
-                  ),
-              ],
-              const SizedBox(height: 20),
-              PublishBanner(onPressed: () => context.router.navigate(const PublishTripRoute())),
-              _Heading(l.homeRecent),
-              if (state.status == LoadStatus.loading && state.recent.isEmpty)
-                const Padding(padding: EdgeInsets.all(24), child: LoadingView())
-              else if (state.status == LoadStatus.failure)
-                ErrorView(error: state.error!, onRetry: () => context.read<HomeCubit>().load())
-              else if (state.recent.isEmpty)
-                EmptyState(icon: Icons.directions_car_outlined, title: l.homeNoRecent)
-              else
-                for (final t in state.recent)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    child: TripCard(
-                      trip: t,
-                      onTap: () => context.router.push(TripDetailsRoute(tripId: t.id)),
-                    ),
-                  ),
-            ],
-          ),
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            const BrandHeader(showRoad: true, overlap: _overlap, child: _Greeting()),
+            Transform.translate(
+              offset: BrandHeader.overlapOffset(_overlap),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    SearchForm(onSearch: (q) => context.router.push(SearchResultsRoute(query: q))),
+                    const _Feed(),
+                  ],
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
   }
+}
+
+/// "Hello, name!" with the bell, then the big question.
+class _Greeting extends StatelessWidget {
+  const _Greeting();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final text = Theme.of(context).textTheme;
+    final name = context.select((AuthBloc b) => b.profile?.firstName ?? '');
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text(l.homeGreeting(name), style: text.titleMedium?.copyWith(fontWeight: FontWeight.w500)),
+            ),
+            const NotificationsButton(),
+          ],
+        ),
+        const SizedBox(height: 4),
+        Text(l.homeTitle, style: text.headlineMedium),
+      ],
+    );
+  }
+}
+
+/// The user's next trips, the invitation for newcomers and the recently published trips.
+class _Feed extends StatelessWidget {
+  const _Feed();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final completedDrives = context.select((AuthBloc b) => b.profile?.tripsAsDriver ?? 0);
+    return BlocBuilder<HomeCubit, HomeState>(
+      builder: (context, state) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (state.upcomingBookings.isNotEmpty || state.upcomingDrives.isNotEmpty) ...[
+            _Heading(l.homeUpcoming, onMore: () => context.router.navigate(const MyTripsRoute())),
+            for (final b in state.upcomingBookings)
+              _Spaced(
+                BookingCard(
+                  booking: b,
+                  onTap: () => context.router.push(BookingDetailsRoute(bookingId: b.id)),
+                ),
+              ),
+            for (final t in state.upcomingDrives)
+              _Spaced(
+                TripCard(
+                  trip: t,
+                  showStatus: true,
+                  onTap: () => context.router.push(TripManageRoute(tripId: t.id)),
+                ),
+              ),
+          ],
+          if (state.invitesToPublish(completedDrives: completedDrives)) ...[
+            const SizedBox(height: 20),
+            PublishBanner(onPressed: () => context.router.navigate(const PublishTripRoute())),
+          ],
+          _Heading(l.homeRecent),
+          const _Recent(),
+        ],
+      ),
+    );
+  }
+}
+
+/// Recently published trips, or why there are none.
+class _Recent extends StatelessWidget {
+  const _Recent();
+
+  @override
+  Widget build(BuildContext context) {
+    final state = context.watch<HomeCubit>().state;
+    if (state.status == LoadStatus.loading && state.recent.isEmpty) {
+      return const Padding(padding: EdgeInsets.all(24), child: LoadingView());
+    }
+    if (state.status == LoadStatus.failure) {
+      return ErrorView(error: state.error!, onRetry: () => context.read<HomeCubit>().load());
+    }
+    if (state.recent.isEmpty) {
+      return EmptyState(icon: Icons.directions_car_outlined, title: context.l10n.homeNoRecent);
+    }
+    return Column(
+      children: [
+        for (final t in state.recent)
+          _Spaced(
+            TripCard(
+              trip: t,
+              onTap: () => context.router.push(TripDetailsRoute(tripId: t.id)),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _Spaced extends StatelessWidget {
+  const _Spaced(this.child);
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Padding(padding: const EdgeInsets.only(bottom: 12), child: child);
 }
 
 class _Heading extends StatelessWidget {
@@ -96,10 +174,12 @@ class _Heading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: 24, bottom: 10),
+    padding: const EdgeInsets.only(top: 24, bottom: 10, left: 4),
     child: Row(
       children: [
-        Expanded(child: Text(text, style: Theme.of(context).textTheme.titleLarge)),
+        Expanded(
+          child: Text(text, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+        ),
         if (onMore != null) TextButton(onPressed: onMore, child: Text(context.l10n.commonSeeAll)),
       ],
     ),

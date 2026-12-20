@@ -7,6 +7,7 @@ import '../../../../core/bloc/paged_cubit.dart';
 import '../../../bookings/domain/booking.dart';
 import '../../../trips/domain/trip.dart';
 
+/// The home feed and how far it has loaded.
 class HomeState extends Equatable {
   const HomeState({
     this.status = LoadStatus.initial,
@@ -21,6 +22,12 @@ class HomeState extends Equatable {
   final List<Trip> upcomingDrives;
   final List<Trip> recent;
   final Object? error;
+
+  /// Whether to invite the user to publish a trip: only newcomers who have never driven
+  /// ([completedDrives] is the profile's count) and have no trip of their own coming up. Decided only once
+  /// the feed has loaded, so a driver never sees the invitation flash.
+  bool invitesToPublish({required int completedDrives}) =>
+      status == LoadStatus.success && completedDrives == 0 && upcomingDrives.isEmpty;
 
   @override
   List<Object?> get props => [status, upcomingBookings, upcomingDrives, recent, error];
