@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Tint of the notification icon (AppTheme.teal). -->
-    <color name="notification_color">#0B7A6B</color>
+    <!-- Tint of the notification icon (AppColors.brand). -->
+    <color name="notification_color">#0E5AE0</color>
 </resources>

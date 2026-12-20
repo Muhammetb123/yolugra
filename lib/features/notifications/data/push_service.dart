@@ -84,6 +84,9 @@ class PushService {
   /// NewsChannel in the backend.
   static const _newsChannelId = 'yolugra_news';
 
+  /// Tint of the notification icon: AppColors.brand, as `notification_color` in colors.xml.
+  static const _notificationColor = Color(0xFF0E5AE0);
+
   final ApiClient _api;
   final bool available;
   final _received = StreamController<PushPayload>.broadcast();
@@ -225,7 +228,7 @@ class PushService {
                       'News',
                       importance: Importance.defaultImportance,
                       priority: Priority.defaultPriority,
-                      color: Color(0xFF0B7A6B),
+                      color: _notificationColor,
                     )
                   : const AndroidNotificationDetails(
                       _androidChannelId,
@@ -233,7 +236,7 @@ class PushService {
                       'Notifications',
                       importance: Importance.high,
                       priority: Priority.high,
-                      color: Color(0xFF0B7A6B), // AppTheme.teal, as default_notification_color
+                      color: _notificationColor,
                     ),
             ),
             payload: jsonEncode({...m.data, 'body': n.body}),

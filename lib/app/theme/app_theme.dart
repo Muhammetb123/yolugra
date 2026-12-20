@@ -1,21 +1,37 @@
 import 'package:flutter/material.dart';
 
-/// Ýolugra palette: a deep oasis teal with a warm saffron accent, on calm sand-tinted
-/// neutrals. Colors are defined once here and reached through the theme.
+/// Ýolugra palette: a confident road blue with an amber accent, on cool light neutrals.
+/// Colors are defined once here and reached through the theme. #081C4A is deliberately not used.
 abstract final class AppColors {
-  static const teal = Color(0xFF0B7A6B);
-  static const tealDark = Color(0xFF075548);
-  static const tealSoft = Color(0xFFDDF1EC);
-  static const saffron = Color(0xFFF0A23B);
-  static const saffronSoft = Color(0xFFFDF0DC);
-  static const ink = Color(0xFF13211F);
-  static const inkMuted = Color(0xFF5B6B68);
-  static const sand = Color(0xFFF5F4EF);
-  static const line = Color(0xFFE2E4DE);
+  /// Buttons, the selected state, headers and the road in the logo.
+  static const brand = Color(0xFF0E5AE0);
+
+  /// Pressed state of [brand].
+  static const brandDark = Color(0xFF0A47B3);
+
+  /// Soft blue: free seats, avatars, the primary color of the dark theme.
+  static const sky = Color(0xFFB5D2F8);
+
+  /// Tint for selected chips and secondary buttons.
+  static const skyTint = Color(0xFFEAF2FE);
+
+  /// The accent; always carries dark text ([ink]), never white.
+  static const amber = Color(0xFFFFA500);
+
+  /// Amber dark enough for text on a light background.
+  static const amberDeep = Color(0xFF9A5B00);
+
+  /// Warm background for banners and empty states.
+  static const peach = Color(0xFFFCE1C4);
+
+  static const ink = Color(0xFF15171C);
+  static const inkMuted = Color(0xFF5F6673);
+  static const mist = Color(0xFFF5F7FB);
+  static const line = Color(0xFFE4E8EF);
   static const danger = Color(0xFFC2413A);
-  static const success = Color(0xFF2F8A55);
-  static const night = Color(0xFF0E1615);
-  static const nightCard = Color(0xFF17221F);
+  static const success = Color(0xFF0F7A42);
+  static const night = Color(0xFF0E1118);
+  static const nightCard = Color(0xFF181C25);
 }
 
 /// Status colors that both themes share.
@@ -48,37 +64,43 @@ class StatusColors extends ThemeExtension<StatusColors> {
 }
 
 abstract final class AppTheme {
-  static const radius = 16.0;
+  static const radius = 18.0;
   static const gap = 16.0;
 
+  /// Corner radius of cards and sheets' content blocks.
+  static const cardRadius = 22.0;
+
   /// Height of the full-width filled and outlined buttons.
-  static const buttonHeight = 54.0;
+  static const buttonHeight = 56.0;
 
   static ThemeData light() => _build(
     ColorScheme.fromSeed(
-      seedColor: AppColors.teal,
-      primary: AppColors.teal,
+      seedColor: AppColors.brand,
+      primary: AppColors.brand,
       onPrimary: Colors.white,
-      primaryContainer: AppColors.tealSoft,
-      onPrimaryContainer: AppColors.tealDark,
-      secondary: AppColors.saffron,
+      primaryContainer: AppColors.skyTint,
+      onPrimaryContainer: AppColors.brandDark,
+      secondary: AppColors.amber,
       onSecondary: AppColors.ink,
-      secondaryContainer: AppColors.saffronSoft,
+      secondaryContainer: AppColors.peach,
+      onSecondaryContainer: AppColors.ink,
       surface: Colors.white,
       onSurface: AppColors.ink,
       onSurfaceVariant: AppColors.inkMuted,
       outlineVariant: AppColors.line,
       error: AppColors.danger,
     ),
-    scaffold: AppColors.sand,
+    scaffold: AppColors.mist,
   );
 
   static ThemeData dark() => _build(
     ColorScheme.fromSeed(
-      seedColor: AppColors.teal,
+      seedColor: AppColors.brand,
       brightness: Brightness.dark,
-      primary: const Color(0xFF5CC8B4),
-      secondary: AppColors.saffron,
+      primary: AppColors.sky,
+      onPrimary: AppColors.ink,
+      secondary: AppColors.amber,
+      onSecondary: AppColors.ink,
       surface: AppColors.nightCard,
     ),
     scaffold: AppColors.night,
@@ -95,7 +117,7 @@ abstract final class AppTheme {
         color: scheme.surface,
         elevation: 0,
         margin: EdgeInsets.zero,
-        shape: shape.copyWith(side: BorderSide(color: scheme.outlineVariant)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(cardRadius)),
       ),
       filledButtonTheme: _filledButton(shape, text),
       outlinedButtonTheme: _outlinedButton(scheme, shape, text),
@@ -173,7 +195,7 @@ abstract final class AppTheme {
   }
 
   static StatusColors _statusColors(ColorScheme scheme) => StatusColors(
-    pending: AppColors.saffron,
+    pending: scheme.brightness == Brightness.dark ? AppColors.amber : AppColors.amberDeep,
     positive: AppColors.success,
     negative: AppColors.danger,
     neutral: scheme.onSurfaceVariant,

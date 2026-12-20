@@ -44,7 +44,7 @@ class ReviewTile extends StatelessWidget {
                       Icon(
                         i <= r.rating ? Icons.star_rounded : Icons.star_outline_rounded,
                         size: 16,
-                        color: AppColors.saffron,
+                        color: AppColors.amber,
                       ),
                   ],
                 ),

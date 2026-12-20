@@ -21,7 +21,7 @@ class RatingBadge extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Icon(Icons.star_rounded, size: 18, color: AppColors.saffron),
+        const Icon(Icons.star_rounded, size: 18, color: AppColors.amber),
         const SizedBox(width: 2),
         Text(
           compact ? Formatters.rating(average) : context.l10n.ratingValue(Formatters.rating(average), count),
@@ -50,7 +50,7 @@ class StarRatingInput extends StatelessWidget {
             onPressed: () => onChanged(i),
             icon: Icon(
               i <= value ? Icons.star_rounded : Icons.star_outline_rounded,
-              color: i <= value ? AppColors.saffron : Theme.of(context).colorScheme.outline,
+              color: i <= value ? AppColors.amber : Theme.of(context).colorScheme.outline,
             ),
           ),
       ],
