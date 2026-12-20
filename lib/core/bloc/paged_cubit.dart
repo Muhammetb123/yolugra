@@ -50,6 +50,12 @@ class PagedCubit<T> extends Cubit<PagedState<T>> {
 
   final Future<PageResult<T>> Function(int page) _load;
 
+  /// A response can arrive after its screen was closed; there is nobody left to show it to, so it is dropped.
+  @override
+  void emit(PagedState<T> state) {
+    if (!isClosed) super.emit(state);
+  }
+
   Future<void> refresh() async {
     emit(state.copyWith(status: state.items.isEmpty ? LoadStatus.loading : state.status));
     try {
