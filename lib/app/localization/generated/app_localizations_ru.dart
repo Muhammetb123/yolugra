@@ -97,7 +97,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get authSendCode => 'Получить код';
 
   @override
-  String get authSmsNote => 'Мы отправим одноразовый код по SMS. Никому его не сообщайте.';
+  String get authSmsNote =>
+      'Мы отправим одноразовый код по SMS. Никому его не сообщайте.';
 
   @override
   String get authCodeTitle => 'Введите код';
@@ -153,7 +154,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get validationRequired => 'Обязательное поле';
 
   @override
-  String get validationPhone => 'Введите мобильный номер Туркменистана: 8 цифр, начиная с 6 или 7';
+  String get validationPhone =>
+      'Введите мобильный номер Туркменистана: 8 цифр, начиная с 6 или 7';
 
   @override
   String get validationCode => 'Введите 6-значный код';
@@ -175,25 +177,31 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get validationSameStops => 'Каждый город может быть в маршруте только один раз';
+  String get validationSameStops =>
+      'Каждый город может быть в маршруте только один раз';
 
   @override
-  String get validationRouteIncomplete => 'Выберите города отправления и назначения';
+  String get validationRouteIncomplete =>
+      'Выберите города отправления и назначения';
 
   @override
-  String get validationDepartureFuture => 'Время отправления должно быть в будущем';
+  String get validationDepartureFuture =>
+      'Время отправления должно быть в будущем';
 
   @override
-  String get validationDuration => 'Поездка должна длиться от 15 минут до 48 часов';
+  String get validationDuration =>
+      'Поездка должна длиться от 15 минут до 48 часов';
 
   @override
   String get validationVehicle => 'Выберите машину';
 
   @override
-  String get validationSegment => 'Точка посадки должна быть раньше точки высадки';
+  String get validationSegment =>
+      'Точка посадки должна быть раньше точки высадки';
 
   @override
-  String get errorNetwork => 'Нет связи с сервером. Проверьте интернет и попробуйте снова.';
+  String get errorNetwork =>
+      'Нет связи с сервером. Проверьте интернет и попробуйте снова.';
 
   @override
   String get errorTimeout => 'Сервер долго не отвечает. Попробуйте снова.';
@@ -202,7 +210,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get errorUnknown => 'Что-то пошло не так. Попробуйте снова.';
 
   @override
-  String get errorValidation => 'Некоторые данные некорректны. Проверьте форму.';
+  String get errorValidation =>
+      'Некоторые данные некорректны. Проверьте форму.';
 
   @override
   String get errorNotFound => 'Не найдено. Возможно, запись удалена.';
@@ -217,14 +226,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get errorUserBlocked => 'Этот аккаунт нельзя использовать.';
 
   @override
-  String get errorProfileIncomplete => 'Сначала укажите имя и фамилию в профиле.';
+  String get errorProfileIncomplete =>
+      'Сначала укажите имя и фамилию в профиле.';
 
   @override
   String get errorTripOverlap =>
       'У вас уже есть поездка в это время. Поездки не должны пересекаться, между ними нужен небольшой перерыв.';
 
   @override
-  String get errorInsufficientSeats => 'На этом участке маршрута уже недостаточно свободных мест.';
+  String get errorInsufficientSeats =>
+      'На этом участке маршрута уже недостаточно свободных мест.';
 
   @override
   String get errorTripNotActive => 'Эта поездка больше недоступна.';
@@ -239,7 +250,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get errorBookingNotPending => 'На эту заявку уже ответили.';
 
   @override
-  String get errorInvalidSegment => 'Выберите точку посадки раньше точки высадки.';
+  String get errorInvalidSegment =>
+      'Выберите точку посадки раньше точки высадки.';
 
   @override
   String get errorBookingExists => 'У вас уже есть заявка на эту поездку.';
@@ -251,16 +263,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String get errorInvalidTransition => 'Это бронирование уже нельзя изменить.';
 
   @override
-  String get errorReviewNotAllowed => 'Отзыв можно оставить только после завершённой поездки.';
+  String get errorReviewNotAllowed =>
+      'Отзыв можно оставить только после завершённой поездки.';
 
   @override
   String get errorReviewExists => 'Вы уже оставили отзыв об этой поездке.';
 
   @override
-  String get errorSeatsBelowBooked => 'Мест не может быть меньше уже подтверждённых.';
+  String get errorSeatsBelowBooked =>
+      'Мест не может быть меньше уже подтверждённых.';
 
   @override
-  String get errorTripHasBookings => 'Это нельзя изменить, пока у поездки есть заявки или пассажиры.';
+  String get errorTripHasBookings =>
+      'Это нельзя изменить, пока у поездки есть заявки или пассажиры.';
 
   @override
   String get errorPhoneTaken => 'Этот номер уже используется другим аккаунтом.';
@@ -269,19 +284,23 @@ class AppLocalizationsRu extends AppLocalizations {
   String get errorLocationInactive => 'Одно из мест недоступно.';
 
   @override
-  String get errorContactUnavailable => 'Номер телефона показывается только после подтверждения заявки.';
+  String get errorContactUnavailable =>
+      'Номер телефона показывается только после подтверждения заявки.';
 
   @override
   String get errorUserUnavailable => 'Поездка с этим пользователем недоступна.';
 
   @override
-  String get errorFileTooLarge => 'Фото слишком большое. Выберите файл до 5 МБ.';
+  String get errorFileTooLarge =>
+      'Фото слишком большое. Выберите файл до 5 МБ.';
 
   @override
-  String get errorUnsupportedMedia => 'Выберите фото в формате JPEG, PNG или WebP.';
+  String get errorUnsupportedMedia =>
+      'Выберите фото в формате JPEG, PNG или WebP.';
 
   @override
-  String get errorRateLimited => 'Слишком много попыток. Подождите немного и попробуйте снова.';
+  String get errorRateLimited =>
+      'Слишком много попыток. Подождите немного и попробуйте снова.';
 
   @override
   String get errorInvalidPhone => 'Введите мобильный номер Туркменистана.';
@@ -290,7 +309,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get errorInvalidCode => 'Код неверный или устарел.';
 
   @override
-  String get errorServer => 'Сервер не смог обработать запрос. Попробуйте позже.';
+  String get errorServer =>
+      'Сервер не смог обработать запрос. Попробуйте позже.';
 
   @override
   String homeGreeting(String name) {
@@ -325,13 +345,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get homeRecent => 'Недавно опубликованные';
 
   @override
-  String get homeNoRecent => 'Пока нет предстоящих поездок. Опубликуйте первую!';
+  String get homeNoRecent =>
+      'Пока нет предстоящих поездок. Опубликуйте первую!';
 
   @override
   String get homePublishTitle => 'Едете куда-то?';
 
   @override
-  String get homePublishSubtitle => 'Предложите свободные места в машине и разделите дорогу.';
+  String get homePublishSubtitle =>
+      'Предложите свободные места в машине и разделите дорогу.';
 
   @override
   String get homePublishButton => 'Опубликовать поездку';
@@ -364,7 +386,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get searchTitle => 'Найти поездку';
 
   @override
-  String get searchAnywhere => 'Любое место';
+  String get searchAnywhereFrom => 'Любое место';
+
+  @override
+  String get searchAnywhereTo => 'Любое место';
 
   @override
   String get searchFilters => 'Фильтры';
@@ -376,7 +401,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get searchEmptyTitle => 'Поездок не найдено';
 
   @override
-  String get searchEmptySubtitle => 'Попробуйте другую дату, меньше мест или соседний город.';
+  String get searchEmptySubtitle =>
+      'Попробуйте другую дату, меньше мест или соседний город.';
 
   @override
   String get sortDeparture => 'Раньше отправление';
@@ -549,7 +575,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get tripPlate => 'Госномер';
 
   @override
-  String get tripPlateHidden => 'Госномер показывается после того, как водитель подтвердит заявку.';
+  String get tripPlateHidden =>
+      'Госномер показывается после того, как водитель подтвердит заявку.';
 
   @override
   String get tripYourOwn => 'Это ваша поездка';
@@ -558,7 +585,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get tripManageRequests => 'Управлять заявками';
 
   @override
-  String get tripPaymentNote => 'Оплата — напрямую водителю. Ýolugra не проводит платежи.';
+  String get tripPaymentNote =>
+      'Оплата — напрямую водителю. Ýolugra не проводит платежи.';
 
   @override
   String get tripStopPickupOnly => 'Только посадка';
@@ -610,10 +638,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get bookSubmit => 'Отправить заявку';
 
   @override
-  String get bookNote => 'Место подтверждается только после ответа водителя. После этого станет виден его номер.';
+  String get bookNote =>
+      'Место подтверждается только после ответа водителя. После этого станет виден его номер.';
 
   @override
-  String get bookSent => 'Заявка отправлена. Мы сообщим, когда водитель ответит.';
+  String get bookSent =>
+      'Заявка отправлена. Мы сообщим, когда водитель ответит.';
 
   @override
   String get bookViewRequest => 'Моя заявка';
@@ -838,19 +868,22 @@ class AppLocalizationsRu extends AppLocalizations {
   String get publishChooseVehicle => 'На какой машине вы едете?';
 
   @override
-  String get publishNoVehicles => 'Добавьте машину, чтобы пассажиры могли её узнать.';
+  String get publishNoVehicles =>
+      'Добавьте машину, чтобы пассажиры могли её узнать.';
 
   @override
   String get publishSeats => 'Мест для пассажиров';
 
   @override
-  String get publishSeatsHint => 'Считайте только пассажирские места, без места водителя.';
+  String get publishSeatsHint =>
+      'Считайте только пассажирские места, без места водителя.';
 
   @override
   String get publishPrice => 'Цена за место, ман.';
 
   @override
-  String get publishPriceHint => 'Оставьте пустым, чтобы договориться с пассажирами';
+  String get publishPriceHint =>
+      'Оставьте пустым, чтобы договориться с пассажирами';
 
   @override
   String get publishNegotiable => 'Цена договорная';
@@ -875,7 +908,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get publishSuccess => 'Поездка опубликована';
 
   @override
-  String get publishComfortHint => 'Всё необязательно. Пассажиры увидят только то, что вы выберете.';
+  String get publishComfortHint =>
+      'Всё необязательно. Пассажиры увидят только то, что вы выберете.';
 
   @override
   String get vehiclesTitle => 'Мои машины';
@@ -905,7 +939,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get vehiclePlate => 'Госномер';
 
   @override
-  String get vehiclePlateNote => 'Госномер видят только подтверждённые пассажиры.';
+  String get vehiclePlateNote =>
+      'Госномер видят только подтверждённые пассажиры.';
 
   @override
   String get vehicleYear => 'Год выпуска';
@@ -962,7 +997,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get myTripsHistory => 'История';
 
   @override
-  String get myTripsEmptyDriver => 'У вас нет предстоящих поездок в роли водителя.';
+  String get myTripsEmptyDriver =>
+      'У вас нет предстоящих поездок в роли водителя.';
 
   @override
   String get myTripsEmptyPassenger => 'У вас нет предстоящих бронирований.';
@@ -1007,7 +1043,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get manageOther => 'Прочие заявки';
 
   @override
-  String get manageNoRequests => 'Заявок пока нет. Мы сообщим, когда пассажир запросит место.';
+  String get manageNoRequests =>
+      'Заявок пока нет. Мы сообщим, когда пассажир запросит место.';
 
   @override
   String get manageAccept => 'Принять';
@@ -1022,19 +1059,22 @@ class AppLocalizationsRu extends AppLocalizations {
   String get manageCancelBooking => 'Отменить бронирование';
 
   @override
-  String get manageCancelBookingConfirm => 'Отменить бронирование пассажира? Он получит уведомление.';
+  String get manageCancelBookingConfirm =>
+      'Отменить бронирование пассажира? Он получит уведомление.';
 
   @override
   String get manageCancelTrip => 'Отменить поездку';
 
   @override
-  String get manageCancelTripConfirm => 'Отменить всю поездку? Все пассажиры и заявки будут отменены и уведомлены.';
+  String get manageCancelTripConfirm =>
+      'Отменить всю поездку? Все пассажиры и заявки будут отменены и уведомлены.';
 
   @override
   String get manageCompleteTrip => 'Завершить поездку';
 
   @override
-  String get manageCompleteConfirm => 'Отметить поездку завершённой? Пассажиры смогут оставить отзыв.';
+  String get manageCompleteConfirm =>
+      'Отметить поездку завершённой? Пассажиры смогут оставить отзыв.';
 
   @override
   String get manageEditTrip => 'Изменить поездку';
@@ -1063,7 +1103,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get editTripTitle => 'Изменить поездку';
 
   @override
-  String get editTripScheduleLocked => 'Дату и время можно изменить, только пока у поездки нет заявок.';
+  String get editTripScheduleLocked =>
+      'Дату и время можно изменить, только пока у поездки нет заявок.';
 
   @override
   String get editTripSaved => 'Поездка обновлена. Пассажиры уведомлены.';
@@ -1084,13 +1125,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get bookingCallPassenger => 'Позвонить пассажиру';
 
   @override
-  String get bookingContactHidden => 'Номер телефона появится после того, как водитель подтвердит заявку.';
+  String get bookingContactHidden =>
+      'Номер телефона появится после того, как водитель подтвердит заявку.';
 
   @override
   String get bookingCancel => 'Отменить бронирование';
 
   @override
-  String get bookingCancelConfirm => 'Отменить бронирование? Водитель получит уведомление.';
+  String get bookingCancelConfirm =>
+      'Отменить бронирование? Водитель получит уведомление.';
 
   @override
   String get bookingCancelled => 'Бронирование отменено';
@@ -1207,7 +1250,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get changePhoneTitle => 'Смена номера телефона';
 
   @override
-  String get changePhoneSubtitle => 'Мы отправим код на новый номер. Аккаунт и поездки останутся прежними.';
+  String get changePhoneSubtitle =>
+      'Мы отправим код на новый номер. Аккаунт и поездки останутся прежними.';
 
   @override
   String get changePhoneNew => 'Новый номер мобильного';
@@ -1232,7 +1276,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsNews => 'Новости и предложения';
 
   @override
-  String get settingsNewsHint => 'Иногда — новости Ýolugra. Уведомления о бронированиях и поездках приходят всегда.';
+  String get settingsNewsHint =>
+      'Иногда — новости Ýolugra. Уведомления о бронированиях и поездках приходят всегда.';
 
   @override
   String get updateRequiredTitle => 'Нужно обновить приложение';
@@ -1245,7 +1290,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get updateAvailableTitle => 'Доступна новая версия';
 
   @override
-  String get updateAvailableText => 'Обновите Ýolugra, чтобы получить новые возможности и исправления.';
+  String get updateAvailableText =>
+      'Обновите Ýolugra, чтобы получить новые возможности и исправления.';
 
   @override
   String get updateNow => 'Обновить';
@@ -1349,13 +1395,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get deleteAccountTitle => 'Удаление аккаунта';
 
   @override
-  String get deleteAccountIntro => 'Аккаунт и связанные с ним данные удаляются сразу. Отменить это нельзя.';
+  String get deleteAccountIntro =>
+      'Аккаунт и связанные с ним данные удаляются сразу. Отменить это нельзя.';
 
   @override
   String get deleteAccountRemovedTitle => 'Что удаляется';
 
   @override
-  String get deleteAccountRemovedProfile => 'Номер телефона, имя, фото и текст о себе';
+  String get deleteAccountRemovedProfile =>
+      'Номер телефона, имя, фото и текст о себе';
 
   @override
   String get deleteAccountRemovedVehicles => 'Ваши машины и их фото';
@@ -1368,7 +1416,8 @@ class AppLocalizationsRu extends AppLocalizations {
       'Тексты, которые вы написали: описания поездок, места встречи, сообщения водителям и тексты отзывов';
 
   @override
-  String get deleteAccountRemovedInbox => 'Уведомления и список заблокированных пользователей';
+  String get deleteAccountRemovedInbox =>
+      'Уведомления и список заблокированных пользователей';
 
   @override
   String get deleteAccountCancelled =>
@@ -1386,7 +1435,8 @@ class AppLocalizationsRu extends AppLocalizations {
       'Оценки, которые вы поставили другим, остаются в их рейтинге, без текста отзывов';
 
   @override
-  String get deleteAccountKeptReports => 'Жалобы, которые вы отправили на других пользователей';
+  String get deleteAccountKeptReports =>
+      'Жалобы, которые вы отправили на других пользователей';
 
   @override
   String get deleteAccountAfter =>
@@ -1396,7 +1446,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get deleteAccountButton => 'Удалить мой аккаунт';
 
   @override
-  String get deleteAccountConfirm => 'Удалить аккаунт навсегда? Отменить это нельзя.';
+  String get deleteAccountConfirm =>
+      'Удалить аккаунт навсегда? Отменить это нельзя.';
 
   @override
   String get deleteAccountDone => 'Аккаунт удалён';
@@ -1419,13 +1470,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get unblockDone => 'Пользователь разблокирован';
 
   @override
-  String get blockedBanner => 'Вы заблокировали этого пользователя. Вы не видите поездки друг друга.';
+  String get blockedBanner =>
+      'Вы заблокировали этого пользователя. Вы не видите поездки друг друга.';
 
   @override
   String get blockedUsersEmpty => 'Вы никого не заблокировали';
 
   @override
-  String get blockedUsersHint => 'Заблокировать пользователя можно из его профиля.';
+  String get blockedUsersHint =>
+      'Заблокировать пользователя можно из его профиля.';
 
   @override
   String get reportUser => 'Пожаловаться';
@@ -1481,7 +1534,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get reportSent => 'Жалоба отправлена. Мы рассматриваем каждую жалобу.';
 
   @override
-  String get reportNote => 'Жалоба уходит команде Ýolugra. Пользователь не получает о ней уведомления.';
+  String get reportNote =>
+      'Жалоба уходит команде Ýolugra. Пользователь не получает о ней уведомления.';
 
   @override
   String get legalTerms => 'Пользовательское соглашение';
@@ -1490,7 +1544,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get legalPrivacy => 'Политика конфиденциальности';
 
   @override
-  String get authLegalNote => 'Продолжая, вы принимаете пользовательское соглашение и политику конфиденциальности.';
+  String get authLegalNote =>
+      'Продолжая, вы принимаете пользовательское соглашение и политику конфиденциальности.';
 
   @override
   String get linkOpenError => 'Не удалось открыть ссылку';

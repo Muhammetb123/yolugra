@@ -136,9 +136,9 @@ class _RouteFields extends StatelessWidget {
           Expanded(
             child: Column(
               children: [
-                _PlaceButton(label: l.homeFrom, value: from, onTap: onPickFrom),
+                _PlaceButton(label: l.homeFrom, value: from, placeholder: l.searchAnywhereFrom, onTap: onPickFrom),
                 const Divider(),
-                _PlaceButton(label: l.homeTo, value: to, onTap: onPickTo),
+                _PlaceButton(label: l.homeTo, value: to, placeholder: l.searchAnywhereTo, onTap: onPickTo),
               ],
             ),
           ),
@@ -161,10 +161,13 @@ class _RouteFields extends StatelessWidget {
 
 /// A place label over its value, or a muted placeholder when no place is chosen.
 class _PlaceButton extends StatelessWidget {
-  const _PlaceButton({required this.label, required this.value, required this.onTap});
+  const _PlaceButton({required this.label, required this.value, required this.placeholder, required this.onTap});
 
   final String label;
   final String? value;
+
+  /// Shown muted while no place is chosen.
+  final String placeholder;
   final VoidCallback onTap;
 
   @override
@@ -183,7 +186,7 @@ class _PlaceButton extends StatelessWidget {
             children: [
               Text(label, style: theme.textTheme.labelMedium?.copyWith(color: muted)),
               Text(
-                value ?? context.l10n.searchAnywhere,
+                value ?? placeholder,
                 style: theme.textTheme.titleLarge?.copyWith(
                   fontWeight: FontWeight.w700,
                   color: value == null ? muted : null,
@@ -202,5 +205,5 @@ class _PlaceButton extends StatelessWidget {
 String routeTitle(BuildContext context, Location? from, Location? to) {
   final l = context.l10n;
   final lang = context.languageCode;
-  return '${from?.name(lang) ?? l.searchAnywhere} → ${to?.name(lang) ?? l.searchAnywhere}';
+  return '${from?.name(lang) ?? l.searchAnywhereFrom} → ${to?.name(lang) ?? l.searchAnywhereTo}';
 }

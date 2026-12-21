@@ -84,7 +84,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authWelcomeTitle => 'Travel together between cities';
 
   @override
-  String get authWelcomeSubtitle => 'Find a ride or offer free seats in your car. Sign in with your mobile number.';
+  String get authWelcomeSubtitle =>
+      'Find a ride or offer free seats in your car. Sign in with your mobile number.';
 
   @override
   String get authPhoneLabel => 'Mobile number';
@@ -96,7 +97,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authSendCode => 'Get code';
 
   @override
-  String get authSmsNote => 'We will send a one-time code by SMS. Never share it with anyone.';
+  String get authSmsNote =>
+      'We will send a one-time code by SMS. Never share it with anyone.';
 
   @override
   String get authCodeTitle => 'Enter the code';
@@ -152,7 +154,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get validationRequired => 'This field is required';
 
   @override
-  String get validationPhone => 'Enter a Turkmenistan mobile number: 8 digits starting with 6 or 7';
+  String get validationPhone =>
+      'Enter a Turkmenistan mobile number: 8 digits starting with 6 or 7';
 
   @override
   String get validationCode => 'Enter the 6-digit code';
@@ -174,34 +177,42 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get validationSameStops => 'Each city can appear on the route only once';
+  String get validationSameStops =>
+      'Each city can appear on the route only once';
 
   @override
-  String get validationRouteIncomplete => 'Choose the departure and destination cities';
+  String get validationRouteIncomplete =>
+      'Choose the departure and destination cities';
 
   @override
-  String get validationDepartureFuture => 'The departure time must be in the future';
+  String get validationDepartureFuture =>
+      'The departure time must be in the future';
 
   @override
-  String get validationDuration => 'The trip must last from 15 minutes to 48 hours';
+  String get validationDuration =>
+      'The trip must last from 15 minutes to 48 hours';
 
   @override
   String get validationVehicle => 'Choose a car';
 
   @override
-  String get validationSegment => 'Choose a pick-up point before the drop-off point';
+  String get validationSegment =>
+      'Choose a pick-up point before the drop-off point';
 
   @override
-  String get errorNetwork => 'No connection to the server. Check the internet and try again.';
+  String get errorNetwork =>
+      'No connection to the server. Check the internet and try again.';
 
   @override
-  String get errorTimeout => 'The server is taking too long to answer. Please try again.';
+  String get errorTimeout =>
+      'The server is taking too long to answer. Please try again.';
 
   @override
   String get errorUnknown => 'Something went wrong. Please try again.';
 
   @override
-  String get errorValidation => 'Some data is not valid. Please check the form.';
+  String get errorValidation =>
+      'Some data is not valid. Please check the form.';
 
   @override
   String get errorNotFound => 'Not found. It may have been removed.';
@@ -210,20 +221,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorForbidden => 'You are not allowed to do this.';
 
   @override
-  String get errorUnauthorized => 'Your session has ended. Please sign in again.';
+  String get errorUnauthorized =>
+      'Your session has ended. Please sign in again.';
 
   @override
   String get errorUserBlocked => 'This account cannot be used.';
 
   @override
-  String get errorProfileIncomplete => 'Add your first and last name to your profile first.';
+  String get errorProfileIncomplete =>
+      'Add your first and last name to your profile first.';
 
   @override
   String get errorTripOverlap =>
       'You already have a trip at this time. Your trips must not overlap and need a short break between them.';
 
   @override
-  String get errorInsufficientSeats => 'There are not enough free seats on this part of the route anymore.';
+  String get errorInsufficientSeats =>
+      'There are not enough free seats on this part of the route anymore.';
 
   @override
   String get errorTripNotActive => 'This trip is no longer available.';
@@ -235,10 +249,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorTripNotStarted => 'The trip has not started yet.';
 
   @override
-  String get errorBookingNotPending => 'This request has already been answered.';
+  String get errorBookingNotPending =>
+      'This request has already been answered.';
 
   @override
-  String get errorInvalidSegment => 'Choose a pick-up point that comes before the drop-off point.';
+  String get errorInvalidSegment =>
+      'Choose a pick-up point that comes before the drop-off point.';
 
   @override
   String get errorBookingExists => 'You already have a request for this trip.';
@@ -250,37 +266,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorInvalidTransition => 'This booking can no longer be changed.';
 
   @override
-  String get errorReviewNotAllowed => 'You can leave a review only after a completed trip.';
+  String get errorReviewNotAllowed =>
+      'You can leave a review only after a completed trip.';
 
   @override
   String get errorReviewExists => 'You have already reviewed this trip.';
 
   @override
-  String get errorSeatsBelowBooked => 'Seats cannot be fewer than the seats already accepted.';
+  String get errorSeatsBelowBooked =>
+      'Seats cannot be fewer than the seats already accepted.';
 
   @override
-  String get errorTripHasBookings => 'This cannot be changed while the trip has requests or passengers.';
+  String get errorTripHasBookings =>
+      'This cannot be changed while the trip has requests or passengers.';
 
   @override
-  String get errorPhoneTaken => 'This number is already used by another account.';
+  String get errorPhoneTaken =>
+      'This number is already used by another account.';
 
   @override
   String get errorLocationInactive => 'One of the places is not available.';
 
   @override
-  String get errorContactUnavailable => 'The phone number is shown only after the request is accepted.';
+  String get errorContactUnavailable =>
+      'The phone number is shown only after the request is accepted.';
 
   @override
   String get errorUserUnavailable => 'You cannot travel with this user.';
 
   @override
-  String get errorFileTooLarge => 'The photo is too large. Choose one up to 5 MB.';
+  String get errorFileTooLarge =>
+      'The photo is too large. Choose one up to 5 MB.';
 
   @override
   String get errorUnsupportedMedia => 'Choose a JPEG, PNG or WebP photo.';
 
   @override
-  String get errorRateLimited => 'Too many attempts. Please wait a moment and try again.';
+  String get errorRateLimited =>
+      'Too many attempts. Please wait a moment and try again.';
 
   @override
   String get errorInvalidPhone => 'Enter a Turkmenistan mobile number.';
@@ -289,7 +312,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorInvalidCode => 'The code is wrong or has expired.';
 
   @override
-  String get errorServer => 'The server could not process the request. Please try again later.';
+  String get errorServer =>
+      'The server could not process the request. Please try again later.';
 
   @override
   String homeGreeting(String name) {
@@ -324,13 +348,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeRecent => 'Recently published';
 
   @override
-  String get homeNoRecent => 'No upcoming trips yet. Be the first to publish one!';
+  String get homeNoRecent =>
+      'No upcoming trips yet. Be the first to publish one!';
 
   @override
   String get homePublishTitle => 'Driving somewhere?';
 
   @override
-  String get homePublishSubtitle => 'Offer the free seats in your car and share the road.';
+  String get homePublishSubtitle =>
+      'Offer the free seats in your car and share the road.';
 
   @override
   String get homePublishButton => 'Publish a trip';
@@ -363,7 +389,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchTitle => 'Find a ride';
 
   @override
-  String get searchAnywhere => 'Anywhere';
+  String get searchAnywhereFrom => 'Anywhere';
+
+  @override
+  String get searchAnywhereTo => 'Anywhere';
 
   @override
   String get searchFilters => 'Filters';
@@ -375,7 +404,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchEmptyTitle => 'No rides found';
 
   @override
-  String get searchEmptySubtitle => 'Try another date, fewer seats or a nearby city.';
+  String get searchEmptySubtitle =>
+      'Try another date, fewer seats or a nearby city.';
 
   @override
   String get sortDeparture => 'Earliest departure';
@@ -445,13 +475,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String seatsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count seats', one: '1 seat');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count seats',
+      one: '1 seat',
+    );
     return '$_temp0';
   }
 
   @override
   String passengersCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count passengers', one: '1 passenger');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count passengers',
+      one: '1 passenger',
+    );
     return '$_temp0';
   }
 
@@ -530,7 +570,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripPlate => 'Plate number';
 
   @override
-  String get tripPlateHidden => 'The plate number is shown after the driver accepts your request.';
+  String get tripPlateHidden =>
+      'The plate number is shown after the driver accepts your request.';
 
   @override
   String get tripYourOwn => 'This is your trip';
@@ -539,7 +580,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripManageRequests => 'Manage requests';
 
   @override
-  String get tripPaymentNote => 'Payment is arranged directly with the driver. Ýolugra does not process payments.';
+  String get tripPaymentNote =>
+      'Payment is arranged directly with the driver. Ýolugra does not process payments.';
 
   @override
   String get tripStopPickupOnly => 'Boarding only';
@@ -566,7 +608,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bookMessage => 'Message to the driver';
 
   @override
-  String get bookMessageHint => 'For example: I will wait at the bus station entrance';
+  String get bookMessageHint =>
+      'For example: I will wait at the bus station entrance';
 
   @override
   String bookFreeOnSegment(int count) {
@@ -593,7 +636,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your seat is confirmed only when the driver accepts the request. The driver\'s number becomes visible after that.';
 
   @override
-  String get bookSent => 'Request sent. We will notify you when the driver answers.';
+  String get bookSent =>
+      'Request sent. We will notify you when the driver answers.';
 
   @override
   String get bookViewRequest => 'View my request';
@@ -766,7 +810,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get publishMeetingPoint => 'Meeting point';
 
   @override
-  String get publishMeetingPointHint => 'Exact place, for example the bazaar entrance';
+  String get publishMeetingPointHint =>
+      'Exact place, for example the bazaar entrance';
 
   @override
   String get publishAddStop => 'Add a stop on the way';
@@ -818,13 +863,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get publishChooseVehicle => 'Which car are you driving?';
 
   @override
-  String get publishNoVehicles => 'Add your car so passengers can recognise it.';
+  String get publishNoVehicles =>
+      'Add your car so passengers can recognise it.';
 
   @override
   String get publishSeats => 'Seats for passengers';
 
   @override
-  String get publishSeatsHint => 'Count only passenger seats, without the driver\'s seat.';
+  String get publishSeatsHint =>
+      'Count only passenger seats, without the driver\'s seat.';
 
   @override
   String get publishPrice => 'Price per seat, TMT';
@@ -839,7 +886,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get publishDescription => 'Trip description';
 
   @override
-  String get publishDescriptionHint => 'For example: one short stop on the way, two large suitcases fit in the trunk';
+  String get publishDescriptionHint =>
+      'For example: one short stop on the way, two large suitcases fit in the trunk';
 
   @override
   String get publishConditions => 'Additional conditions';
@@ -854,7 +902,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get publishSuccess => 'Your trip is published';
 
   @override
-  String get publishComfortHint => 'All options are optional. Passengers see only what you choose.';
+  String get publishComfortHint =>
+      'All options are optional. Passengers see only what you choose.';
 
   @override
   String get vehiclesTitle => 'My cars';
@@ -884,7 +933,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vehiclePlate => 'Plate number';
 
   @override
-  String get vehiclePlateNote => 'Only passengers you accept see the plate number.';
+  String get vehiclePlateNote =>
+      'Only passengers you accept see the plate number.';
 
   @override
   String get vehicleYear => 'Year';
@@ -984,7 +1034,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get manageOther => 'Other requests';
 
   @override
-  String get manageNoRequests => 'No requests yet. We will notify you when a passenger asks for a seat.';
+  String get manageNoRequests =>
+      'No requests yet. We will notify you when a passenger asks for a seat.';
 
   @override
   String get manageAccept => 'Accept';
@@ -999,7 +1050,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get manageCancelBooking => 'Cancel booking';
 
   @override
-  String get manageCancelBookingConfirm => 'Cancel this passenger\'s booking? The passenger will be notified.';
+  String get manageCancelBookingConfirm =>
+      'Cancel this passenger\'s booking? The passenger will be notified.';
 
   @override
   String get manageCancelTrip => 'Cancel trip';
@@ -1012,7 +1064,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get manageCompleteTrip => 'Finish the trip';
 
   @override
-  String get manageCompleteConfirm => 'Mark the trip as completed? Passengers will be able to rate it.';
+  String get manageCompleteConfirm =>
+      'Mark the trip as completed? Passengers will be able to rate it.';
 
   @override
   String get manageEditTrip => 'Edit trip';
@@ -1041,7 +1094,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get editTripTitle => 'Edit trip';
 
   @override
-  String get editTripScheduleLocked => 'The date and time can be changed only while the trip has no requests.';
+  String get editTripScheduleLocked =>
+      'The date and time can be changed only while the trip has no requests.';
 
   @override
   String get editTripSaved => 'Trip updated. Passengers have been notified.';
@@ -1062,13 +1116,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bookingCallPassenger => 'Call the passenger';
 
   @override
-  String get bookingContactHidden => 'The phone number is shown after the driver accepts the request.';
+  String get bookingContactHidden =>
+      'The phone number is shown after the driver accepts the request.';
 
   @override
   String get bookingCancel => 'Cancel booking';
 
   @override
-  String get bookingCancelConfirm => 'Cancel your booking? The driver will be notified.';
+  String get bookingCancelConfirm =>
+      'Cancel your booking? The driver will be notified.';
 
   @override
   String get bookingCancelled => 'Booking cancelled';
@@ -1185,7 +1241,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get changePhoneTitle => 'Change phone number';
 
   @override
-  String get changePhoneSubtitle => 'We will send a code to the new number. Your account and trips stay the same.';
+  String get changePhoneSubtitle =>
+      'We will send a code to the new number. Your account and trips stay the same.';
 
   @override
   String get changePhoneNew => 'New mobile number';
@@ -1210,19 +1267,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsNews => 'News and offers';
 
   @override
-  String get settingsNewsHint => 'Occasional news from Ýolugra. Booking and trip notifications always arrive.';
+  String get settingsNewsHint =>
+      'Occasional news from Ýolugra. Booking and trip notifications always arrive.';
 
   @override
   String get updateRequiredTitle => 'Update required';
 
   @override
-  String get updateRequiredText => 'This version of Ýolugra is no longer supported. Update the app to continue.';
+  String get updateRequiredText =>
+      'This version of Ýolugra is no longer supported. Update the app to continue.';
 
   @override
   String get updateAvailableTitle => 'A new version is available';
 
   @override
-  String get updateAvailableText => 'Update Ýolugra to get the latest features and fixes.';
+  String get updateAvailableText =>
+      'Update Ýolugra to get the latest features and fixes.';
 
   @override
   String get updateNow => 'Update';
@@ -1313,7 +1373,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get userDeleted => 'Deleted user';
 
   @override
-  String get errorTripInProgress => 'A trip you are driving is on the way. Finish it first, then delete the account.';
+  String get errorTripInProgress =>
+      'A trip you are driving is on the way. Finish it first, then delete the account.';
 
   @override
   String get profileBlockedUsers => 'Blocked users';
@@ -1332,7 +1393,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteAccountRemovedTitle => 'What is deleted';
 
   @override
-  String get deleteAccountRemovedProfile => 'Your phone number, name, photo and the text about you';
+  String get deleteAccountRemovedProfile =>
+      'Your phone number, name, photo and the text about you';
 
   @override
   String get deleteAccountRemovedVehicles => 'Your cars and their photos';
@@ -1345,7 +1407,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Texts you wrote: trip descriptions, meeting points, messages to drivers and review comments';
 
   @override
-  String get deleteAccountRemovedInbox => 'Your notifications and your list of blocked users';
+  String get deleteAccountRemovedInbox =>
+      'Your notifications and your list of blocked users';
 
   @override
   String get deleteAccountCancelled =>
@@ -1359,19 +1422,22 @@ class AppLocalizationsEn extends AppLocalizations {
       'Past trips and bookings stay in the history of the people you travelled with. You appear there as “Deleted user”, with no name, photo or phone number';
 
   @override
-  String get deleteAccountKeptRatings => 'Ratings you gave to others stay in their rating, without your comments';
+  String get deleteAccountKeptRatings =>
+      'Ratings you gave to others stay in their rating, without your comments';
 
   @override
   String get deleteAccountKeptReports => 'Reports you sent about other users';
 
   @override
-  String get deleteAccountAfter => 'You can register again with the same number, but it will be a new, empty account.';
+  String get deleteAccountAfter =>
+      'You can register again with the same number, but it will be a new, empty account.';
 
   @override
   String get deleteAccountButton => 'Delete my account';
 
   @override
-  String get deleteAccountConfirm => 'Delete your account for good? This cannot be undone.';
+  String get deleteAccountConfirm =>
+      'Delete your account for good? This cannot be undone.';
 
   @override
   String get deleteAccountDone => 'Your account is deleted';
@@ -1394,7 +1460,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get unblockDone => 'User unblocked';
 
   @override
-  String get blockedBanner => 'You blocked this user. You do not see each other\'s trips.';
+  String get blockedBanner =>
+      'You blocked this user. You do not see each other\'s trips.';
 
   @override
   String get blockedUsersEmpty => 'You have not blocked anyone';
@@ -1456,7 +1523,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportSent => 'Report sent. We review every report.';
 
   @override
-  String get reportNote => 'The report goes to the Ýolugra team. The user does not get a notification about it.';
+  String get reportNote =>
+      'The report goes to the Ýolugra team. The user does not get a notification about it.';
 
   @override
   String get legalTerms => 'Terms of use';
@@ -1465,7 +1533,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get legalPrivacy => 'Privacy policy';
 
   @override
-  String get authLegalNote => 'By continuing you accept the terms of use and the privacy policy.';
+  String get authLegalNote =>
+      'By continuing you accept the terms of use and the privacy policy.';
 
   @override
   String get linkOpenError => 'Could not open the link';

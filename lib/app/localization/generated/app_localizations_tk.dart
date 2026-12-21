@@ -75,7 +75,7 @@ class AppLocalizationsTk extends AppLocalizations {
   String get commonSeeAll => 'Hemmesi';
 
   @override
-  String get commonKeep => 'Galdyr';
+  String get commonKeep => 'Ýok';
 
   @override
   String get commonLoadMore => 'Ýene görkez';
@@ -97,7 +97,8 @@ class AppLocalizationsTk extends AppLocalizations {
   String get authSendCode => 'Kod al';
 
   @override
-  String get authSmsNote => 'Size SMS arkaly bir gezeklik kod ibereris. Ony hiç kime aýtmaň.';
+  String get authSmsNote =>
+      'Size SMS arkaly bir gezeklik kod ibereris. Ony hiç kime aýtmaň.';
 
   @override
   String get authCodeTitle => 'Kody giriziň';
@@ -153,7 +154,8 @@ class AppLocalizationsTk extends AppLocalizations {
   String get validationRequired => 'Bu meýdany dolduryň';
 
   @override
-  String get validationPhone => 'Türkmenistanyň mobil belgisini giriziň: 6 ýa-da 7 bilen başlaýan 8 san';
+  String get validationPhone =>
+      'Türkmenistanyň mobil belgisini giriziň: 6 ýa-da 7 bilen başlaýan 8 san';
 
   @override
   String get validationCode => '6 sanly kody giriziň';
@@ -175,7 +177,8 @@ class AppLocalizationsTk extends AppLocalizations {
   }
 
   @override
-  String get validationSameStops => 'Her şäher ugurda diňe bir gezek bolup biler';
+  String get validationSameStops =>
+      'Her şäher ugurda diňe bir gezek bolup biler';
 
   @override
   String get validationRouteIncomplete => 'Ugraýan we barýan şäheriňizi saýlaň';
@@ -184,7 +187,8 @@ class AppLocalizationsTk extends AppLocalizations {
   String get validationDepartureFuture => 'Ugraýyş wagty geljekde bolmaly';
 
   @override
-  String get validationDuration => 'Syýahat 15 minutdan 48 sagada çenli dowam etmeli';
+  String get validationDuration =>
+      'Syýahat 15 minutdan 48 sagada çenli dowam etmeli';
 
   @override
   String get validationVehicle => 'Maşyny saýlaň';
@@ -193,10 +197,12 @@ class AppLocalizationsTk extends AppLocalizations {
   String get validationSegment => 'Münýän ýeriňiz düşýän ýeriňizden öň bolmaly';
 
   @override
-  String get errorNetwork => 'Serwer bilen aragatnaşyk ýok. Interneti barlap, gaýtadan synanyşyň.';
+  String get errorNetwork =>
+      'Serwer bilen aragatnaşyk ýok. Interneti barlap, gaýtadan synanyşyň.';
 
   @override
-  String get errorTimeout => 'Serwer köp wagtlap jogap bermeýär. Gaýtadan synanyşyň.';
+  String get errorTimeout =>
+      'Serwer köp wagtlap jogap bermeýär. Gaýtadan synanyşyň.';
 
   @override
   String get errorUnknown => 'Bir zat nädogry boldy. Gaýtadan synanyşyň.';
@@ -217,14 +223,16 @@ class AppLocalizationsTk extends AppLocalizations {
   String get errorUserBlocked => 'Bu hasaby ulanyp bolmaýar.';
 
   @override
-  String get errorProfileIncomplete => 'Ilki profiliňize adyňyzy we familiýaňyzy goşuň.';
+  String get errorProfileIncomplete =>
+      'Ilki profiliňize adyňyzy we familiýaňyzy goşuň.';
 
   @override
   String get errorTripOverlap =>
       'Bu wagtda sizde eýýäm syýahat bar. Syýahatlaryňyz biri-birine gabat gelmeli däl we olaryň arasynda gysga arakesme gerek.';
 
   @override
-  String get errorInsufficientSeats => 'Ugruň bu böleginde indi ýeterlik boş orun ýok.';
+  String get errorInsufficientSeats =>
+      'Ugruň bu böleginde indi ýeterlik boş orun ýok.';
 
   @override
   String get errorTripNotActive => 'Bu syýahat indi elýeterli däl.';
@@ -239,7 +247,8 @@ class AppLocalizationsTk extends AppLocalizations {
   String get errorBookingNotPending => 'Bu haýyşa eýýäm jogap berildi.';
 
   @override
-  String get errorInvalidSegment => 'Münýän ýeriňizi düşýän ýeriňizden öň saýlaň.';
+  String get errorInvalidSegment =>
+      'Münýän ýeriňizi düşýän ýeriňizden öň saýlaň.';
 
   @override
   String get errorBookingExists => 'Bu syýahat üçin sizde eýýäm haýyş bar.';
@@ -251,16 +260,19 @@ class AppLocalizationsTk extends AppLocalizations {
   String get errorInvalidTransition => 'Bu brony indi üýtgedip bolmaýar.';
 
   @override
-  String get errorReviewNotAllowed => 'Diňe tamamlanan syýahatdan soň syn galdyryp bolýar.';
+  String get errorReviewNotAllowed =>
+      'Diňe tamamlanan syýahatdan soň syn galdyryp bolýar.';
 
   @override
   String get errorReviewExists => 'Siz bu syýahata eýýäm baha berdiňiz.';
 
   @override
-  String get errorSeatsBelowBooked => 'Orun sany tassyklanan orunlardan az bolup bilmez.';
+  String get errorSeatsBelowBooked =>
+      'Orun sany tassyklanan orunlardan az bolup bilmez.';
 
   @override
-  String get errorTripHasBookings => 'Syýahatda haýyşlar ýa-da ýolagçylar barka muny üýtgedip bolmaýar.';
+  String get errorTripHasBookings =>
+      'Syýahatda haýyşlar ýa-da ýolagçylar barka muny üýtgedip bolmaýar.';
 
   @override
   String get errorPhoneTaken => 'Bu belgi başga hasapda ulanylýar.';
@@ -269,7 +281,8 @@ class AppLocalizationsTk extends AppLocalizations {
   String get errorLocationInactive => 'Ýerleriň biri elýeterli däl.';
 
   @override
-  String get errorContactUnavailable => 'Telefon belgisi diňe haýyş tassyklanandan soň görünýär.';
+  String get errorContactUnavailable =>
+      'Telefon belgisi diňe haýyş tassyklanandan soň görünýär.';
 
   @override
   String get errorUserUnavailable => 'Bu ulanyjy bilen syýahat edip bolmaýar.';
@@ -281,7 +294,8 @@ class AppLocalizationsTk extends AppLocalizations {
   String get errorUnsupportedMedia => 'JPEG, PNG ýa-da WebP suraty saýlaň.';
 
   @override
-  String get errorRateLimited => 'Gaty köp synanyşyk. Biraz garaşyp, gaýtadan synanyşyň.';
+  String get errorRateLimited =>
+      'Gaty köp synanyşyk. Biraz garaşyp, gaýtadan synanyşyň.';
 
   @override
   String get errorInvalidPhone => 'Türkmenistanyň mobil belgisini giriziň.';
@@ -290,7 +304,8 @@ class AppLocalizationsTk extends AppLocalizations {
   String get errorInvalidCode => 'Kod nädogry ýa-da möhleti geçdi.';
 
   @override
-  String get errorServer => 'Serwer haýyşy ýerine ýetirip bilmedi. Soňrak synanyşyň.';
+  String get errorServer =>
+      'Serwer haýyşy ýerine ýetirip bilmedi. Soňrak synanyşyň.';
 
   @override
   String homeGreeting(String name) {
@@ -316,7 +331,7 @@ class AppLocalizationsTk extends AppLocalizations {
   String get homePassengers => 'Ýolagçylar';
 
   @override
-  String get homeSearch => 'Syýahat tap';
+  String get homeSearch => 'Syýahat gözle';
 
   @override
   String get homeUpcoming => 'Ýakyn syýahatlaryňyz';
@@ -325,13 +340,15 @@ class AppLocalizationsTk extends AppLocalizations {
   String get homeRecent => 'Täze goşulanlar';
 
   @override
-  String get homeNoRecent => 'Häzirlikçe geljekki syýahat ýok. Birinji bolup goşuň!';
+  String get homeNoRecent =>
+      'Häzirlikçe geljekki syýahat ýok. Birinji bolup goşuň!';
 
   @override
   String get homePublishTitle => 'Bir ýere barýarsyňyzmy?';
 
   @override
-  String get homePublishSubtitle => 'Maşynyňyzdaky boş orunlary hödürläň we ýoly paýlaşyň.';
+  String get homePublishSubtitle =>
+      'Maşynyňyzdaky boş orunlary hödürläň we ýoly paýlaşyň.';
 
   @override
   String get homePublishButton => 'Syýahat goş';
@@ -361,10 +378,13 @@ class AppLocalizationsTk extends AppLocalizations {
   String get locationWholeWelayat => 'Tutuş welaýat';
 
   @override
-  String get searchTitle => 'Syýahat tap';
+  String get searchTitle => 'Syýahat gözle';
 
   @override
-  String get searchAnywhere => 'Islendik ýer';
+  String get searchAnywhereFrom => 'Islendik ýerden';
+
+  @override
+  String get searchAnywhereTo => 'Islendik ýere';
 
   @override
   String get searchFilters => 'Süzgüçler';
@@ -376,7 +396,8 @@ class AppLocalizationsTk extends AppLocalizations {
   String get searchEmptyTitle => 'Syýahat tapylmady';
 
   @override
-  String get searchEmptySubtitle => 'Başga senäni, azrak orny ýa-da golaýdaky şäheri synap görüň.';
+  String get searchEmptySubtitle =>
+      'Başga senäni, azrak orny ýa-da golaýdaky şäheri synap görüň.';
 
   @override
   String get sortDeparture => 'Ilki ugraýanlar';
@@ -434,7 +455,12 @@ class AppLocalizationsTk extends AppLocalizations {
 
   @override
   String seatsLeft(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count boş orun', zero: 'Boş orun ýok');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count boş orun',
+      zero: 'Boş orun ýok',
+    );
     return '$_temp0';
   }
 
@@ -475,7 +501,7 @@ class AppLocalizationsTk extends AppLocalizations {
   }
 
   @override
-  String get newDriver => 'Ýolugra-da täze';
+  String get newDriver => 'Ýolugrada täze';
 
   @override
   String get tripTitle => 'Syýahat';
@@ -522,7 +548,8 @@ class AppLocalizationsTk extends AppLocalizations {
   String get tripPlate => 'Belgisi';
 
   @override
-  String get tripPlateHidden => 'Maşynyň belgisi sürüji haýyşyňyzy tassyklandan soň görünýär.';
+  String get tripPlateHidden =>
+      'Maşynyň belgisi sürüji haýyşyňyzy tassyklandan soň görünýär.';
 
   @override
   String get tripYourOwn => 'Bu siziň syýahatyňyz';
@@ -531,7 +558,8 @@ class AppLocalizationsTk extends AppLocalizations {
   String get tripManageRequests => 'Haýyşlary dolandyr';
 
   @override
-  String get tripPaymentNote => 'Töleg göni sürüji bilen ylalaşylýar. Ýolugra töleg kabul etmeýär.';
+  String get tripPaymentNote =>
+      'Töleg göni sürüji bilen ylalaşylýar. Ýolugra töleg kabul etmeýär.';
 
   @override
   String get tripStopPickupOnly => 'Diňe münmek';
@@ -558,7 +586,8 @@ class AppLocalizationsTk extends AppLocalizations {
   String get bookMessage => 'Sürüjä hat';
 
   @override
-  String get bookMessageHint => 'Mysal üçin: awtomenziliň girelgesinde garaşaryn';
+  String get bookMessageHint =>
+      'Mysal üçin: awtomenziliň girelgesinde garaşaryn';
 
   @override
   String bookFreeOnSegment(int count) {
@@ -580,10 +609,12 @@ class AppLocalizationsTk extends AppLocalizations {
   String get bookSubmit => 'Haýyş iber';
 
   @override
-  String get bookNote => 'Orun diňe sürüji haýyşy tassyklandan soň berilýär. Şondan soň onuň belgisi görüner.';
+  String get bookNote =>
+      'Orun diňe sürüji haýyşy tassyklandan soň berilýär. Şondan soň onuň belgisi görüner.';
 
   @override
-  String get bookSent => 'Haýyş iberildi. Sürüji jogap berende size habar bereris.';
+  String get bookSent =>
+      'Haýyş iberildi. Sürüji jogap berende size habar bereris.';
 
   @override
   String get bookViewRequest => 'Meniň haýyşym';
@@ -756,7 +787,8 @@ class AppLocalizationsTk extends AppLocalizations {
   String get publishMeetingPoint => 'Duşuşyk ýeri';
 
   @override
-  String get publishMeetingPointHint => 'Takyk ýer, mysal üçin bazaryň girelgesi';
+  String get publishMeetingPointHint =>
+      'Takyk ýer, mysal üçin bazaryň girelgesi';
 
   @override
   String get publishAddStop => 'Ýoluň ugrunda duralga goş';
@@ -814,7 +846,8 @@ class AppLocalizationsTk extends AppLocalizations {
   String get publishSeats => 'Ýolagçylar üçin orun';
 
   @override
-  String get publishSeatsHint => 'Diňe ýolagçy orunlaryny sanaň, sürüjiniň ornuny goşmaň.';
+  String get publishSeatsHint =>
+      'Diňe ýolagçy orunlaryny sanaň, sürüjiniň ornuny goşmaň.';
 
   @override
   String get publishPrice => 'Bir orun üçin baha, manat';
@@ -829,7 +862,8 @@ class AppLocalizationsTk extends AppLocalizations {
   String get publishDescription => 'Syýahatyň beýany';
 
   @override
-  String get publishDescriptionHint => 'Mysal üçin: ýolda bir gysga duralga, ýük bölüminde iki uly çemodan ýerleşýär';
+  String get publishDescriptionHint =>
+      'Mysal üçin: ýolda bir gysga duralga, ýük bölüminde iki uly çemodan ýerleşýär';
 
   @override
   String get publishConditions => 'Goşmaça şertler';
@@ -844,7 +878,8 @@ class AppLocalizationsTk extends AppLocalizations {
   String get publishSuccess => 'Syýahatyňyz goşuldy';
 
   @override
-  String get publishComfortHint => 'Hemmesi hökman däl. Ýolagçylar diňe siziň saýlanyňyzy görer.';
+  String get publishComfortHint =>
+      'Hemmesi hökman däl. Ýolagçylar diňe siziň saýlanyňyzy görer.';
 
   @override
   String get vehiclesTitle => 'Maşynlarym';
@@ -874,7 +909,8 @@ class AppLocalizationsTk extends AppLocalizations {
   String get vehiclePlate => 'Belgisi';
 
   @override
-  String get vehiclePlateNote => 'Maşynyň belgisini diňe tassyklanan ýolagçylar görýär.';
+  String get vehiclePlateNote =>
+      'Maşynyň belgisini diňe tassyklanan ýolagçylar görýär.';
 
   @override
   String get vehicleYear => 'Öndürilen ýyly';
@@ -968,7 +1004,8 @@ class AppLocalizationsTk extends AppLocalizations {
   String get manageOther => 'Beýleki haýyşlar';
 
   @override
-  String get manageNoRequests => 'Häzirlikçe haýyş ýok. Ýolagçy orun soranda size habar bereris.';
+  String get manageNoRequests =>
+      'Häzirlikçe haýyş ýok. Ýolagçy orun soranda size habar bereris.';
 
   @override
   String get manageAccept => 'Kabul et';
@@ -983,7 +1020,8 @@ class AppLocalizationsTk extends AppLocalizations {
   String get manageCancelBooking => 'Brony ýatyr';
 
   @override
-  String get manageCancelBookingConfirm => 'Ýolagçynyň bronuny ýatyrmalymy? Oňa habar iberiler.';
+  String get manageCancelBookingConfirm =>
+      'Ýolagçynyň bronuny ýatyrmalymy? Oňa habar iberiler.';
 
   @override
   String get manageCancelTrip => 'Syýahaty ýatyr';
@@ -996,7 +1034,8 @@ class AppLocalizationsTk extends AppLocalizations {
   String get manageCompleteTrip => 'Syýahaty tamamla';
 
   @override
-  String get manageCompleteConfirm => 'Syýahaty tamamlanan diýip bellemelimi? Ýolagçylar baha berip bilerler.';
+  String get manageCompleteConfirm =>
+      'Syýahaty tamamlanan diýip bellemelimi? Ýolagçylar baha berip bilerler.';
 
   @override
   String get manageEditTrip => 'Syýahaty üýtget';
@@ -1025,7 +1064,8 @@ class AppLocalizationsTk extends AppLocalizations {
   String get editTripTitle => 'Syýahaty üýtget';
 
   @override
-  String get editTripScheduleLocked => 'Senäni we wagty diňe syýahatda haýyş ýok wagty üýtgedip bolýar.';
+  String get editTripScheduleLocked =>
+      'Senäni we wagty diňe syýahatda haýyş ýok wagty üýtgedip bolýar.';
 
   @override
   String get editTripSaved => 'Syýahat täzelendi. Ýolagçylara habar berildi.';
@@ -1046,13 +1086,15 @@ class AppLocalizationsTk extends AppLocalizations {
   String get bookingCallPassenger => 'Ýolagça jaň et';
 
   @override
-  String get bookingContactHidden => 'Telefon belgisi sürüji haýyşy tassyklandan soň görüner.';
+  String get bookingContactHidden =>
+      'Telefon belgisi sürüji haýyşy tassyklandan soň görüner.';
 
   @override
   String get bookingCancel => 'Brony ýatyr';
 
   @override
-  String get bookingCancelConfirm => 'Bronuňyzy ýatyrmalymy? Sürüjä habar iberiler.';
+  String get bookingCancelConfirm =>
+      'Bronuňyzy ýatyrmalymy? Sürüjä habar iberiler.';
 
   @override
   String get bookingCancelled => 'Bron ýatyryldy';
@@ -1169,7 +1211,8 @@ class AppLocalizationsTk extends AppLocalizations {
   String get changePhoneTitle => 'Telefon belgisini çalyşmak';
 
   @override
-  String get changePhoneSubtitle => 'Täze belgä kod ibereris. Hasabyňyz we syýahatlaryňyz şol bolşy ýaly galar.';
+  String get changePhoneSubtitle =>
+      'Täze belgä kod ibereris. Hasabyňyz we syýahatlaryňyz şol bolşy ýaly galar.';
 
   @override
   String get changePhoneNew => 'Täze mobil belgi';
@@ -1194,19 +1237,22 @@ class AppLocalizationsTk extends AppLocalizations {
   String get settingsNews => 'Täzelikler we teklipler';
 
   @override
-  String get settingsNewsHint => 'Wagtal-wagtal Ýolugra täzelikleri. Bron we syýahat habarlary hemişe gelýär.';
+  String get settingsNewsHint =>
+      'Wagtal-wagtal Ýolugra täzelikleri. Bron we syýahat habarlary hemişe gelýär.';
 
   @override
   String get updateRequiredTitle => 'Programmany täzelemeli';
 
   @override
-  String get updateRequiredText => 'Ýolugra-nyň bu wersiýasy indi goldanylmaýar. Dowam etmek üçin programmany täzeläň.';
+  String get updateRequiredText =>
+      'Ýolugra-nyň bu wersiýasy indi goldanylmaýar. Dowam etmek üçin programmany täzeläň.';
 
   @override
   String get updateAvailableTitle => 'Täze wersiýa elýeterli';
 
   @override
-  String get updateAvailableText => 'Täze mümkinçilikleri we düzedişleri almak üçin Ýolugra-ny täzeläň.';
+  String get updateAvailableText =>
+      'Täze mümkinçilikleri we düzedişleri almak üçin Ýolugra-ny täzeläň.';
 
   @override
   String get updateNow => 'Täzele';
@@ -1297,7 +1343,8 @@ class AppLocalizationsTk extends AppLocalizations {
   String get userDeleted => 'Pozulan ulanyjy';
 
   @override
-  String get errorTripInProgress => 'Sürüji bolan syýahatyňyz häzir ýolda. Ilki ony tamamlaň, soň hasaby pozuň.';
+  String get errorTripInProgress =>
+      'Sürüji bolan syýahatyňyz häzir ýolda. Ilki ony tamamlaň, soň hasaby pozuň.';
 
   @override
   String get profileBlockedUsers => 'Bloklanan ulanyjylar';
@@ -1316,7 +1363,8 @@ class AppLocalizationsTk extends AppLocalizations {
   String get deleteAccountRemovedTitle => 'Näme pozulýar';
 
   @override
-  String get deleteAccountRemovedProfile => 'Telefon belgiňiz, adyňyz, suratyňyz we özüňiz barada ýazgyňyz';
+  String get deleteAccountRemovedProfile =>
+      'Telefon belgiňiz, adyňyz, suratyňyz we özüňiz barada ýazgyňyz';
 
   @override
   String get deleteAccountRemovedVehicles => 'Maşynlaryňyz we olaryň suratlary';
@@ -1329,7 +1377,8 @@ class AppLocalizationsTk extends AppLocalizations {
       'Ýazan tekstleriňiz: syýahatlaryň beýany, duşuşyk ýerleri, sürüjilere ýazan hatlaryňyz we synlaryňyzyň teksti';
 
   @override
-  String get deleteAccountRemovedInbox => 'Habarlaryňyz we bloklan ulanyjylaryňyzyň sanawy';
+  String get deleteAccountRemovedInbox =>
+      'Habarlaryňyz we bloklan ulanyjylaryňyzyň sanawy';
 
   @override
   String get deleteAccountCancelled =>
@@ -1347,16 +1396,19 @@ class AppLocalizationsTk extends AppLocalizations {
       'Beýlekilere goýan bahalaryňyz olaryň bahasynda galýar, ýöne synlaryňyzyň teksti bolmaýar';
 
   @override
-  String get deleteAccountKeptReports => 'Beýleki ulanyjylar barada iberen şikaýatlaryňyz';
+  String get deleteAccountKeptReports =>
+      'Beýleki ulanyjylar barada iberen şikaýatlaryňyz';
 
   @override
-  String get deleteAccountAfter => 'Şol bir belgi bilen täzeden hasap açyp bilersiňiz, ýöne ol täze, boş hasap bolar.';
+  String get deleteAccountAfter =>
+      'Şol bir belgi bilen täzeden hasap açyp bilersiňiz, ýöne ol täze, boş hasap bolar.';
 
   @override
   String get deleteAccountButton => 'Hasabymy poz';
 
   @override
-  String get deleteAccountConfirm => 'Hasabyňyzy hemişelik pozmalymy? Muny yzyna gaýtaryp bolmaýar.';
+  String get deleteAccountConfirm =>
+      'Hasabyňyzy hemişelik pozmalymy? Muny yzyna gaýtaryp bolmaýar.';
 
   @override
   String get deleteAccountDone => 'Hasabyňyz pozuldy';
@@ -1379,7 +1431,8 @@ class AppLocalizationsTk extends AppLocalizations {
   String get unblockDone => 'Ulanyjy blokdan aýryldy';
 
   @override
-  String get blockedBanner => 'Siz bu ulanyjyny blokladyňyz. Biri-biriňiziň syýahatlaryňyzy görmeýärsiňiz.';
+  String get blockedBanner =>
+      'Siz bu ulanyjyny blokladyňyz. Biri-biriňiziň syýahatlaryňyzy görmeýärsiňiz.';
 
   @override
   String get blockedUsersEmpty => 'Siz hiç kimi bloklamadyňyz';
@@ -1414,7 +1467,8 @@ class AppLocalizationsTk extends AppLocalizations {
   String get reportReasonNoShow => 'Syýahata gelmedi';
 
   @override
-  String get reportReasonUnsafe => 'Howply sürmek ýa-da özüni howply alyp barmak';
+  String get reportReasonUnsafe =>
+      'Howply sürmek ýa-da özüni howply alyp barmak';
 
   @override
   String get reportReasonFakeProfile => 'Galp profil';
@@ -1438,10 +1492,12 @@ class AppLocalizationsTk extends AppLocalizations {
   String get reportSubmit => 'Şikaýaty iber';
 
   @override
-  String get reportSent => 'Şikaýat iberildi. Biz her şikaýaty gözden geçirýäris.';
+  String get reportSent =>
+      'Şikaýat iberildi. Biz her şikaýaty gözden geçirýäris.';
 
   @override
-  String get reportNote => 'Şikaýat Ýolugra toparyna barýar. Ulanyjy bu barada habar almaýar.';
+  String get reportNote =>
+      'Şikaýat Ýolugra toparyna barýar. Ulanyjy bu barada habar almaýar.';
 
   @override
   String get legalTerms => 'Ulanyş şertleri';
@@ -1450,7 +1506,8 @@ class AppLocalizationsTk extends AppLocalizations {
   String get legalPrivacy => 'Gizlinlik syýasaty';
 
   @override
-  String get authLegalNote => 'Dowam etmek bilen siz ulanyş şertlerini we gizlinlik syýasatyny kabul edýärsiňiz.';
+  String get authLegalNote =>
+      'Dowam etmek bilen siz ulanyş şertlerini we gizlinlik syýasatyny kabul edýärsiňiz.';
 
   @override
   String get linkOpenError => 'Baglanyşygy açyp bolmady';
