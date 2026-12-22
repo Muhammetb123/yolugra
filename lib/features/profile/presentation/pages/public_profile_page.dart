@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../app/localization/l10n.dart';
 import '../../../../app/router/app_router.dart';
 import '../../../../core/bloc/paged_cubit.dart';
+import '../../../../core/utils/safe_insets.dart';
 import '../../../../core/widgets/feedback.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../../init/dependency_injection.dart';
@@ -91,7 +92,7 @@ class _View extends StatelessWidget {
                 return false;
               },
               child: ListView(
-                padding: const EdgeInsets.all(16),
+                padding: withBottomInset(context, const EdgeInsets.all(16)),
                 children: [
                   if (block.blocked) ...[
                     _BlockedBanner(busy: block.busy, onUnblock: () => _setBlocked(context, p, false)),

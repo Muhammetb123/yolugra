@@ -56,8 +56,6 @@ class BookingFormState extends Equatable {
   bool get validSegment => pickup < dropoff;
 
   BookingFormState copyWith({
-    int? pickup,
-    int? dropoff,
     int? seats,
     LuggageSize? luggage,
     String? message,
@@ -65,8 +63,8 @@ class BookingFormState extends Equatable {
     Booking? booking,
     Object? error,
   }) => BookingFormState(
-    pickup: pickup ?? this.pickup,
-    dropoff: dropoff ?? this.dropoff,
+    pickup: pickup,
+    dropoff: dropoff,
     seats: seats ?? this.seats,
     luggage: luggage ?? this.luggage,
     message: message ?? this.message,
@@ -79,8 +77,9 @@ class BookingFormState extends Equatable {
   List<Object?> get props => [pickup, dropoff, seats, luggage, message, status, booking, error];
 }
 
-/// The seat request form. The free-seat count it shows comes from the last trip
-/// snapshot; the backend checks seats again when the request is sent and accepted.
+/// The seat request form for one segment: the one the passenger searched for, or the whole trip. The free-seat
+/// count it shows comes from the last trip snapshot; the backend checks seats again when the request is sent and
+/// accepted.
 class BookingFormCubit extends Cubit<BookingFormState> {
   BookingFormCubit(this._repo, this.trip, {int? seats, int? pickup, int? dropoff})
     : super(_initial(trip, seats, pickup, dropoff));
@@ -101,29 +100,11 @@ class BookingFormCubit extends Cubit<BookingFormState> {
 
   int get freeSeats => state.validSegment ? trip.freeSeats(state.pickup, state.dropoff) : 0;
 
-  List<TripStop> get pickupOptions =>
-      trip.stops.where((s) => s.type.allowsPickup && s.order < trip.stops.length - 1).toList();
-  List<TripStop> get dropoffOptions => trip.stops.where((s) => s.type.allowsDropoff && s.order > state.pickup).toList();
-
-  void setPickup(int order) {
-    var dropoff = state.dropoff;
-    if (dropoff <= order) dropoff = trip.stops.length - 1;
-    emit(state.copyWith(pickup: order, dropoff: dropoff, seats: _clampSeats(state.seats, order, dropoff)));
-  }
-
-  void setDropoff(int order) =>
-      emit(state.copyWith(dropoff: order, seats: _clampSeats(state.seats, state.pickup, order)));
-
   void setSeats(int n) => emit(state.copyWith(seats: n));
 
   void setLuggage(LuggageSize l) => emit(state.copyWith(luggage: l));
 
   void setMessage(String m) => emit(state.copyWith(message: m));
-
-  int _clampSeats(int seats, int from, int to) {
-    final free = trip.freeSeats(from, to);
-    return free <= 0 ? 1 : seats.clamp(1, free);
-  }
 
   Future<void> submit() async {
     if (!state.validSegment || state.status == LoadStatus.loading) return;

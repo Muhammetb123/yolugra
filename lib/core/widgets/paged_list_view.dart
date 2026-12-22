@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../bloc/paged_cubit.dart';
+import '../utils/safe_insets.dart';
 import 'state_views.dart';
 
 /// Renders a [PagedCubit] with loading, error, empty, pull-to-refresh and infinite scroll.
@@ -38,7 +39,7 @@ class PagedListView<T> extends StatelessWidget {
                     return false;
                   },
                   child: ListView.separated(
-                    padding: padding,
+                    padding: withBottomInset(context, padding),
                     itemCount: s.items.length + (s.hasMore ? 1 : 0),
                     separatorBuilder: (_, _) => const SizedBox(height: 12),
                     itemBuilder: (context, i) => i == s.items.length

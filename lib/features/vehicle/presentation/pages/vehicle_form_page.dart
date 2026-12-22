@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../app/localization/l10n.dart';
 import '../../../../core/bloc/paged_cubit.dart';
+import '../../../../core/utils/safe_insets.dart';
 import '../../../../core/widgets/app_buttons.dart';
 import '../../../../core/widgets/feedback.dart';
 import '../../../../core/widgets/counter_field.dart';
@@ -101,7 +102,7 @@ class _FormState extends State<_Form> {
         body: Form(
           key: _key,
           child: ListView(
-            padding: const EdgeInsets.all(16),
+            padding: withBottomInset(context, const EdgeInsets.all(16)),
             children: [
               VehiclePhotoPicker(
                 path: _photo,

@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../app/localization/l10n.dart';
 import '../../../../core/bloc/paged_cubit.dart';
+import '../../../../core/utils/safe_insets.dart';
 import '../../../../core/widgets/app_buttons.dart';
 import '../../../../core/widgets/feedback.dart';
 import '../../../../core/widgets/counter_field.dart';
@@ -122,7 +123,7 @@ class _EditViewState extends State<_EditView> {
       builder: (context, s) => Scaffold(
         appBar: AppBar(title: Text(l.editTripTitle)),
         body: ListView(
-          padding: const EdgeInsets.all(16),
+          padding: withBottomInset(context, const EdgeInsets.all(16)),
           children: [
             EditScheduleSection(departs: _departs, locked: _scheduleLocked, onPick: _pickDeparture),
             const SizedBox(height: 12),

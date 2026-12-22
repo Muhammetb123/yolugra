@@ -7,6 +7,7 @@ import '../../../../app/localization/l10n.dart';
 import '../../../../core/bloc/paged_cubit.dart';
 import '../../../../core/errors/error_text.dart';
 import '../../../../core/utils/formatters.dart';
+import '../../../../core/utils/safe_insets.dart';
 import '../../../../core/widgets/app_buttons.dart';
 import '../../../../core/widgets/feedback.dart';
 import '../../../../init/dependency_injection.dart';
@@ -59,7 +60,7 @@ class _ViewState extends State<_View> {
         return Scaffold(
           appBar: AppBar(title: Text(l.changePhoneTitle)),
           body: ListView(
-            padding: const EdgeInsets.all(24),
+            padding: withBottomInset(context, const EdgeInsets.all(24)),
             children: [
               Text(l.changePhoneSubtitle, style: theme.textTheme.bodyLarge),
               const SizedBox(height: 24),

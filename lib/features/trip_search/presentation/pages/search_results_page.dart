@@ -7,6 +7,7 @@ import '../../../../app/router/app_router.dart';
 import '../../../../app/theme/app_theme.dart';
 import '../../../../core/bloc/paged_cubit.dart';
 import '../../../../core/utils/formatters.dart';
+import '../../../../core/utils/safe_insets.dart';
 import '../../../../core/widgets/brand_header.dart';
 import '../../../../core/widgets/brand_title_bar.dart';
 import '../../../../core/widgets/header_icon_button.dart';
@@ -148,7 +149,7 @@ class _ResultsList extends StatelessWidget {
         return false;
       },
       child: ListView.separated(
-        padding: const EdgeInsets.all(16),
+        padding: withBottomInset(context, const EdgeInsets.all(16)),
         itemCount: state.trips.length + (state.hasMore ? 1 : 0),
         separatorBuilder: (_, _) => const SizedBox(height: 12),
         itemBuilder: (context, i) {

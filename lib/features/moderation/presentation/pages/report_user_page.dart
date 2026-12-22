@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../app/localization/l10n.dart';
 import '../../../../core/bloc/paged_cubit.dart';
+import '../../../../core/utils/safe_insets.dart';
 import '../../../../core/widgets/app_buttons.dart';
 import '../../../../core/widgets/feedback.dart';
 import '../../../../core/widgets/section_card.dart';
@@ -61,7 +62,7 @@ class ReportUserView extends StatelessWidget {
         return Scaffold(
           appBar: AppBar(title: Text(l.reportTitle)),
           body: ListView(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+            padding: withBottomInset(context, const EdgeInsets.fromLTRB(16, 16, 16, 24)),
             children: [
               if (name.isNotEmpty) ...[
                 Text(l.reportAbout(name), style: theme.textTheme.titleLarge),

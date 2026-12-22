@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../app/localization/l10n.dart';
 import '../../../../core/bloc/paged_cubit.dart';
+import '../../../../core/utils/safe_insets.dart';
 import '../../../../core/widgets/app_buttons.dart';
 import '../../../../core/widgets/feedback.dart';
 import '../../../../init/dependency_injection.dart';
@@ -59,7 +60,7 @@ class _ViewState extends State<_View> {
         body: Form(
           key: _form,
           child: ListView(
-            padding: const EdgeInsets.all(16),
+            padding: withBottomInset(context, const EdgeInsets.all(16)),
             children: [
               NameFields(first: _first, last: _last),
               const SizedBox(height: 14),

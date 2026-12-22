@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../app/localization/l10n.dart';
 import '../../../../app/router/app_router.dart';
 import '../../../../core/bloc/paged_cubit.dart';
+import '../../../../core/utils/safe_insets.dart';
 import '../../../../core/widgets/feedback.dart';
 import '../../../../core/widgets/section_card.dart';
 import '../../../../core/widgets/state_views.dart';
@@ -49,7 +50,7 @@ class _View extends StatelessWidget {
             return EmptyState(icon: Icons.directions_car_outlined, title: l.vehicleEmpty, subtitle: l.vehiclePlateNote);
           }
           return ListView(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
+            padding: withBottomInset(context, const EdgeInsets.fromLTRB(16, 8, 16, 96)),
             children: [
               for (final v in s.items)
                 Padding(

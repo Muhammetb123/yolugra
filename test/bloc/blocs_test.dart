@@ -229,18 +229,11 @@ void main() {
       expect(c.state.seats, 1);
     });
 
-    test('a later pickup moves the drop-off forward and re-limits seats', () {
-      final c = BookingFormCubit(MockBookings(), sampleTrip(free: [3, 4]), pickup: 0, dropoff: 1);
-      c.setSeats(3);
-      c.setPickup(1);
-      expect(c.state.dropoff, 2);
-      expect(c.freeSeats, 4);
-      expect(c.dropoffOptions.map((s) => s.order), [2]);
-    });
-
-    test('a drop-off-only stop is never offered as a pickup', () {
-      final c = BookingFormCubit(MockBookings(), sampleTrip());
-      expect(c.pickupOptions.map((s) => s.order), [0, 1]);
+    test('without a searched segment, or with one outside the trip, the whole trip is requested', () {
+      final whole = BookingFormCubit(MockBookings(), sampleTrip());
+      expect((whole.state.pickup, whole.state.dropoff), (0, 2));
+      final outside = BookingFormCubit(MockBookings(), sampleTrip(), pickup: 2, dropoff: 5);
+      expect((outside.state.pickup, outside.state.dropoff), (0, 2));
     });
 
     blocTest<BookingFormCubit, BookingFormState>(

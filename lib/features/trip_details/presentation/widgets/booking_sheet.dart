@@ -5,12 +5,14 @@ import '../../../../app/localization/l10n.dart';
 import '../../../../core/bloc/paged_cubit.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/errors/error_text.dart';
+import '../../../../core/utils/safe_insets.dart';
 import '../../../../core/widgets/price_button.dart';
 import '../../../../init/dependency_injection.dart';
 import '../../../bookings/domain/booking.dart';
 import '../../../trips/domain/trip.dart';
 import '../../../trips/presentation/widgets/trip_labels.dart';
 import '../bloc/trip_details_cubits.dart';
+import 'booking_route.dart';
 import 'seat_picker.dart';
 
 /// The seat request form. Resolves to the created booking.
@@ -36,6 +38,7 @@ class _BookingSheet extends StatelessWidget {
     final l = context.l10n;
     final theme = Theme.of(context);
     final fmt = Formatters.of(context);
+    final lang = context.languageCode;
     return BlocConsumer<BookingFormCubit, BookingFormState>(
       listener: (context, s) {
         if (s.status == LoadStatus.success && s.booking != null) Navigator.pop(context, s.booking);
@@ -48,11 +51,14 @@ class _BookingSheet extends StatelessWidget {
           padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
           child: ListView(
             shrinkWrap: true,
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+            padding: withBottomInset(context, const EdgeInsets.fromLTRB(20, 0, 20, 20)),
             children: [
               Text(l.bookFormTitle, style: theme.textTheme.titleLarge),
               const SizedBox(height: 16),
-              _SegmentFields(state: s),
+              BookingRoute(
+                pickup: trip.stops[s.pickup].location.name(lang),
+                dropoff: trip.stops[s.dropoff].location.name(lang),
+              ),
               const SizedBox(height: 12),
               Text(
                 l.bookFreeOnSegment(free),
@@ -92,46 +98,6 @@ class _BookingSheet extends StatelessWidget {
           ),
         );
       },
-    );
-  }
-}
-
-/// Where the passenger gets on and off; the drop-off list follows the pick-up.
-class _SegmentFields extends StatelessWidget {
-  const _SegmentFields({required this.state});
-
-  final BookingFormState state;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l10n;
-    final lang = context.languageCode;
-    final cubit = context.read<BookingFormCubit>();
-    final s = state;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        DropdownButtonFormField<int>(
-          initialValue: s.pickup,
-          decoration: InputDecoration(labelText: l.bookPickup, prefixIcon: const Icon(Icons.trip_origin_rounded)),
-          items: [
-            for (final st in cubit.pickupOptions)
-              DropdownMenuItem(value: st.order, child: Text(st.location.name(lang))),
-          ],
-          onChanged: (v) => v == null ? null : cubit.setPickup(v),
-        ),
-        const SizedBox(height: 12),
-        DropdownButtonFormField<int>(
-          key: ValueKey(s.pickup),
-          initialValue: cubit.dropoffOptions.any((o) => o.order == s.dropoff) ? s.dropoff : null,
-          decoration: InputDecoration(labelText: l.bookDropoff, prefixIcon: const Icon(Icons.place_rounded)),
-          items: [
-            for (final st in cubit.dropoffOptions)
-              DropdownMenuItem(value: st.order, child: Text(st.location.name(lang))),
-          ],
-          onChanged: (v) => v == null ? null : cubit.setDropoff(v),
-        ),
-      ],
     );
   }
 }

@@ -6,6 +6,7 @@ import '../../../../app/localization/l10n.dart';
 import '../../../../app/router/app_router.dart';
 import '../../../../core/bloc/paged_cubit.dart';
 import '../../../../core/utils/formatters.dart';
+import '../../../../core/utils/safe_insets.dart';
 import '../../../../core/widgets/feedback.dart';
 import '../../../../core/widgets/section_card.dart';
 import '../../../../core/widgets/state_views.dart';
@@ -82,7 +83,7 @@ class _Body extends StatelessWidget {
     final otherDeleted = iAmPassenger ? (trip?.driver.deleted ?? false) : booking.passenger.deleted;
     final canReview = booking.status == BookingStatus.completed && !booking.reviewed && !otherDeleted;
     return ListView(
-      padding: const EdgeInsets.all(16),
+      padding: withBottomInset(context, const EdgeInsets.all(16)),
       children: [
         Row(
           children: [

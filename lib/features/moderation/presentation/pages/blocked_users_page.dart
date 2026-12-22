@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../app/localization/l10n.dart';
 import '../../../../app/router/app_router.dart';
 import '../../../../core/bloc/paged_cubit.dart';
+import '../../../../core/utils/safe_insets.dart';
 import '../../../../core/widgets/feedback.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../../core/widgets/user_avatar.dart';
@@ -57,7 +58,7 @@ class BlockedUsersView extends StatelessWidget {
           return RefreshIndicator(
             onRefresh: cubit.load,
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+              padding: withBottomInset(context, const EdgeInsets.fromLTRB(16, 8, 16, 24)),
               children: [
                 for (final u in s.items)
                   Card(

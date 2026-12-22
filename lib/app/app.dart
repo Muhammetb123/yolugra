@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../features/app_update/presentation/bloc/app_update_cubit.dart';
@@ -41,9 +42,12 @@ class YolugraApp extends StatelessWidget {
           theme: AppTheme.light(),
           darkTheme: AppTheme.dark(),
           routerConfig: sl<AppRouter>().config(),
-          builder: (context, child) => AppUpdateGate(
-            navigatorKey: sl<AppRouter>().navigatorKey,
-            child: _SessionNavigator(child: child ?? const SizedBox()),
+          builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+            value: AppTheme.systemBars(Theme.of(context).colorScheme),
+            child: AppUpdateGate(
+              navigatorKey: sl<AppRouter>().navigatorKey,
+              child: _SessionNavigator(child: child ?? const SizedBox()),
+            ),
           ),
         ),
       ),

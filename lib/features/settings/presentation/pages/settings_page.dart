@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../app/localization/l10n.dart';
+import '../../../../core/utils/safe_insets.dart';
 import '../../../../core/widgets/feedback.dart';
 import '../../../../core/widgets/legal_links.dart';
 import '../../../../core/widgets/section_card.dart';
@@ -31,7 +32,7 @@ class SettingsPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l.settingsTitle)),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: withBottomInset(context, const EdgeInsets.all(16)),
         children: [
           SectionCard(
             title: l.settingsLanguage,

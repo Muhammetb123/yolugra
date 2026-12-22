@@ -111,6 +111,20 @@ abstract final class AppTheme {
     scaffold: AppColors.night,
   );
 
+  /// How much of the content scrolling behind the system navigation bar is covered.
+  static const _systemBarAlpha = 0.85;
+
+  /// The system bars in the colors of the app's theme, which may differ from the phone's: without it the
+  /// navigation bar stays white on a dark screen. A blue header sets its own status bar icons.
+  static SystemUiOverlayStyle systemBars(ColorScheme scheme) {
+    final isDark = scheme.brightness == Brightness.dark;
+    return (isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark).copyWith(
+      systemNavigationBarColor: scheme.surface.withValues(alpha: _systemBarAlpha),
+      systemNavigationBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
+      systemNavigationBarContrastEnforced: false,
+    );
+  }
+
   static ThemeData _build(ColorScheme scheme, {required Color scaffold}) {
     final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(radius));
     final base = ThemeData(useMaterial3: true, colorScheme: scheme, scaffoldBackgroundColor: scaffold);
