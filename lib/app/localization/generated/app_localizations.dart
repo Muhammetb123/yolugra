@@ -1666,6 +1666,12 @@ abstract class AppLocalizations {
   /// **'Publish the trip'**
   String get publishSubmit;
 
+  /// No description provided for @publishReady.
+  ///
+  /// In en, this message translates to:
+  /// **'All checked · Trip is ready'**
+  String get publishReady;
+
   /// No description provided for @publishSuccess.
   ///
   /// In en, this message translates to:

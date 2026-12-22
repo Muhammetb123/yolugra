@@ -397,6 +397,7 @@
   "publishConditions": "Additional conditions",
   "publishConditionsHint": "For example: please be on time",
   "publishSubmit": "Publish the trip",
+  "publishReady": "All checked · Trip is ready",
   "publishSuccess": "Your trip is published",
   "publishComfortHint": "All options are optional. Passengers see only what you choose.",
   "vehiclesTitle": "My cars",

@@ -261,6 +261,7 @@
   "publishConditions": "Дополнительные условия",
   "publishConditionsHint": "Например: пожалуйста, не опаздывайте",
   "publishSubmit": "Опубликовать поездку",
+  "publishReady": "Всё проверено · Поездка готова",
   "publishSuccess": "Поездка опубликована",
   "publishComfortHint": "Всё необязательно. Пассажиры увидят только то, что вы выберете.",
   "vehiclesTitle": "Мои машины",

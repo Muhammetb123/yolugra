@@ -899,6 +899,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get publishSubmit => 'Publish the trip';
 
   @override
+  String get publishReady => 'All checked · Trip is ready';
+
+  @override
   String get publishSuccess => 'Your trip is published';
 
   @override

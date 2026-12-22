@@ -905,6 +905,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get publishSubmit => 'Опубликовать поездку';
 
   @override
+  String get publishReady => 'Всё проверено · Поездка готова';
+
+  @override
   String get publishSuccess => 'Поездка опубликована';
 
   @override

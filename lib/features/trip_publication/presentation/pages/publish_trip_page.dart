@@ -9,17 +9,16 @@ import '../../../../core/bloc/paged_cubit.dart';
 import '../../../../core/errors/app_exception.dart';
 import '../../../../core/widgets/app_buttons.dart';
 import '../../../../core/widgets/feedback.dart';
+import '../../../../core/widgets/step_progress.dart';
 import '../../../../init/dependency_injection.dart';
 import '../bloc/publish_trip_cubit.dart';
 import '../widgets/comfort_step.dart';
 import '../widgets/price_step.dart';
+import '../widgets/review_fact.dart';
 import '../widgets/review_step.dart';
 import '../widgets/route_step.dart';
 import '../widgets/schedule_step.dart';
 import '../widgets/vehicle_step.dart';
-
-/// The unfilled part of the step progress on the blue app bar.
-const _trackAlpha = 0.24;
 
 @RoutePage()
 class PublishTripPage extends StatelessWidget {
@@ -81,7 +80,6 @@ class _PublishView extends StatelessWidget {
       builder: (context, s) {
         final cubit = context.read<PublishTripCubit>();
         final index = PublishStep.values.indexOf(s.step);
-        final last = s.step == PublishStep.review;
         return PopScope(
           canPop: index == 0,
           onPopInvokedWithResult: (didPop, _) {
@@ -104,12 +102,7 @@ class _PublishView extends StatelessWidget {
                 preferredSize: const Size.fromHeight(16),
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-                  child: LinearProgressIndicator(
-                    value: (index + 1) / PublishStep.values.length,
-                    color: AppColors.amber,
-                    backgroundColor: Colors.white.withValues(alpha: _trackAlpha),
-                    borderRadius: BorderRadius.circular(2),
-                  ),
+                  child: StepProgress(current: index + 1, total: PublishStep.values.length),
                 ),
               ),
             ),
@@ -127,19 +120,51 @@ class _PublishView extends StatelessWidget {
                 },
               ),
             ),
-            bottomNavigationBar: SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-                child: PrimaryButton(
-                  label: last ? l.publishSubmit : l.commonNext,
-                  loading: s.submitStatus == LoadStatus.loading,
-                  onPressed: last ? cubit.submit : cubit.next,
-                ),
-              ),
+            bottomNavigationBar: _BottomBar(
+              isLast: s.step == PublishStep.review,
+              loading: s.submitStatus == LoadStatus.loading,
             ),
           ),
         );
       },
+    );
+  }
+}
+
+/// The next button; on the last step a note that all is checked and the publish button.
+class _BottomBar extends StatelessWidget {
+  const _BottomBar({required this.isLast, required this.loading});
+
+  final bool isLast;
+  final bool loading;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final cubit = context.read<PublishTripCubit>();
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (isLast) ...[
+              Center(
+                child: ReviewFact(icon: Icons.check_rounded, text: l.publishReady, muted: true),
+              ),
+              const SizedBox(height: 12),
+            ],
+            PrimaryButton(
+              label: isLast ? l.publishSubmit : l.commonNext,
+              icon: isLast ? Icons.check_rounded : null,
+              iconAlignment: IconAlignment.end,
+              loading: loading,
+              onPressed: isLast ? cubit.submit : cubit.next,
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

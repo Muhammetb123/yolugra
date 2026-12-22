@@ -875,6 +875,9 @@ class AppLocalizationsTk extends AppLocalizations {
   String get publishSubmit => 'Syýahaty goş';
 
   @override
+  String get publishReady => 'Hemmesi barlanyldy · Syýahat taýyn';
+
+  @override
   String get publishSuccess => 'Syýahatyňyz goşuldy';
 
   @override
