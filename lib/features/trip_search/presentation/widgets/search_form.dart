@@ -18,10 +18,13 @@ const _seatsMax = 8;
 /// From and to joined by a road, the day, the passengers and the search button, on a raised card.
 /// Calls [onSearch] with the query.
 class SearchForm extends StatefulWidget {
-  const SearchForm({super.key, this.initial = const SearchQuery(), required this.onSearch});
+  const SearchForm({super.key, this.initial = const SearchQuery(), this.isCompact = false, required this.onSearch});
 
   final SearchQuery initial;
   final ValueChanged<SearchQuery> onSearch;
+
+  /// Tighter rows, for short screens where something under the card should stay in sight.
+  final bool isCompact;
 
   @override
   State<SearchForm> createState() => _SearchFormState();
@@ -32,6 +35,8 @@ class _SearchFormState extends State<SearchForm> {
 
   static const _radius = 24.0;
   static const _shadowAlpha = 0.08;
+  static const _buttonHeight = 52.0;
+  static const _compactButtonHeight = 46.0;
 
   Future<void> _pick(bool from) async {
     final loc = await pickLocation(context, allowWelayat: true);
@@ -59,8 +64,10 @@ class _SearchFormState extends State<SearchForm> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final lang = context.languageCode;
+    final isCompact = widget.isCompact;
+    final gap = SizedBox(height: isCompact ? 6 : 12);
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: EdgeInsets.symmetric(horizontal: 16, vertical: isCompact ? 10 : 14),
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(_radius),
@@ -81,14 +88,16 @@ class _SearchFormState extends State<SearchForm> {
             onPickFrom: () => _pick(true),
             onPickTo: () => _pick(false),
             onSwap: _swap,
+            isCompact: isCompact,
           ),
-          const SizedBox(height: 14),
+          gap,
           DayStrip(
             selected: _q.date,
             onSelected: (d) => setState(() => _q = _q.copyWith(date: () => d)),
             onPickOther: _pickDate,
+            isCompact: isCompact,
           ),
-          const SizedBox(height: 12),
+          gap,
           CounterField(
             icon: Icons.group_outlined,
             label: l.homePassengers,
@@ -97,8 +106,11 @@ class _SearchFormState extends State<SearchForm> {
             max: _seatsMax,
             onChanged: (v) => setState(() => _q = _q.copyWith(seats: v)),
           ),
-          const SizedBox(height: 14),
+          gap,
           FilledButton.icon(
+            style: FilledButton.styleFrom(
+              minimumSize: Size.fromHeight(isCompact ? _compactButtonHeight : _buttonHeight),
+            ),
             onPressed: () => widget.onSearch(_q),
             icon: const Icon(Icons.search_rounded),
             label: Text(l.homeSearch),
@@ -117,6 +129,7 @@ class _RouteFields extends StatelessWidget {
     required this.onPickFrom,
     required this.onPickTo,
     required this.onSwap,
+    required this.isCompact,
   });
 
   final String? from;
@@ -124,6 +137,7 @@ class _RouteFields extends StatelessWidget {
   final VoidCallback onPickFrom;
   final VoidCallback onPickTo;
   final VoidCallback onSwap;
+  final bool isCompact;
 
   @override
   Widget build(BuildContext context) {
@@ -136,9 +150,21 @@ class _RouteFields extends StatelessWidget {
           Expanded(
             child: Column(
               children: [
-                _PlaceButton(label: l.homeFrom, value: from, placeholder: l.searchAnywhereFrom, onTap: onPickFrom),
+                _PlaceButton(
+                  label: l.homeFrom,
+                  value: from,
+                  placeholder: l.searchAnywhereFrom,
+                  isCompact: isCompact,
+                  onTap: onPickFrom,
+                ),
                 const Divider(),
-                _PlaceButton(label: l.homeTo, value: to, placeholder: l.searchAnywhereTo, onTap: onPickTo),
+                _PlaceButton(
+                  label: l.homeTo,
+                  value: to,
+                  placeholder: l.searchAnywhereTo,
+                  isCompact: isCompact,
+                  onTap: onPickTo,
+                ),
               ],
             ),
           ),
@@ -161,13 +187,20 @@ class _RouteFields extends StatelessWidget {
 
 /// A place label over its value, or a muted placeholder when no place is chosen.
 class _PlaceButton extends StatelessWidget {
-  const _PlaceButton({required this.label, required this.value, required this.placeholder, required this.onTap});
+  const _PlaceButton({
+    required this.label,
+    required this.value,
+    required this.placeholder,
+    required this.isCompact,
+    required this.onTap,
+  });
 
   final String label;
   final String? value;
 
   /// Shown muted while no place is chosen.
   final String placeholder;
+  final bool isCompact;
   final VoidCallback onTap;
 
   @override
@@ -178,7 +211,7 @@ class _PlaceButton extends StatelessWidget {
       borderRadius: BorderRadius.circular(12),
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8),
+        padding: EdgeInsets.symmetric(vertical: isCompact ? 3 : 6),
         child: SizedBox(
           width: double.infinity,
           child: Column(

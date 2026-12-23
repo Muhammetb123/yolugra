@@ -7,7 +7,14 @@ import '../utils/formatters.dart';
 /// Today and the next days as one-tap tiles, then a calendar tile for any other date. Tapping the selected
 /// day again clears it ("any day"). A date outside the tiles shows on the calendar tile, selected.
 class DayStrip extends StatelessWidget {
-  const DayStrip({super.key, required this.selected, required this.onSelected, required this.onPickOther, this.now});
+  const DayStrip({
+    super.key,
+    required this.selected,
+    required this.onSelected,
+    required this.onPickOther,
+    this.now,
+    this.isCompact = false,
+  });
 
   final DateTime? selected;
   final ValueChanged<DateTime?> onSelected;
@@ -16,9 +23,13 @@ class DayStrip extends StatelessWidget {
   /// The clock; tests pass a fixed one.
   final DateTime? now;
 
+  /// Lower tiles, for short screens.
+  final bool isCompact;
+
   /// Today plus this many following days get a tile of their own.
   static const quickDays = 4;
   static const _tileHeight = 64.0;
+  static const _compactTileHeight = 56.0;
   static const _calendarWidth = 52.0;
   static const _gap = 6.0;
 
@@ -30,7 +41,7 @@ class DayStrip extends StatelessWidget {
     final isOther = picked != null && !days.contains(picked);
     final fmt = Formatters.of(context);
     return SizedBox(
-      height: _tileHeight,
+      height: isCompact ? _compactTileHeight : _tileHeight,
       child: Row(
         children: [
           for (final day in days) ...[

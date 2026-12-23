@@ -23,11 +23,9 @@ class HomeState extends Equatable {
   final List<Trip> recent;
   final Object? error;
 
-  /// Whether to invite the user to publish a trip: only newcomers who have never driven
-  /// ([completedDrives] is the profile's count) and have no trip of their own coming up. Decided only once
-  /// the feed has loaded, so a driver never sees the invitation flash.
-  bool invitesToPublish({required int completedDrives}) =>
-      status == LoadStatus.success && completedDrives == 0 && upcomingDrives.isEmpty;
+  /// Whether to invite the user to publish a trip: anyone, new or experienced, who has no trip of their own
+  /// coming up. Decided only once the feed has loaded, so a driver never sees the invitation flash.
+  bool get invitesToPublish => status == LoadStatus.success && upcomingDrives.isEmpty;
 
   @override
   List<Object?> get props => [status, upcomingBookings, upcomingDrives, recent, error];

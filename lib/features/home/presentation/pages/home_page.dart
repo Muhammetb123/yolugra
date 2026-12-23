@@ -19,6 +19,10 @@ import '../widgets/publish_banner.dart';
 /// How far the search card reaches up over the blue header.
 const _overlap = 64.0;
 
+/// Below this height between the status bar and the bottom bar the search card and the invitation are drawn
+/// tighter, so that the invitation is seen whole without scrolling.
+const _compactBelow = 640.0;
+
 @RoutePage()
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -34,27 +38,37 @@ class _HomeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: RefreshIndicator(
-        onRefresh: () => context.read<HomeCubit>().load(),
-        child: ListView(
-          padding: EdgeInsets.zero,
-          children: [
-            const BrandHeader(showRoad: true, overlap: _overlap, child: _Greeting()),
-            Transform.translate(
-              offset: BrandHeader.overlapOffset(_overlap),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    SearchForm(onSearch: (q) => context.router.push(SearchResultsRoute(query: q))),
-                    const _Feed(),
-                  ],
-                ),
+      body: LayoutBuilder(
+        builder: (context, constraints) =>
+            _content(context, isCompact: constraints.maxHeight - MediaQuery.paddingOf(context).top < _compactBelow),
+      ),
+    );
+  }
+
+  Widget _content(BuildContext context, {required bool isCompact}) {
+    return RefreshIndicator(
+      onRefresh: () => context.read<HomeCubit>().load(),
+      child: ListView(
+        padding: EdgeInsets.zero,
+        children: [
+          const BrandHeader(showRoad: true, overlap: _overlap, child: _Greeting()),
+          Transform.translate(
+            offset: BrandHeader.overlapOffset(_overlap),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  SearchForm(
+                    isCompact: isCompact,
+                    onSearch: (q) => context.router.push(SearchResultsRoute(query: q)),
+                  ),
+                  _Feed(isCompact: isCompact),
+                ],
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -80,21 +94,21 @@ class _Greeting extends StatelessWidget {
             const NotificationsButton(),
           ],
         ),
-        const SizedBox(height: 4),
         Text(l.homeTitle, style: text.headlineMedium),
       ],
     );
   }
 }
 
-/// The user's next trips, the invitation for newcomers and the recently published trips.
+/// The user's next trips, the invitation to publish one and the recently published trips.
 class _Feed extends StatelessWidget {
-  const _Feed();
+  const _Feed({required this.isCompact});
+
+  final bool isCompact;
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final completedDrives = context.select((AuthBloc b) => b.profile?.tripsAsDriver ?? 0);
     return BlocBuilder<HomeCubit, HomeState>(
       builder: (context, state) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -117,9 +131,9 @@ class _Feed extends StatelessWidget {
                 ),
               ),
           ],
-          if (state.invitesToPublish(completedDrives: completedDrives)) ...[
-            const SizedBox(height: 20),
-            PublishBanner(onPressed: () => context.router.navigate(const PublishTripRoute())),
+          if (state.invitesToPublish) ...[
+            const SizedBox(height: 14),
+            PublishBanner(isCompact: isCompact, onPressed: () => context.router.navigate(const PublishTripRoute())),
           ],
           _Heading(l.homeRecent),
           const _Recent(),
