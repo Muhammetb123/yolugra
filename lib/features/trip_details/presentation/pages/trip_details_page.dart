@@ -10,6 +10,7 @@ import '../../../../core/widgets/brand_header.dart';
 import '../../../../core/widgets/brand_title_bar.dart';
 import '../../../../core/widgets/feedback.dart';
 import '../../../../core/widgets/header_icon_button.dart';
+import '../../../../core/widgets/header_overlap.dart';
 import '../../../../core/widgets/section_card.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../../init/dependency_injection.dart';
@@ -116,9 +117,9 @@ class _Body extends StatelessWidget {
     return ListView(
       padding: EdgeInsets.zero,
       children: [
-        BrandHeader(
+        HeaderOverlap(
           overlap: _overlap,
-          child: BrandTitleBar(
+          header: BrandTitleBar(
             title: routeTitle(context, trip.stops.first.location, trip.stops.last.location),
             subtitle: Formatters.of(context).dayAndTime(trip.departsAt),
             actions: [
@@ -133,34 +134,28 @@ class _Body extends StatelessWidget {
                 ),
             ],
           ),
-        ),
-        Transform.translate(
-          offset: BrandHeader.overlapOffset(_overlap),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                TripRouteCard(trip: trip, highlight: highlight),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              TripRouteCard(trip: trip, highlight: highlight),
+              const SizedBox(height: 12),
+              DriverSection(
+                driver: trip.driver,
+                onTap: () => context.router.push(PublicProfileRoute(userId: trip.driver.id, tripId: trip.id)),
+              ),
+              if (trip.vehicle != null) ...[
                 const SizedBox(height: 12),
-                DriverSection(
-                  driver: trip.driver,
-                  onTap: () => context.router.push(PublicProfileRoute(userId: trip.driver.id, tripId: trip.id)),
+                VehicleSection(
+                  vehicle: trip.vehicle!,
+                  plateVisible: trip.isMine || (trip.viewer?.bookingStatus?.contactVisible ?? false),
                 ),
-                if (trip.vehicle != null) ...[
-                  const SizedBox(height: 12),
-                  VehicleSection(
-                    vehicle: trip.vehicle!,
-                    plateVisible: trip.isMine || (trip.viewer?.bookingStatus?.contactVisible ?? false),
-                  ),
-                ],
-                const SizedBox(height: 12),
-                AmenitiesSection(amenities: trip.amenities),
-                _Description(trip: trip),
-                const SizedBox(height: 12),
-                InfoRow(icon: Icons.payments_outlined, text: l.tripPaymentNote, muted: true),
               ],
-            ),
+              const SizedBox(height: 12),
+              AmenitiesSection(amenities: trip.amenities),
+              _Description(trip: trip),
+              const SizedBox(height: 12),
+              InfoRow(icon: Icons.payments_outlined, text: l.tripPaymentNote, muted: true),
+            ],
           ),
         ),
       ],

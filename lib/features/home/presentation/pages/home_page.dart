@@ -5,7 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../app/localization/l10n.dart';
 import '../../../../app/router/app_router.dart';
 import '../../../../core/bloc/paged_cubit.dart';
-import '../../../../core/widgets/brand_header.dart';
+import '../../../../core/widgets/header_overlap.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../../init/dependency_injection.dart';
 import '../../../authentication/presentation/bloc/auth_bloc.dart';
@@ -51,21 +51,19 @@ class _HomeView extends StatelessWidget {
       child: ListView(
         padding: EdgeInsets.zero,
         children: [
-          const BrandHeader(showRoad: true, overlap: _overlap, child: _Greeting()),
-          Transform.translate(
-            offset: BrandHeader.overlapOffset(_overlap),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  SearchForm(
-                    isCompact: isCompact,
-                    onSearch: (q) => context.router.push(SearchResultsRoute(query: q)),
-                  ),
-                  _Feed(isCompact: isCompact),
-                ],
-              ),
+          HeaderOverlap(
+            showRoad: true,
+            overlap: _overlap,
+            header: const _Greeting(),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SearchForm(
+                  isCompact: isCompact,
+                  onSearch: (q) => context.router.push(SearchResultsRoute(query: q)),
+                ),
+                _Feed(isCompact: isCompact),
+              ],
             ),
           ),
         ],

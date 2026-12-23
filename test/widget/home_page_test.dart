@@ -111,4 +111,10 @@ void main() {
       }
     });
   }
+
+  testWidgets('the from field takes taps over the header', (tester) async {
+    await pumpHome(tester, _screens.first, defaultLocale);
+    final label = tester.element(find.byType(HomePage)).l10n.homeFrom;
+    expect(find.text(label).hitTestable(), findsOneWidget);
+  });
 }

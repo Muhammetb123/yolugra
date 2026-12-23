@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../app/localization/l10n.dart';
 import '../../../../app/router/app_router.dart';
-import '../../../../core/widgets/brand_header.dart';
+import '../../../../core/widgets/header_overlap.dart';
 import '../widgets/search_form.dart';
 
 /// How far the search card reaches up over the blue header.
@@ -22,10 +22,10 @@ class SearchPage extends StatelessWidget {
       body: ListView(
         padding: EdgeInsets.zero,
         children: [
-          BrandHeader(
+          HeaderOverlap(
             showRoad: true,
             overlap: _overlap,
-            child: Builder(
+            header: Builder(
               builder: (context) => Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -36,25 +36,19 @@ class SearchPage extends StatelessWidget {
                 ],
               ),
             ),
-          ),
-          Transform.translate(
-            offset: BrandHeader.overlapOffset(_overlap),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Column(
-                children: [
-                  SearchForm(onSearch: (q) => context.router.push(SearchResultsRoute(query: q))),
-                  const SizedBox(height: 16),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Icon(Icons.info_outline_rounded, size: 18, color: theme.colorScheme.onSurfaceVariant),
-                      const SizedBox(width: 8),
-                      Expanded(child: Text(l.tripPaymentNote, style: theme.textTheme.bodySmall)),
-                    ],
-                  ),
-                ],
-              ),
+            child: Column(
+              children: [
+                SearchForm(onSearch: (q) => context.router.push(SearchResultsRoute(query: q))),
+                const SizedBox(height: 16),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(Icons.info_outline_rounded, size: 18, color: theme.colorScheme.onSurfaceVariant),
+                    const SizedBox(width: 8),
+                    Expanded(child: Text(l.tripPaymentNote, style: theme.textTheme.bodySmall)),
+                  ],
+                ),
+              ],
             ),
           ),
         ],
