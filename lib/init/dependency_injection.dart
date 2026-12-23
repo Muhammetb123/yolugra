@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -50,7 +48,7 @@ Future<void> configureDependencies({bool pushAvailable = false}) async {
 
   sl
     ..registerSingleton<SettingsRepository>(SettingsRepositoryImpl(prefs))
-    ..registerSingleton<SettingsCubit>(SettingsCubit(sl(), device: PlatformDispatcher.instance.locale))
+    ..registerSingleton<SettingsCubit>(SettingsCubit(sl()))
     ..registerSingleton<SessionStorage>(SessionStorage(const FlutterSecureStorage()))
     ..registerSingleton<AppBuild>(build)
     ..registerSingleton<ApiClient>(

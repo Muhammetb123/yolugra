@@ -16,8 +16,8 @@ Languages: **Turkmen (`tk`, primary)**, Russian (`ru`), English (`en`).
 
 ## Language choice
 
-The language follows the device on first start (falling back to Turkmen), can be changed in
-Settings or on the sign-in screen, and is saved in `shared_preferences`. It is sent to the backend
+The app starts in Turkmen whatever the language of the phone. The language can be changed in
+Settings or on the sign-in screen, and the choice is saved in `shared_preferences`. It is sent to the backend
 as `Accept-Language` on every request (so the OTP SMS and backend messages use the same language).
 A change made in Settings is also saved to the account (`PATCH /v1/me {locale}`).
 
