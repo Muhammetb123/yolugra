@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../app/localization/l10n.dart';
 import '../../../../app/router/app_router.dart';
 import '../../../../core/bloc/paged_cubit.dart';
+import '../../../../core/widgets/app_icons.dart';
 import '../../../../core/widgets/brand_header.dart';
 import '../../../../core/widgets/paged_list_view.dart';
 import '../../../../core/widgets/road_illustration.dart';
@@ -153,7 +154,7 @@ class _PassengerTab extends StatelessWidget {
       },
       child: PagedListView<Booking>(
         empty: EmptyState(
-          icon: Icons.event_seat_outlined,
+          icon: AppIcons.seat,
           illustration: const RoadIllustration(),
           title: scope == TripScope.upcoming ? l.myTripsEmptyPassenger : l.myTripsEmptyHistory,
           action: scope == TripScope.upcoming
@@ -195,11 +196,7 @@ class _HistoryTabState extends State<_HistoryTab> {
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
           child: SegmentedButton<bool>(
             segments: [
-              ButtonSegment(
-                value: false,
-                label: Text(l.historyAsPassengerTitle),
-                icon: const Icon(Icons.event_seat_outlined),
-              ),
+              ButtonSegment(value: false, label: Text(l.historyAsPassengerTitle), icon: const Icon(AppIcons.seat)),
               ButtonSegment(
                 value: true,
                 label: Text(l.historyAsDriverTitle),

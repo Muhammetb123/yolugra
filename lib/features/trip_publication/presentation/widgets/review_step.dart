@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../app/localization/l10n.dart';
 import '../../../../app/theme/app_theme.dart';
 import '../../../../core/utils/formatters.dart';
+import '../../../../core/widgets/app_icons.dart';
 import '../../../trips/domain/trip.dart';
 import '../../../trips/presentation/widgets/trip_labels.dart';
 import '../bloc/publish_trip_cubit.dart';
@@ -128,7 +129,7 @@ class _VehicleSummary extends StatelessWidget {
           icon: Icons.directions_car_rounded,
           text: vehicle == null ? '—' : '${vehicle.title} · ${vehicle.color}',
         ),
-        ReviewFact(icon: Icons.event_seat_rounded, text: context.l10n.seatsCount(state.seats)),
+        ReviewFact(icon: AppIcons.seat, text: context.l10n.seatsCount(state.seats)),
       ],
     );
   }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../app/localization/l10n.dart';
 import '../../../../core/utils/formatters.dart';
+import '../../../../core/widgets/app_icons.dart';
 import '../../../../core/widgets/section_card.dart';
 import '../../../trips/domain/trip.dart';
 import '../../../trips/presentation/widgets/route_timeline.dart';
@@ -25,7 +26,7 @@ class BookingSegmentSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           RouteTimeline(stops: trip.stops, highlight: (booking.pickupOrder, booking.dropoffOrder)),
-          InfoRow(icon: Icons.event_seat_rounded, text: '${l.bookingRequestedSeats}: ${booking.seats}'),
+          InfoRow(icon: AppIcons.seat, text: '${l.bookingRequestedSeats}: ${booking.seats}'),
           if (trip.price != null)
             InfoRow(icon: Icons.payments_outlined, text: l.bookTotal(fmt.price(trip.price! * booking.seats))),
           if (booking.luggage != LuggageSize.unspecified)

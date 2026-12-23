@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../app/theme/app_theme.dart';
+import '../../../../core/widgets/app_icons.dart';
 
 /// The number of seats as big tiles with a seat on each, four to a row; the chosen one is filled blue.
 /// Shows one tile per free seat, at least one so the choice never disappears.
@@ -66,7 +67,7 @@ class _SeatTile extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(Icons.event_seat_rounded, color: foreground),
+              Icon(AppIcons.seat, color: foreground),
               const SizedBox(height: 4),
               Text(
                 '$seats',
